@@ -1,24 +1,67 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>斯诺克计分台</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0c201c;color:#eff7ef;font:16px "DM Sans",system-ui,sans-serif}main{max-width:740px;margin:auto;padding:32px 16px}header,.row,.scores,.balls,.fouls{display:flex;gap:8px;align-items:center}header{justify-content:space-between}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.05em}h2{font-size:17px;margin:22px 0 10px}button,input{font:inherit}button{cursor:pointer;color:inherit;background:#254139;border:1px solid #557166;border-radius:9px;min-height:45px;padding:8px 12px}button:focus-visible,input:focus-visible{outline:3px solid #f4c776}button:disabled{opacity:.45}.scores{align-items:stretch}.card{width:50%;padding:16px;border:1px solid #476158;border-radius:16px;background:#15342c}.card.active{border-color:#ecd18e;background:#214638}input{width:100%;background:transparent;color:inherit;border:0;border-bottom:1px solid #547064;padding:5px 0}.number{font-size:clamp(52px,10vw,84px);line-height:1.15;font-weight:650;font-variant-numeric:tabular-nums}.meta,#status{color:#d8ceac}.balls{display:grid;grid-template-columns:repeat(7,1fr)}.balls button{padding:9px 2px}.ball{display:block;width:28px;height:28px;margin:0 auto 4px;background:var(--c);border-radius:50%;border:1px solid #b6bbb080;box-shadow:inset -3px -4px 5px #0004}.fouls button{flex:1}.row{flex-wrap:wrap;margin-top:16px}.primary{background:#dcc58c;color:#192d25;border-color:transparent}dialog{color:#172d25;border:0;border-radius:14px;max-width:90vw}dialog button{color:white}dialog::backdrop{background:#0008}#log{min-height:24px;color:#c2d2c9}small{font-size:14px}@media(max-width:420px){.balls{gap:4px}.balls button{font-size:14px}.card{padding:12px}}
-</style><main><header><h1>斯诺克计分台</h1><span id="frame"></span></header><div class="scores" id="scores"></div><p id="status" aria-live="polite"></p><h2>进球得分</h2><div class="balls" id="balls"></div><h2>犯规 · 给对手加分</h2><div class="fouls" id="fouls"></div><div class="row"><button class="primary" id="turn">交换球权</button><button id="undo">撤销</button><button id="finish">结束本局</button><button id="reset">新比赛</button></div><p id="log" aria-live="polite"></p><dialog id="dialog"><h2 id="question"></h2><div class="row" id="choices"></div></dialog></main>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>斯诺克计分台</title><style>*{box-sizing:border-box}body{margin:0;background:#0c201c;color:#eff7ef;font:16px system-ui,sans-serif}main{max-width:740px;margin:auto;padding:24px 16px}header,.scores,.row,.fouls{display:flex;align-items:center;gap:8px}header{justify-content:space-between}h1{font-size:clamp(24px,5vw,38px)}h2{font-size:18px;margin:22px 0 10px}.scores{margin-top:15px}.card{width:50%;padding:16px;background:#15342c;border:1px solid #476158;border-radius:16px}.active{border-color:#ecd18e;background:#214638}.number{font-size:clamp(52px,10vw,84px);font-weight:650;line-height:1.15}.meta,#status{color:#e4d6b4}input,button,select{font:inherit}input{width:100%;color:inherit;background:transparent;border:0;border-bottom:1px solid #718878}button{cursor:pointer;background:#254139;color:#eff7ef;border:1px solid #607b70;border-radius:9px;min-height:46px;padding:8px 10px}button:disabled{opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f4c776}.balls{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}.ball{display:block;width:27px;height:27px;margin:0 auto 5px;border-radius:50%;background:var(--c);border:1px solid #ffffff55;box-shadow:inset -3px -4px 5px #0004}.fouls button{flex:1}.row{margin-top:16px;flex-wrap:wrap}#turn{background:#dcc58c;color:#192d25}dialog{border:0;border-radius:14px;max-width:90vw}dialog::backdrop{background:#0008}header{display:grid;grid-template-columns:minmax(0,1fr) auto auto}#frame{white-space:nowrap}.language-picker{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid #607b70;border-radius:50%;background:#254139}.language-picker svg{width:24px;height:24px;pointer-events:none}.language-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.language-picker:focus-within{outline:3px solid #f4c776;outline-offset:2px}@media(max-width:420px){header{grid-template-columns:minmax(0,1fr) auto}header h1{margin-bottom:0}#frame{grid-row:2;grid-column:1}.language-picker{grid-column:2;grid-row:1 / span 2;align-self:start}}</style></head>
+<body><main><header><h1>斯诺克计分台</h1><span id="frame"></span><label class="language-picker"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7.5h14M5 16.5h14"/></svg></label></header>
+<div class="scores" id="scores"></div><p id="status" aria-live="polite"></p>
+<h2></h2><div id="balls" class="balls"></div><h2></h2><div class="fouls" id="fouls"></div>
+<div class="row"><button id="turn"></button><button id="undo"></button><button id="finish"></button><button id="reset"></button></div>
+<p id="log" aria-live="polite"></p><dialog id="dialog"><h2 id="question"></h2><div class="row" id="choices"></div></dialog></main>
 <script>
+const words={
+ 'zh-CN':['斯诺克计分台','第 # 局','球员','已胜 # 局','击球','单杆 # 分','进球得分','犯规 · 给对手加分','红 黄 绿 棕 蓝 粉 黑','交换球权','撤销','结束本局','新比赛','哪位球员赢得本局？','比分和局数归零，开始新比赛？','开始','取消','犯规','赢得本局','分','语言'],
+ en:['Snooker scoreboard','Frame #','Player','# frames won','at the table','Break: #','Ball potted','Foul · points to opponent','Red Yellow Green Brown Blue Pink Black','Switch player','Undo','End frame','New match','Who won the frame?','Reset all scores and start a new match?','Start','Cancel','Foul','won the frame','pts','Language'],
+ ko:['스누커 점수판','#프레임','선수','승리한 프레임: #','공격 중','브레이크 #점','포팅 득점','파울 · 상대 선수에게 점수 부여','빨강 노랑 초록 갈색 파랑 분홍 검정','선수 교대','실행 취소','프레임 종료','새 경기','이번 프레임의 승자는 누구인가요?','점수를 초기화하고 새 경기를 시작할까요?','시작','취소','파울','프레임 승리','점','언어'],
+ ja:['スヌーカー得点板','第#フレーム','プレーヤー','獲得フレーム数：#','プレー中','ブレイク：#点','ポットした球','ファウル · 相手に加点','赤 黄 緑 茶 青 ピンク 黒','プレーヤー交代','元に戻す','フレーム終了','新しい試合','このフレームの勝者は？','得点をリセットして新しい試合を始めますか？','開始','キャンセル','ファウル','フレーム獲得','点','言語']
+};
 const el=id=>document.getElementById(id), key='snooker-score-v1';
 const fresh=()=>({names:['球员 A','球员 B'],score:[0,0],wins:[0,0],active:0,run:0,frame:1,last:''});
-let state=fresh(),history=[];
-try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.state?.names?.length===2&&Array.isArray(saved.history)){state=saved.state;history=saved.history}}catch{}
+let state=fresh(), history=[],lang='zh-CN';
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved?.state?.names?.length===2 && Array.isArray(saved.history)){state=saved.state;history=saved.history}
+ const pref=localStorage.getItem(key+'-language');if(Object.hasOwn(words,pref))lang=pref;
+}catch{}
+const t=(i,n)=>words[lang][i].replace('#',String(n));
+const name=i=>state.names[i]===fresh().names[i]?t(2)+' '+['A','B'][i]:state.names[i];
+const ball=i=>t(8).split(' ')[i];
 function save(){try{localStorage.setItem(key,JSON.stringify({state,history}))}catch{}}
 function change(fn){history.push(structuredClone(state));if(history.length>256)history.shift();fn();save();render()}
 function button(parent,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
-const cards=[0,1].map(i=>{const c=document.createElement('section');c.className='card';const name=document.createElement('input');name.maxLength=24;name.setAttribute('aria-label','球员'+(i+1)+'姓名');name.onchange=()=>{state.names[i]=name.value.trim()||fresh().names[i];save();render()};const number=document.createElement('div'),meta=document.createElement('small');number.className='number';meta.className='meta';c.append(name,number,meta);el('scores').append(c);return {c,name,number,meta}});
-function render(){cards.forEach(({c,name,number,meta},i)=>{c.classList.toggle('active',i===state.active);name.value=state.names[i];number.textContent=state.score[i];meta.textContent='已胜 '+state.wins[i]+' 局'});el('frame').textContent='第 '+state.frame+' 局';el('status').textContent=state.names[state.active]+' 击球　·　单杆 '+state.run+' 分';el('log').textContent=state.last;el('undo').disabled=!history.length}
+const picker=document.createElement('select');
+for(const [code,label] of Object.entries({'zh-CN':'中文',en:'English',ko:'한국어',ja:'日本語'}))picker.add(new Option(label,code));
+picker.value=lang;picker.style.cssText='font:inherit;color:#eff7ef;background:#254139;padding:8px;border-radius:8px;max-width:100%';
+document.querySelector('.language-picker').append(picker);
+picker.onchange=()=>{lang=picker.value;try{localStorage.setItem(key+'-language',lang)}catch{}render()};
+const cards=[0,1].map(i=>{
+ const c=document.createElement('section');c.className='card';
+ const input=document.createElement('input');input.maxLength=24;
+ input.onchange=()=>{const v=input.value.trim();if(v!==name(i))state.names[i]=v||fresh().names[i];save();render()};
+ const num=document.createElement('div'),meta=document.createElement('small');num.className='number';meta.className='meta';c.append(input,num,meta);el('scores').append(c);return {c,input,num,meta};
+});
 const colors=['#d93644','#f2c337','#39855a','#925739','#367bd2','#ef91b2','#191e20'];
-['红','黄','绿','棕','蓝','粉','黑'].forEach((label,i)=>{const n=i+1,b=button(el('balls'),label+n,()=>change(()=>{state.score[state.active]+=n;state.run+=n;state.last=state.names[state.active]+' 打进'+label+'球，得 '+n+' 分'}));const dot=document.createElement('span');dot.className='ball';dot.style.setProperty('--c',colors[i]);b.prepend(dot)});
-for(const n of [4,5,6,7])button(el('fouls'),n+' 分',()=>change(()=>{const opponent=1-state.active;state.score[opponent]+=n;state.last=state.names[state.active]+' 犯规，'+state.names[opponent]+' 得 '+n+' 分';state.active=opponent;state.run=0}));
-el('turn').onclick=()=>change(()=>{state.active=1-state.active;state.run=0;state.last='已交换球权'});
+const balls=colors.map((color,i)=>{
+ const b=button(el('balls'),'',()=>change(()=>{state.score[state.active]+=i+1;state.run+=i+1;state.last={type:'ball',i,player:state.active}}));
+ const dot=document.createElement('span'),label=document.createElement('span');dot.className='ball';dot.style.setProperty('--c',color);b.append(dot,label);return label;
+});
+const fouls=[4,5,6,7].map(n=>button(el('fouls'),'',()=>change(()=>{const player=state.active;state.active=1-player;state.score[state.active]+=n;state.run=0;state.last={type:'foul',player,n}})));
+function last(){
+ const e=state.last;if(typeof e==='string')return lang==='zh-CN'?e:'';
+ if(e.type==='ball')return name(e.player)+' · '+ball(e.i)+' +'+(e.i+1);
+ if(e.type==='foul')return name(e.player)+' · '+t(17)+' · '+name(1-e.player)+' +'+e.n;
+ if(e.type==='frame')return name(e.player)+' · '+t(18)+' · '+e.score.join(' – ');
+ return t(9);
+}
+function render(){
+ document.documentElement.lang=lang;document.title=t(0);document.querySelector('h1').textContent=t(0);picker.setAttribute('aria-label',t(20));picker.title=t(20);
+ el('frame').textContent=t(1,state.frame);cards.forEach(({c,input,num,meta},i)=>{c.classList.toggle('active',state.active===i);input.value=name(i);input.setAttribute('aria-label',t(2)+' '+['A','B'][i]);num.textContent=state.score[i];meta.textContent=t(3,state.wins[i])});
+ el('status').textContent=name(state.active)+' · '+t(4)+' · '+t(5,state.run);
+ el('balls').previousElementSibling.textContent=t(6);el('fouls').previousElementSibling.textContent=t(7);
+ balls.forEach((label,i)=>{label.textContent=ball(i)+' '+(i+1)});fouls.forEach((b,i)=>{b.textContent=(i+4)+' '+t(19)});
+ ['turn','undo','finish','reset'].forEach((id,i)=>{el(id).textContent=t(9+i)});el('undo').disabled=!history.length;el('log').textContent=last();
+}
+function ask(title,options){el('question').textContent=title;const choices=el('choices');choices.replaceChildren();for(const [label,fn] of options)button(choices,label,()=>{el('dialog').close();fn()});button(choices,t(16),()=>el('dialog').close());el('dialog').showModal()}
+el('turn').onclick=()=>change(()=>{state.active=1-state.active;state.run=0;state.last={type:'turn'}});
 el('undo').onclick=()=>{if(history.length){state=history.pop();save();render()}};
-function ask(title,options){el('question').textContent=title;const choices=el('choices');choices.replaceChildren();for(const [label,fn] of options)button(choices,label,()=>{el('dialog').close();if(fn)fn()});button(choices,'取消',()=>el('dialog').close());el('dialog').showModal()}
-el('finish').onclick=()=>ask('哪位球员赢得本局？',state.names.map((name,i)=>[name,()=>change(()=>{state.wins[i]++;state.last='上一局：'+state.score.join(' – ')+'，'+name+' 获胜';state.frame++;state.score=[0,0];state.active=(state.frame-1)%2;state.run=0})]));
-el('reset').onclick=()=>ask('比分和局数归零，开始新比赛？',[['开始',()=>change(()=>{state={...fresh(),names:[...state.names]}})]]);
+el('finish').onclick=()=>ask(t(13),[0,1].map(i=>[name(i),()=>change(()=>{state.wins[i]++;state.last={type:'frame',player:i,score:[...state.score]};state.frame++;state.score=[0,0];state.active=(state.frame-1)%2;state.run=0})]));
+el('reset').onclick=()=>ask(t(14),[[t(15),()=>change(()=>{state={...fresh(),names:[...state.names]}})]]);
 render();
-</script></html>
+</script></body></html>
