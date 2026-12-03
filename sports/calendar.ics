@@ -6,13 +6,96 @@ METHOD:PUBLISH
 X-WR-CALNAME:中国体育赛事日历
 X-WR-TIMEZONE:America/New_York
 BEGIN:VEVENT
-UID:tabletennis-ittf-mixed-team-world-cup-2026-20261203-china-singapore@lizardli.top
-DTSTAMP:20261202T051700Z
+UID:freeski-fis-beijing-big-air-20261203-mens-qual-heat1-lin-hao-ji-enhua@l
+ izardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261203T054000Z
+DTEND:20261203T072500Z
+SUMMARY:自由式滑雪大跳台世界杯｜男子资格赛第一组：中
+ 国选手林浩、季恩华
+DESCRIPTION:男子自由式滑雪大跳台世界杯资格赛第一组；北
+ 京首钢大跳台当地12月3日13:40至15:25；美东12月3日00:40至02
+ :25；中国选手Lin Hao、Ji Enhua参赛；每组前7名晋级决赛，
+ 是关键晋级轮次；来源：https://www.fis-ski.com/freeski-park-and-
+ pipe/news/2026-27/freeski-s-finest-set-for-showdown-at-shougang-for-beijin
+ g-big-air
+URL:https://www.fis-ski.com/freeski-park-and-pipe/news/2026-27/freeski-s-fi
+ nest-set-for-showdown-at-shougang-for-beijing-big-air
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:football-eaff-u15-womens-2026-20261203-china-japan@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261203T063000Z
+DTEND:20261203T083000Z
+SUMMARY:足球｜东亚U15女足锦标赛：中国U15女足 vs 日本U15女
+ 足
+DESCRIPTION:东亚U15女足锦标赛第三比赛日；苏州太湖足球运
+ 动中心当地12月3日14:30；美东12月3日01:30；中国U15女足对
+ 阵日本U15女足，亚洲同龄强队对话；来源：https://www.thecf
+ a.cn/qttz/20261106/38391.html
+URL:https://www.thecfa.cn/qttz/20261106/38391.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freeski-fis-beijing-big-air-20261203-mens-qual-heat2-huang-congsen-yan-
+ weiwen-liu-xinpeng@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261203T101500Z
+DTEND:20261203T120000Z
+SUMMARY:自由式滑雪大跳台世界杯｜男子资格赛第二组：中
+ 国选手黄聪森、闫伟文、刘新鹏
+DESCRIPTION:男子自由式滑雪大跳台世界杯资格赛第二组；北
+ 京首钢大跳台当地12月3日18:15至20:00；美东12月3日05:15至07
+ :00；中国选手Huang Congsen、Yan Weiwen、Liu Xinpeng参赛；每组
+ 前7名晋级决赛，是关键晋级轮次；来源：https://www.fis-ski
+ .com/freeski-park-and-pipe/news/2026-27/freeski-s-finest-set-for-showdown-
+ at-shougang-for-beijing-big-air
+URL:https://www.fis-ski.com/freeski-park-and-pipe/news/2026-27/freeski-s-fi
+ nest-set-for-showdown-at-shougang-for-beijing-big-air
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-ittf-mixed-team-world-cup-2026-20261203-china-singapore@liz
+ ardli.top
+DTSTAMP:20261203T050300Z
 DTSTART:20261203T113000Z
 DTEND:20261203T133000Z
-SUMMARY:乒乓球｜混团世界杯：中国 vs 新加坡
-DESCRIPTION:小组赛；成都当地12月3日19:30；美东12月3日06:30；中国队世界杯小组赛；占位时长2小时。
+SUMMARY:乒乓球｜混合团体世界杯：中国 vs 新加坡
+DESCRIPTION:第一阶段小组赛；成都当地12月3日19:30；美东12
+ 月3日06:30；中国队争取保持小组赛强势表现，为后续排
+ 名赛争取有利位置；来源：https://www.ittf.com/tournament/3378/
 URL:https://www.ittf.com/tournament/3378/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261203-womens-100m-breaststroke-tang
+ -qianting@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261203T120200Z
+DTEND:20261203T121200Z
+SUMMARY:游泳｜短池世锦赛：唐钱婷女子100米蛙泳决赛
+DESCRIPTION:女子100米蛙泳决赛；北京当地12月3日20:02；美东1
+ 2月3日07:02；唐钱婷半决赛游出世界纪录1:02.17，具备争冠
+ 实力；来源：https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFF
+ FFFFFFF1E.pdf
+URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -21,12 +104,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snooker-uk-championship-2026-20261203-ding-junhui-wu-yize@lizardli.top
-DTSTAMP:20261202T051700Z
+DTSTAMP:20261203T050300Z
 DTSTART:20261203T130000Z
 DTEND:20261203T170000Z
-SUMMARY:斯诺克｜英锦赛：丁俊晖 vs 吴宜泽
-DESCRIPTION:第二轮（11局6胜）；美东12月3日08:00；中国德比；占位时长4小时。
-URL:https://orderofplay.snooker.org/res/index.asp?template=45
+SUMMARY:斯诺克｜英锦赛16强：丁俊晖 vs 吴宜泽
+DESCRIPTION:英国锦标赛第二轮16强战；约克当地12月3日13:00
+ ；美东12月3日08:00；中国德比，胜者晋级八强；时长按4
+ 小时估算；来源：https://www.wst.tv/match-centre/6aef0b3a-6e34-4a89
+ -b17f-060bb412b441
+URL:https://www.wst.tv/match-centre/6aef0b3a-6e34-4a89-b17f-060bb412b441
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -34,13 +120,17 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:snooker-uk-championship-2026-20261203-zhao-xintong-zhang-anda@lizardli.top
-DTSTAMP:20261202T051700Z
+UID:snooker-uk-championship-2026-20261203-zhao-xintong-zhang-anda@lizardli.
+ top
+DTSTAMP:20261203T050300Z
 DTSTART:20261203T190000Z
 DTEND:20261203T230000Z
-SUMMARY:斯诺克｜英锦赛：赵心童 vs 张安达
-DESCRIPTION:第二轮（11局6胜）；美东12月3日14:00；中国德比，争夺16强席位；占位时长4小时。
-URL:https://orderofplay.snooker.org/res/index.asp?template=45
+SUMMARY:斯诺克｜英锦赛16强：赵心童 vs 张安达
+DESCRIPTION:英国锦标赛第二轮16强战；约克当地12月3日19:00
+ ；美东12月3日14:00；中国德比，胜者晋级八强；时长按4
+ 小时估算；来源：https://www.wst.tv/match-centre/6aef0b3a-6e34-4a89
+ -b17f-060bb412b441
+URL:https://www.wst.tv/match-centre/6aef0b3a-6e34-4a89-b17f-060bb412b441
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -48,12 +138,92 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tabletennis-ittf-mixed-team-world-cup-2026-20261204-china-sweden@lizardli.top
-DTSTAMP:20261202T051700Z
+UID:swimming-world-aquatics-25m-2026-20261204-mixed-4x50m-freestyle-relay-c
+ hina@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261204T020600Z
+DTEND:20261204T021600Z
+SUMMARY:游泳｜短池世锦赛：中国混合4×50米自由泳接力预
+ 赛
+DESCRIPTION:混合4×50米自由泳接力预赛第二组；北京当地12
+ 月4日10:06；美东12月3日21:06（当地日期跨日）；中国队列
+ 第2组第8道，争取晋级决赛；报名成绩未列，暂不预测奖
+ 牌；来源：https://www.omegatiming.com/File/00011A0008C90107FFFFFFFFFF
+ FFFF07.pdf
+URL:https://www.omegatiming.com/File/00011A0008C90107FFFFFFFFFFFFFF07.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-womens-200m-breaststroke-hu-q
+ ianhe@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261204T022200Z
+DTEND:20261204T023200Z
+SUMMARY:游泳｜短池世锦赛：胡倩荷女子200米蛙泳预赛
+DESCRIPTION:女子200米蛙泳预赛第二组；北京当地12月4日10:22
+ ；美东12月3日21:22（当地日期跨日）；胡倩荷报名成绩2:1
+ 8.39，处于本组前列，关注其晋级表现；来源：https://www.o
+ megatiming.com/File/00011A0008C90107FFFFFFFFFFFFFF07.pdf
+URL:https://www.omegatiming.com/File/00011A0008C90107FFFFFFFFFFFFFF07.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-womens-100m-butterfly-zhang-y
+ ufei@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261204T030500Z
+DTEND:20261204T031500Z
+SUMMARY:游泳｜短池世锦赛：张雨霏女子100米蝶泳预赛
+DESCRIPTION:女子100米蝶泳预赛第四组；北京当地12月4日11:05
+ ；美东12月3日22:05（当地日期跨日）；张雨霏报名成绩54.
+ 87，具备晋级竞争力；来源：https://www.omegatiming.com/File/000
+ 11A0008C90107FFFFFFFFFFFFFF07.pdf
+URL:https://www.omegatiming.com/File/00011A0008C90107FFFFFFFFFFFFFF07.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-mens-4x200m-freestyle-relay-c
+ hina@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261204T033200Z
+DTEND:20261204T034700Z
+SUMMARY:游泳｜短池世锦赛：中国男子4×200米自由泳接力预
+ 赛
+DESCRIPTION:男子4×200米自由泳接力预赛第一组；北京当地12
+ 月4日11:32；美东12月3日22:32（当地日期跨日）；中国队报
+ 名成绩7:00.91位列前四，属于有竞争力的关键晋级战；来
+ 源：https://www.omegatiming.com/File/00011A00080101F80101FFFFFFFFFF00.pd
+ f
+URL:https://www.omegatiming.com/File/00011A00080101F80101FFFFFFFFFF00.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-ittf-mixed-team-world-cup-2026-20261204-china-sweden@lizard
+ li.top
+DTSTAMP:20261203T050300Z
 DTSTART:20261204T040000Z
 DTEND:20261204T060000Z
-SUMMARY:乒乓球｜混团世界杯：中国 vs 瑞典
-DESCRIPTION:小组赛；成都当地12月4日12:00；美东12月3日23:00（当地日期跨日）；中国队小组赛；占位时长2小时。
+SUMMARY:乒乓球｜混合团体世界杯：中国 vs 瑞典
+DESCRIPTION:第一阶段小组赛；成都当地12月4日12:00；美东12
+ 月3日23:00（当地日期跨日）；瑞典具备较强男子阵容，
+ 是中国队小组赛阶段的重要对手；来源：https://www.ittf.com
+ /tournament/3378/
 URL:https://www.ittf.com/tournament/3378/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -62,13 +232,35 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:swimming-world-aquatics-25m-2026-20261204-womens-1500m-li-bingjie@lizardli.top
-DTSTAMP:20261202T051700Z
+UID:football-yongchuan-womens-tournament-2026-20261204-china-malawi@lizardl
+ i.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261204T113500Z
+DTEND:20261204T133500Z
+SUMMARY:足球｜永川国际女足锦标赛：中国女足 vs 马拉维女
+ 足
+DESCRIPTION:比赛日3；永川体育中心体育场当地12月4日19:35；
+ 美东12月4日06:35；国际A级赛，中国女足本届赛事最后一
+ 战；来源：https://www.thecfa.cn/qttz/20261111/38416.html
+URL:https://www.thecfa.cn/qttz/20261111/38416.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-womens-1500m-li-bingjie@lizar
+ dli.top
+DTSTAMP:20261203T050300Z
 DTSTART:20261204T124000Z
 DTEND:20261204T130000Z
-SUMMARY:游泳｜短池世锦赛：李冰洁女子1500米自由泳快组
-DESCRIPTION:女子1500米自由泳计时决赛快组；北京当地12月4日20:40；美东12月4日07:40；李冰洁报名成绩15:34.09位列前列，具备奖牌竞争力；占位时长20分钟。
-URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
+SUMMARY:游泳｜短池世锦赛：李冰洁女子1500米自由泳最快组
+DESCRIPTION:女子1500米自由泳计时决赛最快组；北京当地12月
+ 4日20:40；美东12月4日07:40；李冰洁报名成绩15:34.09，位列
+ 前三种子并有奖牌竞争力；来源：https://www.omegatiming.com/F
+ ile/00011A00080201F30104FFFFFFFFFF00.pdf
+URL:https://www.omegatiming.com/File/00011A00080201F30104FFFFFFFFFF00.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -76,13 +268,18 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tabletennis-ittf-mixed-team-world-cup-2026-20261202-china-france@lizardli.top
-DTSTAMP:20261202T053000Z
-DTSTART:20261202T093000Z
-DTEND:20261202T113000Z
-SUMMARY:乒乓球｜混团世界杯：中国 vs 法国
-DESCRIPTION:小组赛；成都当地12月2日17:30；美东12月2日04:30；强队对话，关注中国队混团阵容与法国队勒布伦兄弟；占位时长2小时。
-URL:https://www.ittf.com/tournament/3378/
+UID:swimming-world-aquatics-25m-2026-20261205-womens-400m-individual-medley
+ -yu-yiting-yu-zidi@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261205T022200Z
+DTEND:20261205T023200Z
+SUMMARY:游泳｜短池世锦赛：余依婷、余子迪女子400米个人
+ 混合泳预赛
+DESCRIPTION:女子400米个人混合泳预赛第四组；北京当地12月5
+ 日10:22；美东12月4日21:22（当地日期跨日）；余依婷报名
+ 成绩4:22.74列前位，余子迪4:27.34，同组争取晋级；来源：
+ https://www.omegatiming.com/File/00011A0008C90109FFFFFFFFFFFFFF09.pdf
+URL:https://www.omegatiming.com/File/00011A0008C90109FFFFFFFFFFFFFF09.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -90,69 +287,17 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:swimming-world-aquatics-25m-2026-20261202-mens-100m-backstroke-xu-jiayu@lizardli.top
-DTSTAMP:20261202T053000Z
-DTSTART:20261202T110900Z
-DTEND:20261202T111900Z
-SUMMARY:游泳｜短池世锦赛：徐嘉余男子100米仰泳决赛
-DESCRIPTION:男子100米仰泳决赛；北京当地12月2日19:09；美东12月2日06:09；徐嘉余已晋级决赛，争夺奖牌；占位时长10分钟。
-URL:https://www.worldaquatics.com/news/4617463/day-1
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:swimming-world-aquatics-25m-2026-20261202-womens-50m-butterfly-zhang-yufei@lizardli.top
-DTSTAMP:20261202T053000Z
-DTSTART:20261202T120800Z
-DTEND:20261202T121800Z
-SUMMARY:游泳｜短池世锦赛：张雨霏女子50米蝶泳决赛
-DESCRIPTION:女子50米蝶泳决赛；北京当地12月2日20:08；美东12月2日07:08；张雨霏已晋级决赛，具备奖牌竞争力；占位时长10分钟。
-URL:https://www.worldaquatics.com/news/4617463/day-1
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:swimming-world-aquatics-25m-2026-20261202-womens-800m-freestyle-li-bingjie-ma-yonghui@lizardli.top
-DTSTAMP:20261202T053000Z
-DTSTART:20261202T122400Z
-DTEND:20261202T124400Z
-SUMMARY:游泳｜短池世锦赛：李冰洁、马永慧女子800米自由泳快组
-DESCRIPTION:女子800米自由泳计时决赛最后一组；北京当地12月2日20:24；美东12月2日07:24；李冰洁报名成绩8:12.25、马永慧8:14.82，均列前列，具备奖牌竞争力；占位时长20分钟。
-URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-uk-championship-2026-20261202-mark-selby-chang-bingyu@lizardli.top
-DTSTAMP:20261202T053000Z
-DTSTART:20261202T130000Z
-DTEND:20261202T170000Z
-SUMMARY:斯诺克｜英锦赛16强：马克·塞尔比 vs 常冰玉
-DESCRIPTION:第二轮（11局6胜）；约克当地12月2日13:00；美东12月2日08:00；常冰玉挑战世界顶尖名将塞尔比，争夺八强席位；占位时长4小时。
-URL:https://www.wst.tv/match-centre/bfa8d517-9d3b-420c-a5d0-d53387a246bf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:football-premier-league-2026-20261202-manchester-city-leeds-united@lizardli.top
-DTSTAMP:20261202T053000Z
-DTSTART:20261202T193000Z
-DTEND:20261202T213000Z
-SUMMARY:足球｜英超：曼城 vs 利兹联
-DESCRIPTION:英超联赛；曼彻斯特当地12月2日19:30；美东12月2日14:30；曼城主场比赛，关注争冠积分；占位时长2小时。
-URL:https://www.mancity.com/fixtures/mens
+UID:swimming-world-aquatics-25m-2026-20261205-womens-50m-breaststroke-tang-
+ qianting@lizardli.top
+DTSTAMP:20261203T050300Z
+DTSTART:20261205T035700Z
+DTEND:20261205T040700Z
+SUMMARY:游泳｜短池世锦赛：唐钱婷女子50米蛙泳预赛
+DESCRIPTION:女子50米蛙泳预赛第五组；北京当地12月5日11:57
+ ；美东12月4日22:57（当地日期跨日）；唐钱婷报名成绩28.
+ 98，位列前列，值得关注；来源：https://www.omegatiming.com/Fi
+ le/00011A0008C90109FFFFFFFFFFFFFF09.pdf
+URL:https://www.omegatiming.com/File/00011A0008C90109FFFFFFFFFFFFFF09.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
