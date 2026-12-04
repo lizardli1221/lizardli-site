@@ -351,6 +351,25 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:freeski-fis-beijing-big-air-20261205-women-final@lizardli.top
+DTSTAMP:20261204T180623Z
+DTSTART:20261205T053000Z
+DTEND:20261205T063000Z
+SUMMARY:自由式滑雪｜北京大跳台世界杯女子决赛：刘梦婷
+ 等三名中国选手
+DESCRIPTION:北京首钢滑雪大跳台，12月5日13:30（美东00:30）
+ ；刘梦婷资格赛第一，张家盈、程家慧同获决赛资格。
+ 名单：https://www.sport.gov.cn/n20001280/n20067662/n20067613/c30213243/
+ content.html；时长按1小时占位。 来源：https://www.fis-ski.com/
+ DB/freestyle-freeski/live.html
+URL:https://www.fis-ski.com/DB/freestyle-freeski/live.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:football-eaff-u15-womens-2026-20261205-chinese-taipei-china@lizardli.to
  p
 DTSTAMP:20261204T085900Z
@@ -362,6 +381,45 @@ DESCRIPTION:苏州太湖足球运动中心当地12月5日14:30；第四比
  分钟估算；来源：https://eaff.com/competitions/wu15cs2026/index_c.h
  tml
 URL:https://eaff.com/competitions/wu15cs2026/index_c.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snowboard-fis-beijing-big-air-20261205-men-final@lizardli.top
+DTSTAMP:20261204T180623Z
+DTSTART:20261205T103000Z
+DTEND:20261205T113000Z
+SUMMARY:单板滑雪｜北京大跳台世界杯男子决赛：苏翊鸣、
+ 王梓阳、赵英旭
+DESCRIPTION:北京首钢滑雪大跳台，12月5日18:30（美东05:30）
+ ；苏翊鸣、王梓阳资格赛分列第二、第三，赵英旭也列
+ 入正式决赛出场名单；时长按1小时占位。 来源：https://w
+ ww.fis-ski.com/DB/v2/download/competition-attachment/35e7ae15-612d-40b2-87
+ bb-3b6fa0828e13.pdf
+URL:https://www.fis-ski.com/DB/v2/download/competition-attachment/35e7ae15-
+ 612d-40b2-87bb-3b6fa0828e13.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snowboard-fis-beijing-big-air-20261205-women-final@lizardli.top
+DTSTAMP:20261204T180623Z
+DTSTART:20261205T103000Z
+DTEND:20261205T113000Z
+SUMMARY:单板滑雪｜北京大跳台世界杯女子决赛：JIN Rongxi
+DESCRIPTION:北京首钢滑雪大跳台，12月5日18:30（美东05:30）
+ ；FIS正式决赛出场名单确认中国选手JIN Rongxi参赛；与男
+ 子决赛同场次开场；时长按1小时占位。 来源：https://www.
+ fis-ski.com/DB/v2/download/competition-attachment/1516cb25-2836-4997-8b62-
+ 2231754d2df1.pdf
+URL:https://www.fis-ski.com/DB/v2/download/competition-attachment/1516cb25-
+ 2836-4997-8b62-2231754d2df1.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -402,6 +460,26 @@ DESCRIPTION:常州大学体育馆当地12月5日19:00；A级常规赛第九
  ey-ball.win/zh/cvl/matches/2026-12-05-jiangsu-vs-shanghai-women/
 URL:https://volley-ball.win/zh/cvl/matches/2026-12-05-jiangsu-vs-shanghai-w
  omen/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261205-women-100m-butterfly-final@li
+ zardli.top
+DTSTAMP:20261204T180623Z
+DTSTART:20261205T110200Z
+DTEND:20261205T111000Z
+SUMMARY:游泳｜短池世锦赛女子100米蝶泳决赛：张雨霏、王
+ 一淳
+DESCRIPTION:北京国家游泳中心，12月5日19:02（美东06:02）；
+ 张雨霏和王一淳在半决赛分别排名第三、第七并晋级；
+ 时长按下一项开赛时间估算。晋级：https://www.omegatiming.co
+ m/File/00011A00080204EC0102FFFFFFFFFF01.pdf 来源：https://www.omegatimi
+ ng.com/File/00011A0008CB010AFFFFFFFFFFFFFF6E.pdf
+URL:https://www.omegatiming.com/File/00011A0008CB010AFFFFFFFFFFFFFF6E.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
