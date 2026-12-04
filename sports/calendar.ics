@@ -98,6 +98,25 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-womens-200m-breaststroke-fina
+ l-hu-qianhe@lizardli.top
+DTSTAMP:20261204T085900Z
+DTSTART:20261204T111000Z
+DTEND:20261204T112000Z
+SUMMARY:游泳｜短池世锦赛：胡倩荷女子200米蛙泳决赛
+DESCRIPTION:北京水立方当地12月4日19:10；美东12月4日6:10；预
+ 赛第五2:18.76，争取奖牌；时长估计10分钟；官方赛程：ht
+ tps://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf；晋
+ 级结果：https://medalscores.com/swimming/beijing-25m-2026-women-s-200m
+ -breaststroke-heats/
+URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:football-yongchuan-womens-tournament-2026-20261204-china-malawi@lizardl
  i.top
 DTSTAMP:20261203T050300Z
@@ -109,6 +128,85 @@ DESCRIPTION:比赛日3；永川体育中心体育场当地12月4日19:35；
  美东12月4日06:35；国际A级赛，中国女足本届赛事最后一
  战；来源：https://www.thecfa.cn/qttz/20261111/38416.html
 URL:https://www.thecfa.cn/qttz/20261111/38416.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-mens-50m-backstroke-final-xu-
+ jiayu@lizardli.top
+DTSTAMP:20261204T085900Z
+DTSTART:20261204T114500Z
+DTEND:20261204T115500Z
+SUMMARY:游泳｜短池世锦赛：徐嘉余男子50米仰泳决赛
+DESCRIPTION:北京水立方当地12月4日19:45；美东12月4日6:45；半
+ 决赛第三22.30，有奖牌竞争力；时长估计10分钟；官方赛
+ 程：https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pd
+ f；晋级结果：https://medalscores.com/swimming/beijing-25m-2026-men-s
+ -50m-backstroke-semi/
+URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-womens-100m-butterfly-semi-yu
+ -zhang-wang@lizardli.top
+DTSTAMP:20261204T085900Z
+DTSTART:20261204T115400Z
+DTEND:20261204T120400Z
+SUMMARY:游泳｜短池世锦赛：余依婷、张雨霏、王一淳女子1
+ 00米蝶泳半决赛
+DESCRIPTION:北京水立方当地12月4日19:54；美东12月4日6:54；预
+ 赛第6、11、12名晋级，争夺决赛资格；时长估计10分钟；
+ 官方赛程：https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFF
+ FFFF1E.pdf；晋级结果：https://medalscores.com/swimming/beijing-25m-2
+ 026-women-s-100m-butterfly-heats/
+URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-mens-100m-butterfly-semi-chen
+ -xu@lizardli.top
+DTSTAMP:20261204T085900Z
+DTSTART:20261204T121200Z
+DTEND:20261204T122200Z
+SUMMARY:游泳｜短池世锦赛：陈俊儿、徐放男子100米蝶泳半
+ 决赛
+DESCRIPTION:北京水立方当地12月4日20:12；美东12月4日7:12；预
+ 赛第15、20名，均列晋级标记，争取决赛资格；时长估计1
+ 0分钟；官方赛程：https://www.omegatiming.com/File/00011A0008FFFFFF
+ FFFFFFFFFFFFFF1E.pdf；晋级结果：https://medalscores.com/swimming/bei
+ jing-25m-2026-men-s-100m-butterfly-heats/
+URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:swimming-world-aquatics-25m-2026-20261204-mens-100m-im-final-pan-zhanle
+ @lizardli.top
+DTSTAMP:20261204T085900Z
+DTSTART:20261204T124000Z
+DTEND:20261204T125000Z
+SUMMARY:游泳｜短池世锦赛：潘展乐男子100米个人混合泳决
+ 赛
+DESCRIPTION:北京水立方当地12月4日20:40；美东12月4日7:40；半
+ 决赛第六51.38，与多位世界名将争夺奖牌；时长估计10分
+ 钟；官方赛程：https://www.omegatiming.com/File/00011A0008FFFFFFFFFF
+ FFFFFFFFFF1E.pdf；晋级结果：https://medalscores.com/swimming/beijing
+ -25m-2026-men-s-100m-medley-semi/
+URL:https://www.omegatiming.com/File/00011A0008FFFFFFFFFFFFFFFFFFFF1E.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
