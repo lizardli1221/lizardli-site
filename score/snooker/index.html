@@ -175,10 +175,28 @@ for(let n=15;n>=1;n--)el('initialReds').add(new Option(String(n),String(n)));
 el('settingsButton').onclick=()=>el('settings').showModal();
 el('done').onclick=()=>el('settings').close();
 el('showOver').onchange=e=>{prefs.showOver=e.target.checked;persistPrefs();render()};
-el('initialReds').onchange=e=>{prefs.reds=Number(e.target.value);persistPrefs();render()};
+function frameHasScore(){
+ if(state.score.some(points=>points!==0))return true;
+ return entries.slice(state.matchStart||0).some(entry=>entry.frame===state.frame&&entry.event.type!=='frame');
+}
+const immediateRedsHelp={
+ 'zh-CN':'本局尚未得分，更改会立即生效。',
+ en:'No points scored this frame. Changes apply immediately.',
+ ko:'아직 득점이 없어 이번 프레임에 바로 적용됩니다.',
+ ja:'このフレームはまだ無得点のため、変更はすぐに反映されます。'
+};
+el('initialReds').onchange=e=>{
+ const reds=Number(e.target.value);
+ if(!Number.isInteger(reds)||reds<1||reds>15)return;
+ prefs.reds=reds;persistPrefs();
+ if(!frameHasScore()&&(state.initialReds!==reds||state.table!==initialTable())){
+  change(()=>{state.initialReds=reds;state.table=initialTable()});
+ }else render();
+};
 function render(){
  const labels=settingsCopy[lang];
  ['settingsHeading','showLabel','redsLabel','redsHelp','done'].forEach((id,i)=>el(id).textContent=labels[i]);
+ if(!frameHasScore())el('redsHelp').textContent=immediateRedsHelp[lang];
  el('settingsButton').title=labels[0];el('settingsButton').setAttribute('aria-label',labels[0]);
  el('showOver').checked=prefs.showOver;el('initialReds').value=String(prefs.reds);
  el('tablePanel').hidden=!prefs.showOver;
