@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>斯诺克计分板</title><style>*{box-sizing:border-box}body{margin:0;background:#0c201c;color:#eff7ef;font:16px system-ui,sans-serif}main{max-width:740px;margin:auto;padding:24px 16px}header,.scores,.row,.fouls{display:flex;align-items:center;gap:8px}header{justify-content:space-between}h1{font-size:clamp(24px,5vw,38px)}h2{font-size:18px;margin:22px 0 10px}.scores{margin-top:15px}.card{width:50%;padding:16px;background:#15342c;border:1px solid #476158;border-radius:16px}.active{border-color:#ecd18e;background:#214638}.number{font-size:clamp(52px,10vw,84px);font-weight:650;line-height:1.15}.meta,#status{color:#e4d6b4}input,button,select{font:inherit}input{width:100%;color:inherit;background:transparent;border:0;border-bottom:1px solid #718878}button{cursor:pointer;background:#254139;color:#eff7ef;border:1px solid #607b70;border-radius:9px;min-height:46px;padding:8px 10px}button:disabled{opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f4c776}.balls{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}.ball{display:block;width:27px;height:27px;margin:0 auto 5px;border-radius:50%;background:var(--c);border:1px solid #ffffff55;box-shadow:inset -3px -4px 5px #0004}.fouls button{flex:1}.row{margin-top:16px;flex-wrap:wrap}#turn{background:#dcc58c;color:#192d25}dialog{border:0;border-radius:14px;max-width:90vw}dialog::backdrop{background:#0008}header{display:grid;grid-template-columns:minmax(0,1fr) auto auto}#frame{white-space:nowrap}.language-picker{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid #607b70;border-radius:50%;background:#254139}.language-picker svg{width:24px;height:24px;pointer-events:none}.language-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.language-picker:focus-within{outline:3px solid #f4c776;outline-offset:2px}@media(max-width:420px){header{grid-template-columns:minmax(0,1fr) auto}header h1{margin-bottom:0}#frame{grid-row:2;grid-column:1}.language-picker{grid-column:2;grid-row:1 / span 2;align-self:start}}details{margin:20px 0;border-top:1px solid #547064}summary{padding:14px 0;cursor:pointer;font-weight:650}.records{max-height:24rem;overflow:auto}.record{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 0;gap:6px;border-top:1px solid #31493f}.record small{display:block;color:#d8ceac}.record strong{font-variant-numeric:tabular-nums}.card{position:relative}.card input{position:relative;z-index:1}.card-select{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;border-radius:inherit}.card-select:hover{box-shadow:inset 0 0 0 1px #ecd18e}.frame-history{margin:0;border-color:#415b51}.frame-history summary{padding:12px 4px;font-variant-numeric:tabular-nums}.frame-history summary small{display:inline-block;margin-left:12px;color:#ddceaa;font-weight:400}.frame-history .record,.frame-history p{margin-left:16px}.record-ball{display:inline-block;width:1em;height:1em;vertical-align:-.13em;margin-inline-end:.45em;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffffad,transparent 31%),var(--ball-color);box-shadow:inset -1px -2px 3px #0004,0 0 0 1px #a7b4ab}.frame-history .record{margin-inline:0;grid-template-columns:minmax(0,1fr) minmax(7ch,max-content) minmax(0,1fr);align-items:center;padding-inline:6px}.record .scorer{grid-row:1;overflow-wrap:anywhere}.record .side-a{grid-column:1;text-align:left}.record .side-b{grid-column:3;text-align:right}.record .scoreline{grid-column:2;grid-row:1;text-align:center;white-space:nowrap}</style></head>
-<body><main><header><h1>斯诺克计分板</h1><span id="frame"></span><label class="language-picker"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7.5h14M5 16.5h14"/></svg></label></header>
-<div class="scores" id="scores"></div><p id="status" aria-live="polite"></p>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>斯诺克计分板</title><style>*{box-sizing:border-box}body{margin:0;background:#0c201c;color:#eff7ef;font:16px system-ui,sans-serif}main{max-width:740px;margin:auto;padding:24px 16px}header,.scores,.row,.fouls{display:flex;align-items:center;gap:8px}header{justify-content:space-between}h1{font-size:clamp(24px,5vw,38px)}h2{font-size:18px;margin:22px 0 10px}.scores{margin-top:15px}.card{width:50%;padding:16px;background:#15342c;border:1px solid #476158;border-radius:16px}.active{border-color:#ecd18e;background:#214638}.number{font-size:clamp(52px,10vw,84px);font-weight:650;line-height:1.15}.meta,#status{color:#e4d6b4}input,button,select{font:inherit}input{width:100%;color:inherit;background:transparent;border:0;border-bottom:1px solid #718878}button{cursor:pointer;background:#254139;color:#eff7ef;border:1px solid #607b70;border-radius:9px;min-height:46px;padding:8px 10px}button:disabled{opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f4c776}.balls{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}.ball{display:block;width:27px;height:27px;margin:0 auto 5px;border-radius:50%;background:var(--c);border:1px solid #ffffff55;box-shadow:inset -3px -4px 5px #0004}.fouls button{flex:1}.row{margin-top:16px;flex-wrap:wrap}#turn{background:#dcc58c;color:#192d25}dialog{border:0;border-radius:14px;max-width:90vw}dialog::backdrop{background:#0008}header{display:grid;grid-template-columns:minmax(0,1fr) auto auto}#frame{white-space:nowrap}.language-picker{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid #607b70;border-radius:50%;background:#254139}.language-picker svg{width:24px;height:24px;pointer-events:none}.language-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.language-picker:focus-within{outline:3px solid #f4c776;outline-offset:2px}@media(max-width:420px){header{grid-template-columns:minmax(0,1fr) auto}header h1{margin-bottom:0}#frame{grid-row:2;grid-column:1}.language-picker{grid-column:2;grid-row:1 / span 2;align-self:start}}details{margin:20px 0;border-top:1px solid #547064}summary{padding:14px 0;cursor:pointer;font-weight:650}.records{max-height:24rem;overflow:auto}.record{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 0;gap:6px;border-top:1px solid #31493f}.record small{display:block;color:#d8ceac}.record strong{font-variant-numeric:tabular-nums}.card{position:relative}.card input{position:relative;z-index:1}.card-select{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;border-radius:inherit}.card-select:hover{box-shadow:inset 0 0 0 1px #ecd18e}.frame-history{margin:0;border-color:#415b51}.frame-history summary{padding:12px 4px;font-variant-numeric:tabular-nums}.frame-history summary small{display:inline-block;margin-left:12px;color:#ddceaa;font-weight:400}.frame-history .record,.frame-history p{margin-left:16px}.record-ball{display:inline-block;width:1em;height:1em;vertical-align:-.13em;margin-inline-end:.45em;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffffad,transparent 31%),var(--ball-color);box-shadow:inset -1px -2px 3px #0004,0 0 0 1px #a7b4ab}.frame-history .record{margin-inline:0;grid-template-columns:minmax(0,1fr) minmax(7ch,max-content) minmax(0,1fr);align-items:center;padding-inline:6px}.record .scorer{grid-row:1;overflow-wrap:anywhere}.record .side-a{grid-column:1;text-align:left}.record .side-b{grid-column:3;text-align:right}.record .scoreline{grid-column:2;grid-row:1;text-align:center;white-space:nowrap}.table-panel{margin-top:12px;padding:12px 16px;background:#173b31;border-radius:12px}.table-panel strong,.table-panel span,.table-panel small{display:block}.table-panel .over{color:#f3cf75}.table-panel span,.table-panel small{margin-top:4px;color:#d2ded7}.table-panel details{margin:5px 0 0;border:0}.table-panel summary{padding:4px 0;font-size:.9em}.table-panel select{padding:8px;max-width:100%}.header-tools{display:flex;gap:8px;align-items:center}#settingsButton{font-size:23px;border-radius:50%;width:44px;height:44px;min-height:44px;padding:0}#settings{width:min(350px,90vw)}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}.setting-row input{width:22px;height:22px;accent-color:#246041}.setting-row select{font:inherit;padding:5px}.table-panel[hidden]{display:none}#redsHelp{font-size:14px}#settings .settings-actions{text-align:right}@media(max-width:420px){.header-tools{grid-column:2;grid-row:1 / span 2;align-self:start}}</style></head>
+<body><main><header><h1>斯诺克计分板</h1><span id="frame"></span><div class="header-tools"><button id="settingsButton" type="button" aria-haspopup="dialog">⚙</button><label class="language-picker"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7.5h14M5 16.5h14"/></svg></label></div></header>
+<div class="scores" id="scores"></div><section class="table-panel" id="tablePanel"><strong id="tableStatus" aria-live="polite"></strong><span id="tableInfo"></span><details><summary id="adjustTitle"></summary><select id="tableState"></select><small id="tableNote"></small></details></section><p id="status" aria-live="polite"></p>
 <h2></h2><div id="balls" class="balls"></div><h2></h2><div class="fouls" id="fouls"></div>
 <div class="row"><button id="turn"></button><button id="undo"></button><button id="finish"></button><button id="reset"></button></div>
-<p id="log" aria-live="polite"></p><details id="ledger"><summary id="ledgerTitle"></summary><div id="records" class="records"></div></details><dialog id="dialog"><h2 id="question"></h2><div class="row" id="choices"></div></dialog></main>
+<p id="log" aria-live="polite"></p><details id="ledger"><summary id="ledgerTitle"></summary><div id="records" class="records"></div></details><dialog id="settings" aria-labelledby="settingsHeading"><h2 id="settingsHeading"></h2><label class="setting-row"><span id="showLabel"></span><input id="showOver" type="checkbox"></label><label class="setting-row"><span id="redsLabel"></span><select id="initialReds"></select></label><p id="redsHelp"></p><div class="settings-actions"><button type="button" id="done"></button></div></dialog><dialog id="dialog"><h2 id="question"></h2><div class="row" id="choices"></div></dialog></main>
 <script>
 const words={
  'zh-CN':['斯诺克计分板','第 # 局','球员','已胜 # 局','击球','单杆 # 分','进球得分','犯规 · 给对手加分','红 黄 绿 棕 蓝 粉 黑','交换球权','撤销','结束本局','新比赛','哪位球员赢得本局？','比分和局数归零，开始新比赛？','开始','取消','犯规','赢得本局','分','语言'],
@@ -13,12 +13,21 @@ const words={
  ja:['スヌーカー得点板','第#フレーム','プレーヤー','獲得フレーム数：#','プレー中','ブレイク：#点','ポットした球','ファウル · 相手に加点','赤 黄 緑 茶 青 ピンク 黒','プレーヤー交代','元に戻す','フレーム終了','新しい試合','このフレームの勝者は？','得点をリセットして新しい試合を始めますか？','開始','キャンセル','ファウル','フレーム獲得','点','言語']
 };
 const el=id=>document.getElementById(id), key='snooker-score-v1';
-const fresh=()=>({names:['球员 A','球员 B'],score:[0,0],wins:[0,0],active:0,run:0,frame:1,last:''});
+const settingsKey=key+'-settings';
+const prefs={showOver:true,reds:15};
+try{
+ const saved=JSON.parse(localStorage.getItem(settingsKey));
+ if(typeof saved?.showOver==='boolean')prefs.showOver=saved.showOver;
+ if(Number.isInteger(saved?.reds)&&saved.reds>=1&&saved.reds<=15)prefs.reds=saved.reds;
+}catch{}
+function persistPrefs(){try{localStorage.setItem(settingsKey,JSON.stringify(prefs))}catch{}}
+const initialTable=()=>'R'+prefs.reds;
+const fresh=()=>({names:['球员 A','球员 B'],score:[0,0],wins:[0,0],active:0,run:0,frame:1,initialReds:prefs.reds,table:initialTable(),last:''});
 let entries=[];
 let state=fresh(), history=[],lang='zh-CN';
 try{
  const saved=JSON.parse(localStorage.getItem(key));
- if(saved?.state?.names?.length===2 && Array.isArray(saved.history)){state=saved.state;history=saved.history;entries=Array.isArray(saved.entries)?saved.entries:[]}
+ if(saved?.state?.names?.length===2 && Array.isArray(saved.history)){state=saved.state;if(!('table' in state))state.table=state.score.every(v=>v===0)?'R15':null;history=saved.history;entries=Array.isArray(saved.entries)?saved.entries:[]}
  const pref=localStorage.getItem(key+'-language');if(Object.hasOwn(words,pref))lang=pref;
 }catch{}
 const t=(i,n)=>words[lang][i].replace('#',String(n));
@@ -38,12 +47,57 @@ const cards=[0,1].map(i=>{
  input.onchange=()=>{const v=input.value.trim();if(v!==name(i))state.names[i]=v||fresh().names[i];save();render()};
  const num=document.createElement('div'),meta=document.createElement('small');num.className='number';meta.className='meta';const select=button(c,'',()=>selectPlayer(i));select.className='card-select';c.append(input,num,meta);el('scores').append(c);return {c,input,num,meta,select};
 });
+const tableLabels={
+ 'zh-CN':['台面剩余','分差','未超分','清台可追平','超 # 分','校正台面','红球','待打彩球','已清台','请确认剩余球','平分 · 重置黑球','平分','本局清台','正常进球可得分，不含自由球和未来罚分。'],
+ en:['Points available','Lead','Within reach','Clearance can tie','Ahead by # beyond the points left','Adjust table','reds','colour on','Table cleared','Confirm balls remaining','Tied · re-spotted black','Level','Table cleared','Normal pots only; excludes free balls and future penalties.'],
+ ko:['남은 점수','점수 차','역전 가능','클리어런스로 동점 가능','남은 점수보다 #점 앞섬','테이블 조정','레드','컬러 차례','클리어런스 완료','남은 공 확인','동점 · 블랙 재배치','동점','클리어런스 완료','프리볼과 이후의 벌점은 제외합니다.'],
+ ja:['残り点数','点差','逆転可能','クリアで同点','残り点数を # 点上回る','残球を修正','赤球','カラーの番','取り切り','残球を確認','同点・黒を再配置','同点','取り切り','フリーボールと今後のファウル点は含みません。']
+};
+function pointsLeft(code){
+ if(!code)return null;
+ const n=Number(code.slice(1));
+ if(code[0]==='R'||code[0]==='C')return 8*n+27+(code[0]==='C'?7:0);
+ return 28-n*(n-1)/2;
+}
+function afterPot(code,value,tied){
+ if(!code)return null;
+ const n=Number(code.slice(1));
+ if(code[0]==='R'&&value===1&&n>0)return 'C'+(n-1);
+ if(code[0]==='C'&&value>1)return n?'R'+n:'S2';
+ if(code[0]==='S'&&value===n)return n===7&&tied?'S7':'S'+(n+1);
+ return null;
+}
+function endVisit(){
+ if(state.table?.startsWith('C')){
+  const reds=Number(state.table.slice(1));state.table=reds?'R'+reds:'S2';
+ }
+}
+function showTable(){
+ const words=tableLabels[lang],code=state.table,left=pointsLeft(code);
+ const lead=Math.abs(state.score[0]-state.score[1]),leader=name(state.score[0]>state.score[1]?0:1);
+ const label=left===null?words[9]:left===0?words[12]:!lead?words[11]:lead>left?leader+' · '+words[4].replace('#',lead-left):lead===left?words[3]:words[2];
+ el('tableStatus').textContent=label;
+ el('tableInfo').textContent=words[0]+' '+(left??'—')+'　·　'+words[1]+' '+lead;
+ el('tableStatus').classList.toggle('over',left>0&&lead>left);
+ el('adjustTitle').textContent=words[5];el('tableNote').textContent=words[13];
+ const select=el('tableState');select.setAttribute('aria-label',words[5]);select.replaceChildren();
+ const add=(code,label)=>select.add(new Option(label,code));
+ if(!code)add('',words[9]);
+ const limit=state.initialReds??15;
+ for(let n=limit;n>=0;n--){
+  if(n>0)add('R'+n,words[6]+' × '+n);
+  if(n<limit)add('C'+n,words[6]+' × '+n+' · '+words[7]);
+ }
+ for(let n=2;n<=7;n++)add('S'+n,ball(n-1)+' · '+pointsLeft('S'+n));
+ add('S8',words[8]);select.value=code||'';
+}
+el('tableState').onchange=e=>{const value=e.target.value;if(value&&value!==state.table)change(()=>{state.table=value})};
 const colors=['#d93644','#f2c337','#39855a','#925739','#367bd2','#ef91b2','#191e20'];
 const balls=colors.map((color,i)=>{
- const b=button(el('balls'),'',()=>change(()=>{state.score[state.active]+=i+1;state.run+=i+1;state.last={type:'ball',i,player:state.active};recordScore(state.active,i+1)}));
+ const b=button(el('balls'),'',()=>change(()=>{state.score[state.active]+=i+1;state.run+=i+1;state.table=afterPot(state.table,i+1,state.score[0]===state.score[1]);state.last={type:'ball',i,player:state.active};recordScore(state.active,i+1)}));
  const dot=document.createElement('span'),label=document.createElement('span');dot.className='ball';dot.style.setProperty('--c',color);b.append(dot,label);return label;
 });
-const fouls=[4,5,6,7].map(n=>button(el('fouls'),'',()=>change(()=>{const player=state.active;state.active=1-player;state.score[state.active]+=n;state.run=0;state.last={type:'foul',player,n};recordScore(state.active,n)})));
+const fouls=[4,5,6,7].map(n=>button(el('fouls'),'',()=>change(()=>{const player=state.active;endVisit();state.active=1-player;state.score[state.active]+=n;state.run=0;state.last={type:'foul',player,n};recordScore(state.active,n)})));
 function recordScore(player,points){
  entries.push({event:{...state.last},player,points,frame:state.frame,score:[...state.score]});
 }
@@ -111,7 +165,24 @@ function last(){
  if(e.type==='frame')return name(e.player)+' · '+t(18)+' · '+e.score.join(' – ');
  return t(9);
 }
+const settingsCopy={
+ 'zh-CN':['设置','显示超分信息','初始红球数','从下一局或新比赛开始生效。','完成'],
+ en:['Settings','Show points-remaining panel','Starting reds','Applies from the next frame or new match.','Done'],
+ ko:['설정','남은 점수 및 초과 점수 표시','시작 레드볼 수','다음 프레임 또는 새 경기부터 적용됩니다.','완료'],
+ ja:['設定','残り点数と超過点数を表示','開始時の赤球数','次のフレームまたは新しい試合から適用されます。','完了']
+};
+for(let n=15;n>=1;n--)el('initialReds').add(new Option(String(n),String(n)));
+el('settingsButton').onclick=()=>el('settings').showModal();
+el('done').onclick=()=>el('settings').close();
+el('showOver').onchange=e=>{prefs.showOver=e.target.checked;persistPrefs();render()};
+el('initialReds').onchange=e=>{prefs.reds=Number(e.target.value);persistPrefs();render()};
 function render(){
+ const labels=settingsCopy[lang];
+ ['settingsHeading','showLabel','redsLabel','redsHelp','done'].forEach((id,i)=>el(id).textContent=labels[i]);
+ el('settingsButton').title=labels[0];el('settingsButton').setAttribute('aria-label',labels[0]);
+ el('showOver').checked=prefs.showOver;el('initialReds').value=String(prefs.reds);
+ el('tablePanel').hidden=!prefs.showOver;
+ showTable();
  document.documentElement.lang=lang;document.title=t(0);document.querySelector('h1').textContent=t(0);picker.setAttribute('aria-label',t(20));picker.title=t(20);
  el('frame').textContent=t(1,state.frame);cards.forEach(({c,input,num,meta,select},i)=>{select.setAttribute('aria-label',t(9)+' · '+name(i));select.setAttribute('aria-pressed',String(state.active===i));c.classList.toggle('active',state.active===i);input.value=name(i);input.setAttribute('aria-label',t(2)+' '+['A','B'][i]);num.textContent=state.score[i];meta.textContent=t(3,state.wins[i])});
  el('status').textContent=name(state.active)+' · '+t(4)+' · '+t(5,state.run);
@@ -122,11 +193,11 @@ function render(){
 function ask(title,options){el('question').textContent=title;const choices=el('choices');choices.replaceChildren();for(const [label,fn] of options)button(choices,label,()=>{el('dialog').close();fn()});button(choices,t(16),()=>el('dialog').close());el('dialog').showModal()}
 function selectPlayer(player){
  if(state.active===player)return;
- change(()=>{state.active=player;state.run=0;state.last={type:'turn'}});
+ change(()=>{endVisit();state.active=player;state.run=0;state.last={type:'turn'}});
 }
 el('turn').onclick=()=>selectPlayer(1-state.active);
 el('undo').onclick=()=>{if(history.length){state=history.pop();entries.length=state.entryCount??0;delete state.entryCount;save();render()}};
-el('finish').onclick=()=>ask(t(13),[0,1].map(i=>[name(i),()=>change(()=>{entries.push({event:{type:'frame'},player:i,frame:state.frame,score:[...state.score]});state.wins[i]++;state.last={type:'frame',player:i,score:[...state.score]};state.frame++;state.score=[0,0];state.active=(state.frame-1)%2;state.run=0})]));
+el('finish').onclick=()=>ask(t(13),[0,1].map(i=>[name(i),()=>change(()=>{entries.push({event:{type:'frame'},player:i,frame:state.frame,score:[...state.score]});state.wins[i]++;state.last={type:'frame',player:i,score:[...state.score]};state.frame++;state.initialReds=prefs.reds;state.table=initialTable();state.score=[0,0];state.active=(state.frame-1)%2;state.run=0})]));
 el('reset').onclick=()=>ask(t(14),[[t(15),()=>change(()=>{state={...fresh(),names:[...state.names],matchStart:entries.length}})]]);
 render();
 </script></body></html>
