@@ -89,6 +89,11 @@ html{scroll-snap-type:y proximity}.tournament-screen.group-screen{min-height:0;p
 #knockout .stage-title{font-size:14px;color:#e0c888;text-align:center}
 .tree-lines{position:absolute;top:28px;width:100%;height:calc(100% - 28px);pointer-events:none;fill:none;stroke:#b9a16c}.tree-lines path{vector-effect:non-scaling-stroke;stroke-width:1.5}
 #knockout .bracket-match{position:absolute;display:block;width:29%;transform:translateY(-50%);padding:6px;min-height:0}#knockout .bracket-match h3{margin-bottom:3px}#knockout .bracket-player{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#groups{grid-template-columns:minmax(0,1fr);gap:16px}
+.group-matrix{width:100%;table-layout:fixed}
+.group-matrix th,.group-matrix td{padding:8px 4px;font-size:clamp(12px,2vw,16px)}
+.group-matrix th{white-space:normal;overflow-wrap:anywhere}
+.group-matrix th:first-child{overflow:visible}
 </style>
 </head>
 <body><main>
