@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斯诺克赛事签表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10231e;color:#ecf2ec;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:32px 16px 52px}h1{margin:0;font-size:clamp(30px,6vw,49px);letter-spacing:-.04em}h2{font-size:22px;margin:0 0 16px}h3{font-size:19px;margin:0 0 14px}header{margin-bottom:26px}p{line-height:1.5;color:#bfcdc4}section{margin-top:24px}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:#19332b;border:1px solid #3a584a;border-radius:16px;padding:16px;min-width:0}button,input,select{font:inherit}button,input,select{min-height:42px;border-radius:8px;border:1px solid #567565;background:#142922;color:#f6faef;padding:6px 9px}button{cursor:pointer;background:#d4bd82;color:#192720;border-color:transparent;font-weight:650}button.secondary{background:#213d32;color:#edf2e8;border-color:#567565}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid #f4d277;outline-offset:2px}.names{display:grid;gap:7px}.names label{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}table{border-collapse:collapse;width:100%;table-layout:fixed;margin-bottom:13px}th,td{padding:8px 2px;text-align:center;border-bottom:1px solid #456155;font-size:14px}th:first-child,td:first-child{width:10%}th:nth-child(2),td:nth-child(2){width:40%;text-align:left;overflow-wrap:anywhere}tr.qualified{color:#ebd196}.match{padding:11px 0;border-top:1px solid #456155}.match:last-child{padding-bottom:0}.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-bottom:6px}.pair span{overflow-wrap:anywhere}.pair span:last-child{text-align:right}.pair i{color:#c6ba9e;font-style:normal}.result{display:flex;align-items:center;justify-content:center;gap:5px}.result input{width:68px;text-align:center}.result button{margin-left:4px}.notice{min-height:24px;margin:8px 0;color:#e9d39c}.tie{display:grid;gap:7px;margin:10px 0}.tie select{width:100%}.muted{color:#bfcdc4}.podium{margin-top:16px}.podium ol{margin:0;padding-left:24px;line-height:1.9}.podium li{overflow-wrap:anywhere}@media(max-width:690px){.columns{grid-template-columns:1fr}}
+
+main{padding:16px 14px 28px;max-width:1050px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}
+h1{font-size:clamp(22px,4vw,36px)}
+h2{font-size:16px;margin:0 0 8px}
+h3{font-size:15px;margin:0 0 6px}
+section{margin-top:12px}
+.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.panel{padding:9px 10px;border-radius:12px}
+.match-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px;min-height:40px;width:100%;margin:0;border:0;border-top:1px solid #456155;border-radius:0;background:transparent;color:inherit;padding:3px 0;font-size:14px;font-weight:400;cursor:default}
+button.match-row{cursor:pointer}
+button.match-row:hover{background:#284638}
+.match-row .side{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.match-row .side:last-child{text-align:right}
+.match-score{color:#f1d797;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.match-row:not(button) .match-score{color:#bac9c0}
+.controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.controls button{min-height:36px;padding:4px 8px;font-size:13px;white-space:nowrap}
+#notice{min-height:0;margin:8px 0;font-size:13px}
+#notice:empty{margin:0}
+dialog{width:min(540px,calc(100vw - 20px));max-height:calc(100dvh - 20px);color:#ecf2ec;background:#19332b;border:1px solid #567565;border-radius:16px;padding:14px}
+dialog::backdrop{background:#07120ddd}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.dialog-head h2{margin:0}
+.dialog-head button{min-height:36px}
+#scoreEditor .match{border-top:0;padding-top:0}
+#scoreEditor .pair span{font-weight:650}
+#scoreEditor .result{margin-top:12px}
+#podium{margin-top:10px}
+#podium ol{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:450px){
+ main{padding:10px 8px 18px}
+ header{margin-bottom:7px}
+ section{margin-top:9px}
+ .columns{gap:6px}
+ .panel{padding:6px;border-radius:9px}
+ .match-row{font-size:12px;min-height:38px;gap:3px}
+ h2{margin-bottom:5px}
+ h3{font-size:14px}
+}
+@media(max-height:520px) and (min-width:700px){
+ main{padding-top:8px}
+ section{margin-top:7px}
+ header{margin-bottom:6px}
+ .match-row{min-height:33px}
+}
+
+header{flex-wrap:wrap}.controls{margin-left:auto}
+.group-matrix{margin:0}.group-matrix th,.group-matrix td{padding:5px 2px;font-size:12px;white-space:nowrap;text-align:center;border-color:#3a584a}
+.group-matrix :is(th,td):first-child{width:40%;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.group-matrix :is(th,td):nth-child(n+2){width:15%;text-align:center}
+.group-matrix td.unused{background:#14292266}
+.group-matrix td.waiting{color:#bfcdc4}
+.group-matrix td.played{color:#f1d797;font-weight:700}
+.bracket{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch}
+.bracket-round{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-width:0}
+.bracket-match{background:#19332b;border:1px solid #3a584a;border-radius:10px;padding:6px 9px}
+.bracket-match h3{font-size:13px;margin:0 0 3px;color:#e7d19b}
+.bracket-player{display:flex;justify-content:space-between;gap:4px;align-items:center;min-height:19px;font-size:13px}
+.bracket-player span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bracket-player strong{font-variant-numeric:tabular-nums}
+.bracket-links{position:relative}
+.bracket-links::before{content:"";position:absolute;inset:25% 0;border-block:1px solid #a89160}
+.bracket-links::after{content:"";position:absolute;inset:25% calc(50% - .5px);border-left:1px solid #a89160}
+#deskMatches h4{margin:8px 0 0}
+@media(max-width:450px){.controls button{min-height:32px;padding:4px 6px}.bracket{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}.bracket-player{font-size:12px}}
+</style>
+</head>
+<body><main>
+<header><h1>斯诺克赛事签表</h1><div class="controls"><button type="button" class="secondary" id="editNames">球员</button><button type="button" class="secondary" id="viewStandings">积分榜</button><button type="button" id="openScores">录分</button></div></header>
+<section aria-labelledby="groupsTitle"><h2 id="groupsTitle">小组赛 <span class="muted">· 每组 6 场</span></h2><div id="groups" class="columns"></div></section>
+<section aria-labelledby="knockoutTitle"><h2 id="knockoutTitle">淘汰赛</h2><div id="knockout" class="bracket"></div></section>
+<p id="notice" class="notice" role="status"></p><div id="podium" class="podium panel" hidden></div>
+<dialog id="namesDialog" aria-labelledby="playersTitle"><div class="dialog-head"><h2 id="playersTitle">参赛球员</h2><button type="button" class="secondary" data-close="namesDialog">关闭</button></div><form id="players"><div id="nameFields" class="columns"></div><div class="actions"><button>保存姓名</button><button id="reset" class="secondary" type="button">清空比赛结果</button></div></form></dialog>
+<dialog id="standingsDialog" aria-labelledby="standingsTitle"><div class="dialog-head"><h2 id="standingsTitle">小组积分榜</h2><button type="button" class="secondary" data-close="standingsDialog">关闭</button></div><p>每人和同组另外三人各打一场。各组前两名晋级，按胜场、净胜局、胜局排序。三项都相同可手动排序。</p><div id="standingTables"></div></dialog>
+<dialog id="scoreDesk" aria-labelledby="deskTitle"><div class="dialog-head"><h2 id="deskTitle">录入比赛比分</h2><button type="button" class="secondary" data-close="scoreDesk">关闭</button></div><div id="deskMatches"></div></dialog>
+<dialog id="scoreDialog" aria-labelledby="scoreTitle"><div class="dialog-head"><h2 id="scoreTitle">录入比分</h2><button type="button" class="secondary" data-close="scoreDialog">取消</button></div><div id="scoreEditor"></div></dialog>
+</main><script>
+const key='lizardli-snooker-tournament-v2';
+const groupIds=[['A1','A2','A3','A4'],['B1','B2','B3','B4']];
+const groupPairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const matchesByGroup=groupIds.map(ids=>groupPairs.map(([a,b])=>[ids[a],ids[b]]));
+const initial=()=>({names:Object.fromEntries(groupIds.flat().map(id=>[id,'球员 '+id])),group:{},ties:{},knockout:{}});
+let state=initial();
+try{
+ const stored=JSON.parse(localStorage.getItem(key));
+ if(stored?.names&&stored.group&&stored.ties&&stored.knockout)state=stored;
+}catch{}
+const el=id=>document.getElementById(id);
+function element(tag,text,cls){
+ const node=document.createElement(tag);
+ if(text!==undefined)node.textContent=text;
+ if(cls)node.className=cls;
+ return node;
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}
+}
+function notice(message){el('notice').textContent=message}
+function name(id){return state.names[id]||'球员 '+id}
+function pairKey(pair){return pair.join('-')}
+function permutations(ids){
+ if(ids.length===1)return [ids];
+ return ids.flatMap(id=>permutations(ids.filter(other=>other!==id)).map(tail=>[id,...tail]));
+}
+function standings(group){
+ const rows=groupIds[group].map(id=>({id,wins:0,played:0,won:0,lost:0,diff:0}));
+ let complete=true;
+ for(const pair of matchesByGroup[group]){
+  const score=state.group[pairKey(pair)];
+  if(!score){complete=false;continue}
+  pair.forEach((id,i)=>{
+   const row=rows.find(entry=>entry.id===id);
+   row.played++;row.won+=score[i];row.lost+=score[1-i];row.diff=row.won-row.lost;
+   if(score[i]>score[1-i])row.wins++;
+  });
+ }
+ const compare=(a,b)=>b.wins-a.wins||b.diff-a.diff||b.won-a.won;
+ rows.sort(compare);
+ const ties=[];
+ if(complete){
+  for(let start=0;start<rows.length;){
+   let end=start+1;
+   while(end<rows.length&&compare(rows[start],rows[end])===0)end++;
+   const tied=rows.slice(start,end);
+   if(tied.length>1){
+    const ids=tied.map(row=>row.id),key=pairKey(ids);
+    const saved=state.ties[key];
+    if(saved)rows.splice(start,tied.length,...saved.map(id=>tied.find(row=>row.id===id)));
+    ties.push({ids,key,saved});
+   }
+   start=end;
+  }
+ }
+ return {rows,ties,ready:complete&&ties.every(tie=>tie.saved)};
+}
+function outcome(id,pair){
+ const match=state.knockout[id];
+ if(!pair||!match||match.pair!==pairKey(pair))return null;
+ return match.score[0]>match.score[1]?{winner:pair[0],loser:pair[1]}:{winner:pair[1],loser:pair[0]};
+}
+function bracket(groups){
+ const a=groups[0],b=groups[1];
+ const semis=a.ready&&b.ready?[[a.rows[0].id,b.rows[1].id],[b.rows[0].id,a.rows[1].id]]:[null,null];
+ const one=outcome('semi1',semis[0]),two=outcome('semi2',semis[1]);
+ return [
+  {id:'semi1',label:'半决赛 1',pair:semis[0],slots:['A 组第 1','B 组第 2']},
+  {id:'semi2',label:'半决赛 2',pair:semis[1],slots:['B 组第 1','A 组第 2']},
+  {id:'final',label:'冠军赛',pair:one&&two?[one.winner,two.winner]:null,slots:[one?name(one.winner):'半决赛 1 胜者',two?name(two.winner):'半决赛 2 胜者']},
+  {id:'bronze',label:'季军赛',pair:one&&two?[one.loser,two.loser]:null,slots:[one?name(one.loser):'半决赛 1 负者',two?name(two.loser):'半决赛 2 负者']}
+ ];
+}
+function commit(message){
+ let removed=0;
+ for(const match of bracket([standings(0),standings(1)])){
+  const previous=state.knockout[match.id];
+  if(previous&&(!match.pair||previous.pair!==pairKey(match.pair))){delete state.knockout[match.id];removed++}
+ }
+ render();
+ notice(save()?message+(removed?'。受对阵变动影响的淘汰赛比分已清除。':''):'已在页面上更新。当前浏览器无法保存，刷新后可能丢失。');
+}
+function matchForm(players,score,onSave){
+ const form=element('form',undefined,'match'),pair=element('div',undefined,'pair');
+ pair.append(element('span',players[0]),element('i','对'),element('span',players[1]));
+ form.append(pair);
+ if(!onSave)return form;
+ const line=element('div',undefined,'result');
+ const inputs=players.map((player,i)=>{
+  const input=element('input');input.type='number';input.min='0';input.max='99';input.step='1';input.required=true;input.inputMode='numeric';
+  input.setAttribute('aria-label',player+'的胜局数');input.value=score?.[i]??'';
+  input.oninput=()=>input.setCustomValidity('');
+  return input;
+ });
+ line.append(inputs[0],element('span','–'),inputs[1],element('button','记分'));
+ form.append(line);
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const values=inputs.map(input=>input.valueAsNumber);
+  if(values[0]===values[1]){inputs[1].setCustomValidity('比赛结果必须分出胜负');inputs[1].reportValidity();return}
+  onSave(values);
+ };
+ return form;
+}
+function scheduleRow(label,players,score,onSave){
+ const row=element(onSave?'button':'div',undefined,'match-row');
+ if(onSave){
+  row.type='button';
+  row.setAttribute('aria-label',players.join(' 对 ')+'，'+(score?score.join(' 比 ')+'，修改比分':'录入比分'));
+  row.onclick=()=>{
+   el('scoreTitle').textContent=label+'比分';
+   el('scoreEditor').replaceChildren(matchForm(players,score,result=>{
+    el('scoreDialog').close();
+    onSave(result);
+   }));
+   el('scoreDialog').showModal();
+  };
+ }
+ const left=element('span',players[0],'side'),right=element('span',players[1],'side');
+ left.title=players[0];right.title=players[1];
+ row.append(left,element('span',score?score.join(' – '):onSave?'记分':'–','match-score'),right);
+ return row;
+}
+el('openScores').onclick=()=>el('scoreDesk').showModal();
+el('editNames').onclick=()=>el('namesDialog').showModal();
+el('viewStandings').onclick=()=>el('standingsDialog').showModal();
+document.querySelectorAll('[data-close]').forEach(button=>{
+ button.onclick=()=>el(button.dataset.close).close();
+});
+const nameInputs={};
+for(const ids of groupIds){
+ const card=element('div',undefined,'panel names');card.append(element('h3',ids[0][0]+' 组'));
+ for(const id of ids){
+  const input=element('input');input.maxLength=40;input.value=name(id);nameInputs[id]=input;
+  const label=element('label');label.append(element('span',id),input);card.append(label);
+ }
+ el('nameFields').append(card);
+}
+el('players').onsubmit=event=>{
+ event.preventDefault();
+ for(const [id,input] of Object.entries(nameInputs)){state.names[id]=input.value.trim()||initial().names[id];input.value=state.names[id]}
+ el('namesDialog').close();
+ commit('球员姓名已保存');
+};
+el('reset').onclick=()=>{
+ if(!confirm('清空所有小组赛和淘汰赛比分？球员姓名会保留。'))return;
+ state={...initial(),names:state.names};commit('比赛结果已清空');
+};
+function renderStanding(group,standing){
+ const card=element('article',undefined,'panel');card.append(element('h3',groupIds[group][0][0]+' 组 · 积分榜'));
+ const table=element('table'),head=table.createTHead().insertRow();
+ for(const value of ['名次','球员','场次','胜场','胜局','负局','净胜']){
+  const cell=element('th',value);cell.scope='col';head.append(cell);
+ }
+ const body=table.createTBody();
+ standing.rows.forEach((row,i)=>{
+  const tr=body.insertRow();
+  if(standing.ready&&i<2)tr.className='qualified';
+  for(const value of [standing.ready?i+1:'–',name(row.id),row.played,row.wins,row.won,row.lost,row.diff])tr.append(element('td',value));
+ });
+ card.append(table);
+ for(const tie of standing.ties){
+  const label=element('label','并列球员的晋级顺序（从高到低）','tie');
+  const select=element('select');
+  select.add(new Option('选择排序',''));
+  for(const order of permutations(tie.ids))select.add(new Option(order.map(name).join(' › '),pairKey(order)));
+  select.value=tie.saved?pairKey(tie.saved):'';
+  select.onchange=()=>{
+   if(select.value)state.ties[tie.key]=select.value.split('-');
+   else delete state.ties[tie.key];
+   commit('并列顺序已更新');
+  };
+  label.append(select);card.append(label);
+ }
+ return card;
+}
+function groupMatrix(group){
+ const ids=groupIds[group],card=element('article',undefined,'panel matrix-panel');
+ const title=ids[0][0]+' 组',table=element('table',undefined,'group-matrix');
+ const head=table.createTHead().insertRow();
+ for(const label of ['球员',...ids]){
+  const cell=element('th',label);cell.scope='col';head.append(cell);
+ }
+ const body=table.createTBody();
+ ids.forEach((id,i)=>{
+  const row=body.insertRow(),label=element('th',name(id));
+  label.scope='row';label.title=name(id);row.append(label);
+  ids.forEach((opponent,j)=>{
+   const score=j>i?state.group[pairKey([id,opponent])]:null;
+   const cell=element('td',j>i?(score?score.join('–'):'待赛'):'',j<=i?'unused':score?'played':'waiting');
+   if(j>i)cell.setAttribute('aria-label',name(id)+' 对 '+name(opponent)+'，'+(score?score.join(' 比 '):'待赛'));
+   row.append(cell);
+  });
+ });
+ table.setAttribute('aria-label',title+'赛程，行球员比分在前');
+ card.append(element('h3',title),table);
+ return card;
+}
+function knockoutCard(match){
+ const panel=element('article',undefined,'bracket-match');
+ const score=match.pair&&outcome(match.id,match.pair)?state.knockout[match.id].score:null;
+ const players=match.pair?match.pair.map(name):match.slots;
+ panel.append(element('h3',match.label));
+ players.forEach((player,i)=>{
+  const row=element('div',undefined,'bracket-player'),label=element('span',player);
+  label.title=player;
+  row.append(label,element('strong',score?.[i]??'–'));panel.append(row);
+ });
+ return panel;
+}
+function scoreDesk(matches){
+ const cards=groupIds.map((ids,group)=>{
+  const title=ids[0][0]+' 组',card=element('section',undefined,'panel');
+  card.append(element('h3',title));
+  for(const pair of matchesByGroup[group]){
+   const id=pairKey(pair);
+   card.append(scheduleRow(title,pair.map(name),state.group[id],score=>{
+   const previous=state.group[id];
+   if(!previous||previous.some((value,i)=>value!==score[i])){
+    state.group[id]=score;
+    for(const key of Object.keys(state.ties))if(key.startsWith(pair[0][0]))delete state.ties[key];
+   }
+   commit('小组赛比分已保存');
+   }));
+  }
+  return card;
+ });
+ const knockout=element('section',undefined,'panel');
+ knockout.append(element('h3','淘汰赛'));
+ for(const match of matches){
+  const current=match.pair?state.knockout[match.id]:null;
+  knockout.append(element('h4',match.label),scheduleRow(match.label,match.pair?match.pair.map(name):match.slots,
+   current&&current.pair===pairKey(match.pair)?current.score:null,match.pair&&(score=>{
+    state.knockout[match.id]={pair:pairKey(match.pair),score};commit(match.label+'比分已保存');
+   })));
+ }
+ el('deskMatches').replaceChildren(...cards,knockout);
+}
+function render(){
+ const groups=[standings(0),standings(1)],matches=bracket(groups);
+ el('groups').replaceChildren(groupMatrix(0),groupMatrix(1));
+ el('standingTables').replaceChildren(...groups.map((standing,i)=>renderStanding(i,standing)));
+ const semifinals=element('div',undefined,'bracket-round');
+ semifinals.append(...matches.slice(0,2).map(knockoutCard));
+ const medals=element('div',undefined,'bracket-round');
+ medals.append(...matches.slice(2).map(knockoutCard));
+ const connector=element('div',undefined,'bracket-links');connector.setAttribute('aria-hidden','true');
+ el('knockout').replaceChildren(semifinals,connector,medals);
+ scoreDesk(matches);
+ const final=outcome('final',matches[2].pair),bronze=outcome('bronze',matches[3].pair);
+ const podium=el('podium');
+ if(groups.some(group=>group.ties.some(tie=>!tie.saved))){
+  el('viewStandings').textContent='积分榜 · 有并列';
+ }else el('viewStandings').textContent='积分榜';
+ podium.hidden=!final&&!bronze;
+ podium.replaceChildren(element('h3','最终排名'));
+ const ranks=element('ol');
+ for(const [label,id] of [['冠军',final?.winner],['亚军',final?.loser],['季军',bronze?.winner],['第四名',bronze?.loser]])ranks.append(element('li',label+' · '+(id?name(id):'待定')));
+ podium.append(ranks);
+}
+render();
+</script></body></html>
