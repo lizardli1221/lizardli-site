@@ -613,4 +613,40 @@ DESCRIPTION:比赛即将开始
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-uk-championship-20261206-final-wu-yize-judd-trump-session-2
+ @lizardli.top
+DTSTAMP:20261206T180022Z
+DTSTART:20261206T190000Z
+DTEND:20261206T220000Z
+SUMMARY:斯诺克｜英锦赛决赛第二阶段：吴宜泽 vs 贾德·特
+ 鲁姆普
+DESCRIPTION:英国约克 Barbican；12月6日当地19:00，美东14:00；19
+ 局10胜制决赛第二阶段；预计3小时。 来源：https://www.wst.
+ tv/match-centre/c49532d4-aa76-4bef-ae47-7dc5d73c43ae
+URL:https://www.wst.tv/match-centre/c49532d4-aa76-4bef-ae47-7dc5d73c43ae
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:football-uefa-champions-league-20261208-barcelona-manchester-city@lizar
+ dli.top
+DTSTAMP:20261206T180022Z
+DTSTART:20261208T200000Z
+DTEND:20261208T220000Z
+SUMMARY:足球｜欧冠联赛阶段：巴塞罗那 vs 曼城
+DESCRIPTION:12月8日西班牙当地21:00，美东15:00；欧冠联赛阶
+ 段焦点战；预计2小时。 来源：https://www.mancity.com/news/mens
+ /champions-league-2026-27-league-phase-fixtures-confirmed-63923595
+URL:https://www.mancity.com/news/mens/champions-league-2026-27-league-phase
+ -fixtures-confirmed-63923595
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
 END:VCALENDAR
