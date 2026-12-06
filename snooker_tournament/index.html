@@ -85,10 +85,10 @@ html{scroll-snap-type:y proximity}.tournament-screen.group-screen{min-height:0;p
 #notice{position:fixed;bottom:8px;right:12px;max-width:80vw;pointer-events:none;background:#142922;color:#ebd196;border-radius:6px;padding:4px 8px}
 #notice:empty{display:none}
 @media(max-width:620px){#groups{grid-template-columns:1fr}.knockout-stages .bracket-match{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:5px}.medal-round .bracket-match{display:block}}
-#knockout{position:relative;display:grid;grid-template-columns:29% 29% 29%;justify-content:space-between;align-items:start;height:clamp(370px,72svh,700px);gap:0}
+#knockout{position:relative;display:grid;grid-template-columns:44% 44%;justify-content:space-between;align-items:start;height:clamp(370px,72svh,700px);gap:0}
 #knockout .stage-title{font-size:14px;color:#e0c888;text-align:center}
 .tree-lines{position:absolute;top:28px;width:100%;height:calc(100% - 28px);pointer-events:none;fill:none;stroke:#b9a16c}.tree-lines path{vector-effect:non-scaling-stroke;stroke-width:1.5}
-#knockout .bracket-match{position:absolute;display:block;width:29%;transform:translateY(-50%);padding:6px;min-height:0}#knockout .bracket-match h3{margin-bottom:3px}#knockout .bracket-player{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#knockout .bracket-match{position:absolute;display:block;width:44%;transform:translateY(-50%);padding:6px;min-height:0}#knockout .bracket-match h3{margin-bottom:3px}#knockout .bracket-player{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #groups{grid-template-columns:minmax(0,1fr);gap:16px}
 .group-matrix{width:100%;table-layout:fixed}
 .group-matrix th,.group-matrix td{padding:8px 4px;font-size:clamp(12px,2vw,16px)}
@@ -104,20 +104,20 @@ html{scroll-snap-type:y proximity}.tournament-screen.group-screen{min-height:0;p
 <section class="tournament-screen" aria-labelledby="knockoutTitle"><h2 id="knockoutTitle">淘汰赛</h2><div id="knockout" class="knockout-stages"></div><div id="podium" class="podium panel" hidden></div></section>
 <div id="notice" class="notice" role="status"></div>
 <dialog id="namesDialog" aria-labelledby="playersTitle"><div class="dialog-head"><h2 id="playersTitle">参赛球员</h2><button type="button" class="secondary" data-close="namesDialog">关闭</button></div><form id="players"><div id="nameFields" class="columns"></div><div class="actions"><button>保存姓名</button><button id="reset" class="secondary" type="button">清空比赛结果</button></div></form></dialog>
-<dialog id="standingsDialog" aria-labelledby="standingsTitle"><div class="dialog-head"><h2 id="standingsTitle">小组积分榜</h2><button type="button" class="secondary" data-close="standingsDialog">关闭</button></div><p>每人和同组另外三人各打一场。八人全部晋级，按小组名次排签。每胜一局积 1 分。同分球员打加赛，加赛只决定同分排名。</p><div id="standingTables"></div></dialog>
+<dialog id="standingsDialog" aria-labelledby="standingsTitle"><div class="dialog-head"><h2 id="standingsTitle">小组积分榜</h2><button type="button" class="secondary" data-close="standingsDialog">关闭</button></div><p>每人和同组另外三人各打一场。每组前两名晋级，交叉进行半决赛。每胜一局积 1 分。同分球员打加赛，加赛只决定同分排名。</p><div id="standingTables"></div></dialog>
 <dialog id="scoreDialog" aria-labelledby="scoreTitle"><div class="dialog-head"><h2 id="scoreTitle">录入比分</h2><button type="button" class="secondary" data-close="scoreDialog">取消</button></div><div id="scoreEditor"></div></dialog>
 </main><script>
 const key='lizardli-snooker-tournament-v2';
 const groupIds=[['A1','A2','A3','A4'],['B1','B2','B3','B4']];
 const groupPairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 const matchesByGroup=groupIds.map(ids=>groupPairs.map(([a,b])=>[ids[a],ids[b]]));
-const initial=()=>({names:Object.fromEntries(groupIds.flat().map(id=>[id,'球员 '+id])),group:{},playoffs:{},knockout:{},knockoutFormat:8});
+const initial=()=>({names:Object.fromEntries(groupIds.flat().map(id=>[id,'球员 '+id])),group:{},playoffs:{},knockout:{},knockoutFormat:4});
 let state=initial();
 try{
  const stored=JSON.parse(localStorage.getItem(key));
  if(stored?.names&&stored.group&&stored.knockout){
   state={...initial(),...stored};
-  if(stored.knockoutFormat!==8){state.knockout={};state.knockoutFormat=8}
+  if(stored.knockoutFormat!==4){state.knockout={};state.knockoutFormat=4}
  }
 }catch{}
 const el=id=>document.getElementById(id);
@@ -183,24 +183,18 @@ function outcome(id,pair){
 function bracket(groups){
  const [a,b]=groups;
  const ready=a.ready&&b.ready;
- const quarterfinals=[[0,3],[1,2],[2,1],[3,0]].map(([ar,br],index)=>({
-  id:'quarter'+(index+1),label:'八进四 '+(index+1),
+ const semis=[[0,1],[1,0]].map(([ar,br],index)=>({
+  id:'semi'+(index+1),label:'半决赛 '+(index+1),
   pair:ready?[a.rows[ar].id,b.rows[br].id]:null,
   slots:['A 组第 '+(ar+1),'B 组第 '+(br+1)]
  }));
- const quarters=quarterfinals.map(match=>outcome(match.id,match.pair));
- const semis=[[0,2],[1,3]].map(([first,second],index)=>{
-  const left=quarters[first]?.winner,right=quarters[second]?.winner;
-  return {id:'semi'+(index+1),label:'半决赛 '+(index+1),pair:left&&right?[left,right]:null,
-   slots:[left?name(left):'八进四 '+(first+1)+' 胜者',right?name(right):'八进四 '+(second+1)+' 胜者']};
- });
  const winners=semis.map(match=>outcome(match.id,match.pair));
  const medal=(id,label,side,slot)=>{
   const [left,right]=winners.map(result=>result?.[side]);
   return {id,label,pair:left&&right?[left,right]:null,
    slots:[left?name(left):'半决赛 1 '+slot,right?name(right):'半决赛 2 '+slot]};
  };
- return [...quarterfinals,...semis,medal('bronze','铜牌赛','loser','负者'),medal('final','冠军赛','winner','胜者')];
+ return [...semis,medal('bronze','铜牌赛','loser','负者'),medal('final','冠军赛','winner','胜者')];
 }
 function commit(message){
  let removed=0;
@@ -366,28 +360,27 @@ function render(){
  el('standingTables').replaceChildren(...groups.map((standing,i)=>renderStanding(i,standing)));
  const tree=el('knockout');
  tree.replaceChildren();
- for(const label of ['八进四','半决赛','决赛'])tree.append(element('h3',label,'stage-title'));
+ for(const label of ['半决赛','决赛'])tree.append(element('h3',label,'stage-title'));
  const lines=document.createElementNS('http://www.w3.org/2000/svg','svg');
  lines.setAttribute('viewBox','0 0 100 100');lines.setAttribute('preserveAspectRatio','none');lines.setAttribute('aria-hidden','true');lines.classList.add('tree-lines');
  for(const [path,dashed] of [
-  ['M29 12.5H32V37.5H29 M32 25H35.5 M29 62.5H32V87.5H29 M32 75H35.5',false],
-  ['M64.5 25H67V75H64.5 M67 50H71',false],
-  ['M64.5 25H69V87.5H71 M64.5 75H69',true]
+  ['M44 25H49V75H44 M49 25H56',false],
+  ['M44 25H51V75H56 M44 75H51',true]
  ]){
   const line=document.createElementNS(lines.namespaceURI,'path');line.setAttribute('d',path);
   if(dashed)line.setAttribute('stroke-dasharray','3 3');
   lines.append(line);
  }
  tree.append(lines);
- for(const [index,col,y] of [[0,1,12.5],[2,1,37.5],[1,1,62.5],[3,1,87.5],[4,2,25],[5,2,75],[7,3,50],[6,3,87.5]]){
+ for(const [index,col,y] of [[0,1,25],[1,1,75],[3,2,25],[2,2,75]]){
   const match=matches[index];
   const card=knockoutCard(match);
-  card.style.left=([0,35.5,71][col-1])+'%';
+  card.style.left=([0,56][col-1])+'%';
   card.style.top='calc(28px + (100% - 28px) * '+(y/100)+')';
   tree.append(card);
  }
  renderPlayoffs(groups);
- const final=outcome('final',matches[7].pair),bronze=outcome('bronze',matches[6].pair);
+ const final=outcome('final',matches[3].pair),bronze=outcome('bronze',matches[2].pair);
  const podium=el('podium');
  if(groups.some(group=>group.rounds.some(round=>!round.complete))){
   el('viewStandings').textContent='积分榜 · 加赛待完成';
