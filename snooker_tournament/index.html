@@ -276,7 +276,7 @@ function groupMatrix(group){
  const title=ids[0][0]+' 组',table=element('table',undefined,'group-matrix');
  const head=table.createTHead().insertRow();
  const points=standings(group).rows;
- for(const label of ['球员',...ids,'总分']){
+ for(const label of ['球员',...ids.map(name),'总分']){
   const cell=element('th',label);cell.scope='col';head.append(cell);
  }
  const body=table.createTBody();
