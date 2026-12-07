@@ -94,4 +94,106 @@ DESCRIPTION:比赛即将开始
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-world-tour-finals-20261209-opening-group-session@lizardli
+ .top
+DTSTAMP:20261207T180404Z
+DTSTART:20261209T013000Z
+DTEND:20261209T060000Z
+SUMMARY:羽毛球｜杭州世界巡回赛总决赛：揭幕小组赛早场
+DESCRIPTION:杭州奥体中心体育馆；北京时间12月9日09:30，美
+ 东12月8日20:30；提醒以场次开场为准，不代表单场开始；
+ 早场看点包括刘圣书/谭宁和王祉怡；结束时间估算。 来
+ 源：https://have-tickets.com/en/detail/WmdNMXU2Q2hObmEvalRqZjNvcHBZdz09.
+ html
+URL:https://have-tickets.com/en/detail/WmdNMXU2Q2hObmEvalRqZjNvcHBZdz09.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261209-lin-shidong-togami@lizardli.t
+ op
+DTSTAMP:20261207T180404Z
+DTSTART:20261209T044000Z
+DTEND:20261209T053000Z
+SUMMARY:乒乓球｜WTT香港总决赛男单16强：林诗栋 vs 户上隼
+ 辅
+DESCRIPTION:香港启德体艺馆；香港12月9日约12:40，美东12月8
+ 日约23:40；当天首场中国选手对决，可能随前场进度调整
+ ；预计50分钟；逐场顺序参考 https://eleventabletennis.com/news/
+ wtt-finals-hong-kong-2026-draw-wang-manyu-hayata-harimoto-lin-wang-chuqin-
+ lebrun 来源：https://www.worldtabletennis.com/eventInfo?eventId=3255&se
+ lectedTab=Matches
+URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
+ ches
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261209-shi-xunyao-sato@lizardli.top
+DTSTAMP:20261207T180404Z
+DTSTART:20261209T053000Z
+DTEND:20261209T062000Z
+SUMMARY:乒乓球｜WTT香港总决赛女单16强：石洵瑶 vs 佐藤瞳
+DESCRIPTION:香港启德体艺馆；香港12月9日约13:30，美东12月9
+ 日约00:30；女单首轮中日对决，可能随前场进度调整；预
+ 计50分钟；逐场顺序参考 https://eleventabletennis.com/news/wtt-fi
+ nals-hong-kong-2026-draw-wang-manyu-hayata-harimoto-lin-wang-chuqin-lebrun
+  来源：https://www.worldtabletennis.com/eventInfo?eventId=3255&selected
+ Tab=Matches
+URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
+ ches
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261209-wang-sun-qiu-winter@lizardli.
+ top
+DTSTAMP:20261207T180404Z
+DTSTART:20261209T100000Z
+DTEND:20261209T104000Z
+SUMMARY:乒乓球｜WTT香港总决赛混双八强：王楚钦/孙颖莎 vs
+  邱党/温特
+DESCRIPTION:香港启德体艺馆；香港12月9日18:00，美东12月9日0
+ 5:00；混双淘汰赛；预计40分钟；逐场顺序参考 https://eleve
+ ntabletennis.com/news/wtt-finals-hong-kong-2026-draw-wang-manyu-hayata-har
+ imoto-lin-wang-chuqin-lebrun 来源：https://www.worldtabletennis.com/eve
+ ntInfo?eventId=3255&selectedTab=Matches
+URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
+ ches
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:curling-world-junior-b-20261209-men-china-romania@lizardli.top
+DTSTAMP:20261207T180404Z
+DTSTART:20261209T170000Z
+DTEND:20261209T190000Z
+SUMMARY:冰壶｜世界青年B级锦标赛男子组：中国 vs 罗马尼
+ 亚
+DESCRIPTION:芬兰洛赫亚；当地12月9日19:00，美东12月9日12:00
+ ；中国男队循环赛，争夺青年世锦赛资格；预计2小时。 
+ 来源：https://livescores.worldcurling.org/wjbcc/aspnet/teamdetail?Event
+ ID=1&TeamID=43
+URL:https://livescores.worldcurling.org/wjbcc/aspnet/teamdetail?EventID=1&T
+ eamID=43
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
 END:VCALENDAR
