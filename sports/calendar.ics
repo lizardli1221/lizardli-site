@@ -115,6 +115,47 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:badminton-bwf-finals-20261209-liu-tan-hsu-lin@lizardli.top
+DTSTAMP:20261208T180319Z
+DTSTART:20261209T031000Z
+DTEND:20261209T040000Z
+SUMMARY:羽毛球｜总决赛女双小组赛：刘圣书/谭宁 vs 许尹
+ 蕙/林芝昀
+DESCRIPTION:杭州奥体中心体育馆；当地12月9日约11:10，美东1
+ 2月8日约22:10；中国女双组合本届首秀，开赛随前场进度
+ 调整，结束时间估算；逐场时间参考 https://kabarbaik.co/jadw
+ al-lengkap-bwf-world-tour-finals-2026-tiga-wakil-indonesia-menantang-elite
+ -dunia/ 来源：https://hznews.hangzhou.com.cn/chengshi/content/2026-12/0
+ 8/content_9382663_0.htm
+URL:https://hznews.hangzhou.com.cn/chengshi/content/2026-12/08/content_9382
+ 663_0.htm
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261209-wang-zhiyi-miyazaki@lizardli.top
+DTSTAMP:20261208T180319Z
+DTSTART:20261209T040000Z
+DTEND:20261209T045000Z
+SUMMARY:羽毛球｜总决赛女单小组赛：王祉怡 vs 宫崎友花
+DESCRIPTION:杭州奥体中心体育馆；当地12月9日约12:00，美东1
+ 2月8日约23:00；女单小组首轮，开赛随前场进度调整，结
+ 束时间估算；逐场时间参考 https://kabarbaik.co/jadwal-lengkap-b
+ wf-world-tour-finals-2026-tiga-wakil-indonesia-menantang-elite-dunia/ 来
+ 源：https://hznews.hangzhou.com.cn/chengshi/content/2026-12/08/content_9
+ 382663_0.htm
+URL:https://hznews.hangzhou.com.cn/chengshi/content/2026-12/08/content_9382
+ 663_0.htm
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tabletennis-wtt-finals-hong-kong-20261209-lin-shidong-togami@lizardli.t
  op
 DTSTAMP:20261207T180404Z
@@ -157,6 +198,25 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:badminton-bwf-finals-20261209-chen-yufei-sindhu@lizardli.top
+DTSTAMP:20261208T180319Z
+DTSTART:20261209T090000Z
+DTEND:20261209T095000Z
+SUMMARY:羽毛球｜总决赛女单小组赛：陈雨菲 vs 辛杜
+DESCRIPTION:杭州奥体中心体育馆；当地12月9日17:00，美东12
+ 月9日04:00；1号场晚场首战，结束时间估算；逐场时间参
+ 考 https://kabarbaik.co/jadwal-lengkap-bwf-world-tour-finals-2026-tiga-wa
+ kil-indonesia-menantang-elite-dunia/ 来源：https://hznews.hangzhou.com.
+ cn/chengshi/content/2026-12/08/content_9382663_0.htm
+URL:https://hznews.hangzhou.com.cn/chengshi/content/2026-12/08/content_9382
+ 663_0.htm
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tabletennis-wtt-finals-hong-kong-20261209-wang-sun-qiu-winter@lizardli.
  top
 DTSTAMP:20261207T180404Z
@@ -190,6 +250,23 @@ DESCRIPTION:芬兰洛赫亚；当地12月9日19:00，美东12月9日12:00
  ID=1&TeamID=43
 URL:https://livescores.worldcurling.org/wjbcc/aspnet/teamdetail?EventID=1&T
  eamID=43
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-shoot-out-20261209-bai-yulu-wu-yize@lizardli.top
+DTSTAMP:20261208T180319Z
+DTSTART:20261209T190000Z
+DTEND:20261209T191500Z
+SUMMARY:斯诺克｜单局限时赛首轮：白雨露 vs 吴宜泽
+DESCRIPTION:英国布莱克浦塔马戏团；当地12月9日19:00，美东1
+ 2月9日14:00；晚场首局，一局定胜负，单局限时10分钟；
+ 结束时间预留15分钟。 来源：https://www.wst.tv/matches/64c10dcb
+ -0337-445a-a0b2-c3f2e42cd0b9
+URL:https://www.wst.tv/matches/64c10dcb-0337-445a-a0b2-c3f2e42cd0b9
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
