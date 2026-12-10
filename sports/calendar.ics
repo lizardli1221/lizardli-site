@@ -346,6 +346,24 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:go-chunlan-cup-2026-20261211-wang-xinghao-shin-jinseo@lizardli.top
+DTSTAMP:20261210T044700Z
+DTSTART:20261211T023000Z
+DTEND:20261211T073000Z
+SUMMARY:围棋｜春兰杯半决赛：王星昊 vs 申真谞
+DESCRIPTION:第16届春兰杯半决赛；湖南怀化芷江当地12月11日
+ 10:30；美东12月10日21:30（跨日）；中国三人晋级四强，王
+ 星昊若胜则中国提前包揽冠亚军；比赛时长估算5小时；
+ 来源：https://www.bjnews.com.cn/detail/1796819605019900.html；交叉
+ 核实：https://ent.people.com.cn/n1/2026/1210/c1012-40848925.html
+URL:https://www.bjnews.com.cn/detail/1796819605019900.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tabletennis-wtt-finals-hong-kong-20261211-wang-manyu-hayata@lizardli.to
  p
 DTSTAMP:20261209T180210Z
