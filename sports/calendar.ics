@@ -329,14 +329,33 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:badminton-bwf-finals-20261211-morning@lizardli.top
-DTSTAMP:20261209T180210Z
+DTSTAMP:20261210T180359Z
+SEQUENCE:1
 DTSTART:20261211T013000Z
-DTEND:20261211T053500Z
-SUMMARY:羽毛球｜杭州总决赛：小组赛第3日早场（约）
-DESCRIPTION:美东 12/10 20:30（预计）；杭州奥体中心体育馆。
- 暂按已公布的场次总表，非单场出场时间。 日历结束时
- 间为预计。
-LOCATION:杭州奥体中心体育馆
+DTEND:20261211T022000Z
+SUMMARY:羽毛球｜杭州总决赛混双小组赛：蒋振邦/魏雅欣 vs
+  古贺辉/斋藤夏
+DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
+ 2月10日20:30；杭州12月11日09:30，早场揭幕战。 结束时间
+ 为预计。
+URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
+ e-order-of-play-and-results/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261211-chen-liu-alfian-fikri@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T022000Z
+DTEND:20261211T031000Z
+SUMMARY:羽毛球｜杭州总决赛男双小组赛：陈柏阳/刘毅 vs 
+ 阿尔菲安/菲克里（约）
+DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
+ 2月10日21:20；杭州12月11日10:20。顺延场次，实际开赛随前
+ 序比赛调整。 结束时间为预计。
 URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
  e-order-of-play-and-results/
 BEGIN:VALARM
@@ -364,6 +383,60 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:snowboard-fis-secret-garden-20261211-halfpipe-finals@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T030000Z
+DTEND:20261211T050500Z
+SUMMARY:单板滑雪｜崇礼世界杯：男女U型场地决赛
+DESCRIPTION:美东12月10日22:00；崇礼12月11日11:00。女组周苡竹
+ 、武绍桐、张诗蕊、孙语鸽、艾妍伊、胡鑫予；男组李
+ 璟喆。两场次开赛时间相同，合并提醒；非个人出场时
+ 间。 结束时间为预计。
+URL:https://www.fis-ski.com/DB/general/event-details.html?eventid=62866&rac
+ ecodex=6021&seasoncode=2027&sectorcode=SB
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261211-liang-wang-kim-seo@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T031000Z
+DTEND:20261211T040000Z
+SUMMARY:羽毛球｜杭州总决赛男双小组赛：梁伟铿/王昶 vs 
+ 金元浩/徐承宰（约）
+DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
+ 2月10日22:10；杭州12月11日11:10。顺延场次，实际开赛随前
+ 序比赛调整。 结束时间为预计。
+URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
+ e-order-of-play-and-results/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261211-feng-huang-christiansen-boje@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T040000Z
+DTEND:20261211T045000Z
+SUMMARY:羽毛球｜杭州总决赛混双小组赛：冯彦哲/黄东萍 vs
+  克里斯蒂安森/博尔（约）
+DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
+ 2月10日23:00；杭州12月11日12:00。顺延场次，实际开赛随前
+ 序比赛调整。 结束时间为预计。
+URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
+ e-order-of-play-and-results/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tabletennis-wtt-finals-hong-kong-20261211-wang-manyu-hayata@lizardli.to
  p
 DTSTAMP:20261209T180210Z
@@ -376,6 +449,24 @@ DESCRIPTION:美东 12/10 23:40（预计）；香港启德体艺馆。实际
 LOCATION:香港启德体艺馆
 URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
  ches
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261211-wang-zhiyi-an-se-young@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T045000Z
+DTEND:20261211T054000Z
+SUMMARY:羽毛球｜杭州总决赛女单小组赛：王祉怡 vs 安洗莹
+ （约）
+DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
+ 2月10日23:50；杭州12月11日12:50。顺延场次，实际开赛随前
+ 序比赛调整。 结束时间为预计。
+URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
+ e-order-of-play-and-results/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -438,14 +529,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:badminton-bwf-finals-20261211-evening@lizardli.top
-DTSTAMP:20261209T180210Z
+DTSTAMP:20261210T180359Z
+SEQUENCE:1
 DTSTART:20261211T090000Z
-DTEND:20261211T130500Z
-SUMMARY:羽毛球｜杭州总决赛：小组赛第3日晚场（约）
-DESCRIPTION:美东 12/11 04:00（预计）；杭州奥体中心体育馆。
- 暂按已公布的场次总表，非单场出场时间。 日历结束时
- 间为预计。
-LOCATION:杭州奥体中心体育馆
+DTEND:20261211T095000Z
+SUMMARY:羽毛球｜杭州总决赛女单小组赛：陈雨菲 vs 山口茜
+DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
+ 2月11日04:00；杭州12月11日17:00，晚场揭幕战。 结束时间
+ 为预计。
 URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
  e-order-of-play-and-results/
 BEGIN:VALARM
@@ -456,15 +547,66 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:figure-isu-jgpf-20261211-junior-women-free@lizardli.top
-DTSTAMP:20261209T180210Z
+DTSTAMP:20261210T180359Z
+SEQUENCE:1
 DTSTART:20261211T093000Z
 DTEND:20261211T103000Z
-SUMMARY:花滑｜青年大奖赛总决赛女单自由滑（刘玉萱、王
- 一涵）
-DESCRIPTION:美东 12/11 04:30；重庆。场次开场，不是个人出场
- 时间。 日历结束时间为预计。
-LOCATION:重庆
-URL:https://results.isu.org/results/season2627/gpf2026/
+SUMMARY:花滑｜青年大奖赛总决赛女单自由滑：热身及场次
+ 开场
+DESCRIPTION:美东12月11日04:30；重庆当地17:30开始热身。两位
+ 中国选手的个人出场另有独立提醒。
+URL:https://results.isu.org/results/season2627/gpf2026/FSKWSINGLES-JUNIOR--
+ --FNL-000100--_StartListwithTimes.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-isu-jgpf-20261211-junior-women-free-wang-yihan@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T094510Z
+DTEND:20261211T095220Z
+SUMMARY:花滑｜青年大奖赛总决赛女单自由滑：王一涵
+DESCRIPTION:美东12月11日04:45:10；重庆当地17:45:10。为ISU个人
+ 出场时间。
+URL:https://results.isu.org/results/season2627/gpf2026/FSKWSINGLES-JUNIOR--
+ --FNL-000100--_StartListwithTimes.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261211-liu-tan-fukushima-matsumoto@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T095000Z
+DTEND:20261211T104000Z
+SUMMARY:羽毛球｜杭州总决赛女双小组赛：刘圣书/谭宁 vs 
+ 福岛由纪/松本麻佑（约）
+DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
+ 2月11日04:50；杭州12月11日17:50。顺延场次，实际开赛随前
+ 序比赛调整。 结束时间为预计。
+URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
+ e-order-of-play-and-results/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:figure-isu-jgpf-20261211-junior-women-free-liu-yuxuan@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261211T095220Z
+DTEND:20261211T095930Z
+SUMMARY:花滑｜青年大奖赛总决赛女单自由滑：刘玉萱
+DESCRIPTION:美东12月11日04:52:20；重庆当地17:52:20。为ISU个人
+ 出场时间。
+URL:https://results.isu.org/results/season2627/gpf2026/FSKWSINGLES-JUNIOR--
+ --FNL-000100--_StartListwithTimes.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -571,6 +713,55 @@ DESCRIPTION:美东 12/11 20:30（预计）；杭州奥体中心体育馆。
 LOCATION:杭州奥体中心体育馆
 URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
  e-order-of-play-and-results/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freeski-fis-secret-garden-20261212-women-halfpipe-final@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261212T030000Z
+DTEND:20261212T050000Z
+SUMMARY:自由式滑雪｜崇礼世界杯：女子U型场地决赛
+DESCRIPTION:美东12月11日22:00；崇礼12月12日11:00。张可欣、刘
+ 奕杉资格赛分别列第二、第四；FIS转播所列为场次开始
+ ，非个人出场时间。 结束时间为预计。
+URL:https://watch.fis-ski.com/en/event/ott_event/e-l4DMnuUIrlSasPWPGDx
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261212-evening@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261212T090000Z
+DTEND:20261212T130500Z
+SUMMARY:羽毛球｜杭州总决赛：半决赛晚场（暂定）
+DESCRIPTION:美东12月12日04:00；杭州12月12日17:00。场次总表所
+ 列，逐场对阵及顺序待小组赛结束确认。 结束时间为预
+ 计。
+URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
+ e-order-of-play-and-results/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:football-epl-20261212-manchester-city-chelsea@lizardli.top
+DTSTAMP:20261210T180359Z
+DTSTART:20261212T173000Z
+DTEND:20261212T193000Z
+SUMMARY:足球｜英超：曼城 vs 切尔西
+DESCRIPTION:美东12月12日12:30；英国当地17:30。曼城主场伊蒂
+ 哈德球场。 结束时间为预计。
+URL:https://live.mancity.com/news/mens/city-v-chelsea-match-preview-pl-12-d
+ ec-63932350
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
