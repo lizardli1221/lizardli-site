@@ -385,11 +385,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:snowboard-fis-secret-garden-20261211-halfpipe-finals@lizardli.top
 DTSTAMP:20261210T180359Z
+SEQUENCE:1
 DTSTART:20261211T030000Z
 DTEND:20261211T050500Z
 SUMMARY:单板滑雪｜崇礼世界杯：男女U型场地决赛
 DESCRIPTION:美东12月10日22:00；崇礼12月11日11:00。女组周苡竹
- 、武绍桐、张诗蕊、孙语鸽、艾妍伊、胡鑫予；男组李
+ 、武绍桐、张诗蕊、孙语鸽、艾妍伊、胡馨予；男组李
  璟喆。两场次开赛时间相同，合并提醒；非个人出场时
  间。 结束时间为预计。
 URL:https://www.fis-ski.com/DB/general/event-details.html?eventid=62866&rac
@@ -722,12 +723,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:freeski-fis-secret-garden-20261212-women-halfpipe-final@lizardli.top
 DTSTAMP:20261210T180359Z
+SEQUENCE:1
 DTSTART:20261212T030000Z
 DTEND:20261212T050000Z
 SUMMARY:自由式滑雪｜崇礼世界杯：女子U型场地决赛
 DESCRIPTION:美东12月11日22:00；崇礼12月12日11:00。张可欣、刘
- 奕杉资格赛分别列第二、第四；FIS转播所列为场次开始
- ，非个人出场时间。 结束时间为预计。
+ 奕杉、刘沁源晋级；张可欣、刘奕杉资格赛分别列第二
+ 、第四；FIS转播所列为场次开始，非个人出场时间。 结
+ 束时间为预计。
 URL:https://watch.fis-ski.com/en/event/ott_event/e-l4DMnuUIrlSasPWPGDx
 BEGIN:VALARM
 ACTION:DISPLAY
