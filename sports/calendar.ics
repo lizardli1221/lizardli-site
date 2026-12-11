@@ -362,6 +362,76 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261212-shi-xunyao-harimoto-miwa@liza
+ rdli.top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T030000Z
+DTEND:20261212T034500Z
+SUMMARY:乒乓球｜WTT香港总决赛女单八强：石洵瑶 vs 张本美
+ 和
+DESCRIPTION:美东12月11日22:00，香港12月12日11:00，午间场首战
+ 。启德体艺馆。 结束时间为预计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261212-sun-yingsha-hashimoto@lizardl
+ i.top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T044000Z
+DTEND:20261212T052500Z
+SUMMARY:乒乓球｜WTT香港总决赛女单八强：孙颖莎 vs 桥本帆
+ 乃香（约）
+DESCRIPTION:美东12月11日23:40，香港12月12日12:40。启德体艺馆
+ 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
+ 为预计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261212-wang-chuqin-qiu-dang@lizardli
+ .top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T053000Z
+DTEND:20261212T061500Z
+SUMMARY:乒乓球｜WTT香港总决赛男单八强：王楚钦 vs 邱党（
+ 约）
+DESCRIPTION:美东12月12日00:30，香港12月12日13:30。启德体艺馆
+ 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
+ 为预计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261212-chen-yi-kuai-man@lizardli.top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T062000Z
+DTEND:20261212T070500Z
+SUMMARY:乒乓球｜WTT香港总决赛女单八强：陈熠 vs 蒯曼（约
+ ）
+DESCRIPTION:美东12月12日01:20，香港12月12日14:20。启德体艺馆
+ 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
+ 为预计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:badminton-bwf-finals-20261212-evening@lizardli.top
 DTSTAMP:20261210T180359Z
 DTSTART:20261212T090000Z
@@ -372,6 +442,59 @@ DESCRIPTION:美东12月12日04:00；杭州12月12日17:00。场次总表所
  计。
 URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
  e-order-of-play-and-results/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261212-wang-yidi-hayata@lizardli.top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T105000Z
+DTEND:20261212T113500Z
+SUMMARY:乒乓球｜WTT香港总决赛女单八强：王艺迪 vs 早田希
+ 娜（约）
+DESCRIPTION:美东12月12日05:50，香港12月12日18:50。启德体艺馆
+ 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
+ 为预计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261212-wen-ruibo-moregardh@lizardli.
+ top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T114000Z
+DTEND:20261212T122500Z
+SUMMARY:乒乓球｜WTT香港总决赛男单八强：温瑞博 vs 莫雷加
+ 德（约）
+DESCRIPTION:美东12月12日06:40，香港12月12日19:40。启德体艺馆
+ 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
+ 为预计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261212-wang-sun-lin-cheng@lizardli.t
+ op
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T122000Z
+DTEND:20261212T131000Z
+SUMMARY:乒乓球｜WTT香港总决赛混双决赛：王楚钦/孙颖莎 vs
+  林昀儒/郑怡静（约）
+DESCRIPTION:美东12月12日07:20，香港12月12日20:20。启德体艺馆
+ 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
+ 为预计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -396,6 +519,21 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:snooker-wst-shoot-out-20261212-round-three@lizardli.top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T130000Z
+DTEND:20261212T155000Z
+SUMMARY:斯诺克｜单局限时赛32强场次
+DESCRIPTION:美东12月12日08:00，英国布莱克浦当地13:00。为场
+ 次开场，逐场对阵待上一轮结束。 结束时间为预计。
+URL:https://www.wst.tv/news/2025/september/08/fixtures/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:football-epl-20261212-manchester-city-chelsea@lizardli.top
 DTSTAMP:20261210T180359Z
 DTSTART:20261212T173000Z
@@ -405,6 +543,38 @@ DESCRIPTION:美东12月12日12:30；英国当地17:30。曼城主场伊蒂
  哈德球场。 结束时间为预计。
 URL:https://live.mancity.com/news/mens/city-v-chelsea-match-preview-pl-12-d
  ec-63932350
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-shoot-out-20261212-final-session@lizardli.top
+DTSTAMP:20261211T180906Z
+DTSTART:20261212T190000Z
+DTEND:20261212T220000Z
+SUMMARY:斯诺克｜单局限时赛决赛日夜场（16强至决赛）
+DESCRIPTION:美东12月12日14:00，英国布莱克浦当地19:00。为夜
+ 场开始，不是决赛开球时间。 结束时间为预计。
+URL:https://www.wst.tv/news/2025/september/08/fixtures/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261213-finals-session@lizardli.top
+DTSTAMP:20261211T180906Z
+DTSTART:20261213T060000Z
+DTEND:20261213T100000Z
+SUMMARY:羽毛球｜杭州总决赛：决赛场次
+DESCRIPTION:美东12月13日01:00，杭州当地14:00。为五个单项的
+ 决赛场次开始，逐场对阵及开赛时间待确认。 结束时间
+ 为预计。
+URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
+ e-order-of-play-and-results/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
