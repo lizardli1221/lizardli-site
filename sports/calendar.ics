@@ -551,13 +551,69 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snooker-wst-shoot-out-20261212-final-session@lizardli.top
-DTSTAMP:20261211T180906Z
+DTSTAMP:20261212T180824Z
+SEQUENCE:1
 DTSTART:20261212T190000Z
 DTEND:20261212T220000Z
-SUMMARY:斯诺克｜单局限时赛决赛日夜场（16强至决赛）
-DESCRIPTION:美东12月12日14:00，英国布莱克浦当地19:00。为夜
- 场开始，不是决赛开球时间。 结束时间为预计。
-URL:https://www.wst.tv/news/2025/september/08/fixtures/
+SUMMARY:斯诺克｜单局限时赛决赛日夜场（张安达、龙泽煌
+ 等）
+DESCRIPTION:美东12月12日14:00；布莱克浦19:00开场。16强：14:00
+ 张安达对安东尼·科瓦尔斯基；约14:15龙泽煌对阿尔菲·
+ 伯登；约14:30张家玮对利亚姆·海菲尔德；约15:15蓝裕豪
+ 对伊恩·马丁。之后对阵随比赛产生。 结束时间为估计
+ 。
+URL:https://www.wst.tv/matches/64c10dcb-0337-445a-a0b2-c3f2e42cd0b9
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261213-kuai-man-sun-yingsha@lizardli
+ .top
+DTSTAMP:20261212T180824Z
+DTSTART:20261213T030000Z
+DTEND:20261213T035000Z
+SUMMARY:乒乓球｜WTT香港总决赛女单半决赛：蒯曼 vs 孙颖莎
+DESCRIPTION:美东12月12日22:00；香港12月13日11:00，开场首战。
+ 官方直播：https://www.youtube.com/watch?v=P6YRH5tB9Dg 结束时间为
+ 估计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261213-wang-yidi-harimoto-miwa@lizar
+ dli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261213T035000Z
+DTEND:20261213T044000Z
+SUMMARY:乒乓球｜WTT香港总决赛女单半决赛：王艺迪 vs 张本
+ 美和（约）
+DESCRIPTION:美东12月12日22:50；香港12月13日11:50。顺延场次。
+  结束时间为估计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261213-wang-chuqin-calderano@lizardl
+ i.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261213T044000Z
+DTEND:20261213T053000Z
+SUMMARY:乒乓球｜WTT香港总决赛男单半决赛：王楚钦 vs 雨果
+ ·卡尔德拉诺（约）
+DESCRIPTION:美东12月12日23:40；香港12月13日12:40。顺延场次。
+  结束时间为估计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -566,15 +622,164 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:badminton-bwf-finals-20261213-finals-session@lizardli.top
-DTSTAMP:20261211T180906Z
+DTSTAMP:20261212T180824Z
+SEQUENCE:1
 DTSTART:20261213T060000Z
-DTEND:20261213T100000Z
-SUMMARY:羽毛球｜杭州总决赛：决赛场次
-DESCRIPTION:美东12月13日01:00，杭州当地14:00。为五个单项的
- 决赛场次开始，逐场对阵及开赛时间待确认。 结束时间
- 为预计。
-URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
- e-order-of-play-and-results/
+DTEND:20261213T070000Z
+SUMMARY:羽毛球｜杭州总决赛女单决赛：王祉怡 vs 陈雨菲
+DESCRIPTION:美东12月13日01:00；杭州14:00，决赛首场。混双冯
+ 彦哲/黄东萍对吉凯尔/德尔吕已确认，具体开赛时间未核
+ 实。BWF TV：https://www.youtube.com/@bwftv/streams 结束时间为估
+ 计。
+URL:https://www.zhibo8.com/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261213-chen-liu-kim-seo-final@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261213T070000Z
+DTEND:20261213T080000Z
+SUMMARY:羽毛球｜杭州总决赛男双决赛：陈柏阳/刘毅 vs 金
+ 元浩/徐承宰（约）
+DESCRIPTION:美东12月13日02:00；杭州15:00。顺延场次。 结束时
+ 间为估计。
+URL:https://www.zhibo8.com/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-bwf-finals-20261213-liu-tan-fukushima-matsumoto-final@lizardl
+ i.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261213T080000Z
+DTEND:20261213T090000Z
+SUMMARY:羽毛球｜杭州总决赛女双决赛：刘圣书/谭宁 vs 福
+ 岛由纪/松本麻佑（约）
+DESCRIPTION:美东12月13日03:00；杭州16:00。顺延场次。 结束时
+ 间为估计。
+URL:https://www.zhibo8.com/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tabletennis-wtt-finals-hong-kong-20261213-womens-final@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261213T120000Z
+DTEND:20261213T130000Z
+SUMMARY:乒乓球｜WTT香港总决赛女单决赛
+DESCRIPTION:美东12月13日07:00；香港20:00。蒯曼对孙颖莎的胜
+ 者确保国乒参赛，具体对阵待半决赛结束。 结束时间为
+ 估计。
+URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:curling-world-junior-b-20261213-men-china-quarterfinal@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261213T140000Z
+DTEND:20261213T160000Z
+SUMMARY:冰壶｜世界青年B级锦标赛男子八强：中国队（对手
+ 待定）
+DESCRIPTION:美东12月13日09:00；芬兰洛赫亚16:00。中国队小组
+ 赛6胜，对阵待官方签表。 结束时间为估计。
+URL:https://worldcurling.org/2026/12/wjbcc2026-men-preview/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261214-si-jiahui-mcgill@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261214T100000Z
+DTEND:20261214T120000Z
+SUMMARY:斯诺克｜苏格兰公开赛64强：斯佳辉 vs 安东尼·麦
+ 克吉尔
+DESCRIPTION:美东12月14日05:00；爱丁堡当地10:00按场次排定，
+ 实际开赛随台面进度。 结束时间为估计。
+URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
+ 2C0
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261214-xiao-guodong-jiang-jun@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261214T130000Z
+DTEND:20261214T150000Z
+SUMMARY:斯诺克｜苏格兰公开赛64强：肖国栋 vs 江俊
+DESCRIPTION:美东12月14日08:00；爱丁堡当地13:00按场次排定，
+ 实际开赛随台面进度。 结束时间为估计。
+URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
+ 2C0
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261214-zhou-yuelong-emery@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261214T130000Z
+DTEND:20261214T150000Z
+SUMMARY:斯诺克｜苏格兰公开赛64强：周跃龙 vs 迪伦·埃默
+ 里
+DESCRIPTION:美东12月14日08:00；爱丁堡当地13:00按场次排定，
+ 实际开赛随台面进度。 结束时间为估计。
+URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
+ 2C0
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261214-lei-peifan-gao-yang@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261214T190000Z
+DTEND:20261214T210000Z
+SUMMARY:斯诺克｜苏格兰公开赛64强：雷佩凡 vs 高阳
+DESCRIPTION:美东12月14日14:00；爱丁堡当地19:00按场次排定，
+ 实际开赛随台面进度。 结束时间为估计。
+URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
+ 2C0
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261214-yao-pengcheng-robertson@lizardli.top
+DTSTAMP:20261212T180824Z
+DTSTART:20261214T190000Z
+DTEND:20261214T210000Z
+SUMMARY:斯诺克｜苏格兰公开赛64强：姚朋成 vs 尼尔·罗伯
+ 逊
+DESCRIPTION:美东12月14日14:00；爱丁堡当地19:00按场次排定，
+ 实际开赛随台面进度。 结束时间为估计。
+URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
+ 2C0
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
