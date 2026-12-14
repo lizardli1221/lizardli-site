@@ -6,712 +6,16 @@ METHOD:PUBLISH
 X-WR-CALNAME:中国体育赛事日历
 X-WR-TIMEZONE:America/New_York
 BEGIN:VEVENT
-UID:go-chunlan-cup-2026-20261211-wang-xinghao-shin-jinseo@lizardli.top
-DTSTAMP:20261210T044700Z
-DTSTART:20261211T023000Z
-DTEND:20261211T073000Z
-SUMMARY:围棋｜春兰杯半决赛：王星昊 vs 申真谞
-DESCRIPTION:第16届春兰杯半决赛；湖南怀化芷江当地12月11日
- 10:30；美东12月10日21:30（跨日）；中国三人晋级四强，王
- 星昊若胜则中国提前包揽冠亚军；比赛时长估算5小时；
- 来源：https://www.bjnews.com.cn/detail/1796819605019900.html；交叉
- 核实：https://ent.people.com.cn/n1/2026/1210/c1012-40848925.html
-URL:https://www.bjnews.com.cn/detail/1796819605019900.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snowboard-fis-secret-garden-20261211-halfpipe-finals@lizardli.top
-DTSTAMP:20261210T180359Z
-SEQUENCE:1
-DTSTART:20261211T030000Z
-DTEND:20261211T050500Z
-SUMMARY:单板滑雪｜崇礼世界杯：男女U型场地决赛
-DESCRIPTION:美东12月10日22:00；崇礼12月11日11:00。女组周苡竹
- 、武绍桐、张诗蕊、孙语鸽、艾妍伊、胡馨予；男组李
- 璟喆。两场次开赛时间相同，合并提醒；非个人出场时
- 间。 结束时间为预计。
-URL:https://www.fis-ski.com/DB/general/event-details.html?eventid=62866&rac
- ecodex=6021&seasoncode=2027&sectorcode=SB
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261211-feng-huang-christiansen-boje@lizardli.top
-DTSTAMP:20261210T180359Z
-DTSTART:20261211T040000Z
-DTEND:20261211T045000Z
-SUMMARY:羽毛球｜杭州总决赛混双小组赛：冯彦哲/黄东萍 vs
-  克里斯蒂安森/博尔（约）
-DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
- 2月10日23:00；杭州12月11日12:00。顺延场次，实际开赛随前
- 序比赛调整。 结束时间为预计。
-URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
- e-order-of-play-and-results/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261211-wang-manyu-hayata@lizardli.to
- p
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T044000Z
-DTEND:20261211T052500Z
-SUMMARY:乒乓球｜WTT香港总决赛女单16强：王曼昱 vs 早田希
- 娜（约）
-DESCRIPTION:美东 12/10 23:40（预计）；香港启德体艺馆。实际
- 开赛随前序赛程调整。 日历结束时间为预计。
-LOCATION:香港启德体艺馆
-URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
- ches
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261211-wang-zhiyi-an-se-young@lizardli.top
-DTSTAMP:20261210T180359Z
-DTSTART:20261211T045000Z
-DTEND:20261211T054000Z
-SUMMARY:羽毛球｜杭州总决赛女单小组赛：王祉怡 vs 安洗莹
- （约）
-DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
- 2月10日23:50；杭州12月11日12:50。顺延场次，实际开赛随前
- 序比赛调整。 结束时间为预计。
-URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
- e-order-of-play-and-results/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261211-wen-jang@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T053000Z
-DTEND:20261211T061500Z
-SUMMARY:乒乓球｜WTT香港总决赛男单16强：温瑞博 vs 张禹珍
- （约）
-DESCRIPTION:美东 12/11 00:30（预计）；香港启德体艺馆。实际
- 开赛随前序赛程调整。 日历结束时间为预计。
-LOCATION:香港启德体艺馆
-URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
- ches
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261211-wang-yidi-joo@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T062000Z
-DTEND:20261211T070500Z
-SUMMARY:乒乓球｜WTT香港总决赛女单16强：王艺迪 vs 朱芊曦
- （约）
-DESCRIPTION:美东 12/11 01:20（预计）；香港启德体艺馆。实际
- 开赛随前序赛程调整。 日历结束时间为预计。
-LOCATION:香港启德体艺馆
-URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
- ches
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:curling-world-junior-b-20261211-men-china-chinese-taipei@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T080000Z
-DTEND:20261211T100000Z
-SUMMARY:冰壶｜世界青年B级锦标赛男子组：中国 vs 中国台
- 北
-DESCRIPTION:美东 12/11 03:00；芬兰洛赫亚。 日历结束时间为
- 预计。
-LOCATION:芬兰洛赫亚
-URL:https://livescores.worldcurling.org/wjbcc/aspnet/teamdetail?EventID=1&T
- eamID=43
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261211-evening@lizardli.top
-DTSTAMP:20261210T180359Z
-SEQUENCE:1
-DTSTART:20261211T090000Z
-DTEND:20261211T095000Z
-SUMMARY:羽毛球｜杭州总决赛女单小组赛：陈雨菲 vs 山口茜
-DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
- 2月11日04:00；杭州12月11日17:00，晚场揭幕战。 结束时间
- 为预计。
-URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
- e-order-of-play-and-results/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:figure-isu-jgpf-20261211-junior-women-free@lizardli.top
-DTSTAMP:20261210T180359Z
-SEQUENCE:1
-DTSTART:20261211T093000Z
-DTEND:20261211T103000Z
-SUMMARY:花滑｜青年大奖赛总决赛女单自由滑：热身及场次
- 开场
-DESCRIPTION:美东12月11日04:30；重庆当地17:30开始热身。两位
- 中国选手的个人出场另有独立提醒。
-URL:https://results.isu.org/results/season2627/gpf2026/FSKWSINGLES-JUNIOR--
- --FNL-000100--_StartListwithTimes.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:figure-isu-jgpf-20261211-junior-women-free-wang-yihan@lizardli.top
-DTSTAMP:20261210T180359Z
-DTSTART:20261211T094510Z
-DTEND:20261211T095220Z
-SUMMARY:花滑｜青年大奖赛总决赛女单自由滑：王一涵
-DESCRIPTION:美东12月11日04:45:10；重庆当地17:45:10。为ISU个人
- 出场时间。
-URL:https://results.isu.org/results/season2627/gpf2026/FSKWSINGLES-JUNIOR--
- --FNL-000100--_StartListwithTimes.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261211-liu-tan-fukushima-matsumoto@lizardli.top
-DTSTAMP:20261210T180359Z
-DTSTART:20261211T095000Z
-DTEND:20261211T104000Z
-SUMMARY:羽毛球｜杭州总决赛女双小组赛：刘圣书/谭宁 vs 
- 福岛由纪/松本麻佑（约）
-DESCRIPTION:杭州奥体中心体育馆1号场；小组赛第3轮。美东1
- 2月11日04:50；杭州12月11日17:50。顺延场次，实际开赛随前
- 序比赛调整。 结束时间为预计。
-URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
- e-order-of-play-and-results/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:figure-isu-jgpf-20261211-junior-women-free-liu-yuxuan@lizardli.top
-DTSTAMP:20261210T180359Z
-DTSTART:20261211T095220Z
-DTEND:20261211T095930Z
-SUMMARY:花滑｜青年大奖赛总决赛女单自由滑：刘玉萱
-DESCRIPTION:美东12月11日04:52:20；重庆当地17:52:20。为ISU个人
- 出场时间。
-URL:https://results.isu.org/results/season2627/gpf2026/FSKWSINGLES-JUNIOR--
- --FNL-000100--_StartListwithTimes.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261211-chen-yi-zhu@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T113000Z
-DTEND:20261211T121500Z
-SUMMARY:乒乓球｜WTT香港总决赛女单16强：陈熠 vs 朱雨玲（
- 约）
-DESCRIPTION:美东 12/11 06:30（预计）；香港启德体艺馆。实际
- 开赛随前序赛程调整。 日历结束时间为预计。
-LOCATION:香港启德体艺馆
-URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
- ches
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261211-wang-chuqin-lebrun@lizardli.t
- op
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T122000Z
-DTEND:20261211T130500Z
-SUMMARY:乒乓球｜WTT香港总决赛男单16强：王楚钦 vs 艾利克
- 斯·勒布伦（约）
-DESCRIPTION:美东 12/11 07:20（预计）；香港启德体艺馆。实际
- 开赛随前序赛程调整。 日历结束时间为预计。
-LOCATION:香港启德体艺馆
-URL:https://www.worldtabletennis.com/eventInfo?eventId=3255&selectedTab=Mat
- ches
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-shoot-out-20261211-round-two-afternoon@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T130000Z
-DTEND:20261211T154500Z
-SUMMARY:斯诺克｜单局限时赛第二轮下午场
-DESCRIPTION:美东 12/11 08:00；英国布莱克浦塔马戏场。官方场
- 次时间。逐场对阵须待首轮完赛后确认。 日历结束时间
- 为预计。
-LOCATION:英国布莱克浦塔马戏场
-URL:https://www.wst.tv/news/2025/september/08/fixtures/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:curling-world-junior-b-20261211-men-china-turkiye@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T170000Z
-DTEND:20261211T190000Z
-SUMMARY:冰壶｜世界青年B级锦标赛男子组：中国 vs 土耳其
-DESCRIPTION:美东 12/11 12:00；芬兰洛赫亚。 日历结束时间为
- 预计。
-LOCATION:芬兰洛赫亚
-URL:https://livescores.worldcurling.org/wjbcc/aspnet/teamdetail?EventID=1&T
- eamID=43
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-shoot-out-20261211-round-two-evening@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261211T190000Z
-DTEND:20261211T214500Z
-SUMMARY:斯诺克｜单局限时赛第二轮晚间场
-DESCRIPTION:美东 12/11 14:00；英国布莱克浦塔马戏场。官方场
- 次时间。逐场对阵须待首轮完赛后确认。 日历结束时间
- 为预计。
-LOCATION:英国布莱克浦塔马戏场
-URL:https://www.wst.tv/news/2025/september/08/fixtures/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261212-morning@lizardli.top
-DTSTAMP:20261209T180210Z
-DTSTART:20261212T013000Z
-DTEND:20261212T053500Z
-SUMMARY:羽毛球｜杭州总决赛：半决赛早场（约）
-DESCRIPTION:美东 12/11 20:30（预计）；杭州奥体中心体育馆。
- 暂按已公布的场次总表，非单场出场时间。 日历结束时
- 间为预计。
-LOCATION:杭州奥体中心体育馆
-URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
- e-order-of-play-and-results/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:freeski-fis-secret-garden-20261212-women-halfpipe-final@lizardli.top
-DTSTAMP:20261210T180359Z
-SEQUENCE:1
-DTSTART:20261212T030000Z
-DTEND:20261212T050000Z
-SUMMARY:自由式滑雪｜崇礼世界杯：女子U型场地决赛
-DESCRIPTION:美东12月11日22:00；崇礼12月12日11:00。张可欣、刘
- 奕杉、刘沁源晋级；张可欣、刘奕杉资格赛分别列第二
- 、第四；FIS转播所列为场次开始，非个人出场时间。 结
- 束时间为预计。
-URL:https://watch.fis-ski.com/en/event/ott_event/e-l4DMnuUIrlSasPWPGDx
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261212-shi-xunyao-harimoto-miwa@liza
- rdli.top
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T030000Z
-DTEND:20261212T034500Z
-SUMMARY:乒乓球｜WTT香港总决赛女单八强：石洵瑶 vs 张本美
- 和
-DESCRIPTION:美东12月11日22:00，香港12月12日11:00，午间场首战
- 。启德体艺馆。 结束时间为预计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261212-sun-yingsha-hashimoto@lizardl
- i.top
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T044000Z
-DTEND:20261212T052500Z
-SUMMARY:乒乓球｜WTT香港总决赛女单八强：孙颖莎 vs 桥本帆
- 乃香（约）
-DESCRIPTION:美东12月11日23:40，香港12月12日12:40。启德体艺馆
- 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
- 为预计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261212-wang-chuqin-qiu-dang@lizardli
- .top
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T053000Z
-DTEND:20261212T061500Z
-SUMMARY:乒乓球｜WTT香港总决赛男单八强：王楚钦 vs 邱党（
- 约）
-DESCRIPTION:美东12月12日00:30，香港12月12日13:30。启德体艺馆
- 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
- 为预计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261212-chen-yi-kuai-man@lizardli.top
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T062000Z
-DTEND:20261212T070500Z
-SUMMARY:乒乓球｜WTT香港总决赛女单八强：陈熠 vs 蒯曼（约
- ）
-DESCRIPTION:美东12月12日01:20，香港12月12日14:20。启德体艺馆
- 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
- 为预计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261212-evening@lizardli.top
-DTSTAMP:20261210T180359Z
-DTSTART:20261212T090000Z
-DTEND:20261212T130500Z
-SUMMARY:羽毛球｜杭州总决赛：半决赛晚场（暂定）
-DESCRIPTION:美东12月12日04:00；杭州12月12日17:00。场次总表所
- 列，逐场对阵及顺序待小组赛结束确认。 结束时间为预
- 计。
-URL:https://badmintonworldtour.com/bwf-world-tour-finals-2026-daily-schedul
- e-order-of-play-and-results/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261212-wang-yidi-hayata@lizardli.top
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T105000Z
-DTEND:20261212T113500Z
-SUMMARY:乒乓球｜WTT香港总决赛女单八强：王艺迪 vs 早田希
- 娜（约）
-DESCRIPTION:美东12月12日05:50，香港12月12日18:50。启德体艺馆
- 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
- 为预计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261212-wen-ruibo-moregardh@lizardli.
- top
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T114000Z
-DTEND:20261212T122500Z
-SUMMARY:乒乓球｜WTT香港总决赛男单八强：温瑞博 vs 莫雷加
- 德（约）
-DESCRIPTION:美东12月12日06:40，香港12月12日19:40。启德体艺馆
- 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
- 为预计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261212-wang-sun-lin-cheng@lizardli.t
- op
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T122000Z
-DTEND:20261212T131000Z
-SUMMARY:乒乓球｜WTT香港总决赛混双决赛：王楚钦/孙颖莎 vs
-  林昀儒/郑怡静（约）
-DESCRIPTION:美东12月12日07:20，香港12月12日20:20。启德体艺馆
- 。按赛程顺延，实际开赛时间或随进度调整。 结束时间
- 为预计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:curling-world-junior-b-20261212-men-china-qatar@lizardli.top
-DTSTAMP:20261211T040046Z
-DTSTART:20261212T123000Z
-DTEND:20261212T143000Z
-SUMMARY:冰壶｜世界青年B级锦标赛男子组：中国 vs 卡塔尔
-DESCRIPTION:循环赛；芬兰洛赫亚12月12日14:30；美东07:30；争
- 夺世青赛资格；时长估算2小时；来源：https://livescores.wor
- ldcurling.org/wjbcc/aspnet/teamdetail?EventID=1&TeamID=43
-URL:https://livescores.worldcurling.org/wjbcc/aspnet/teamdetail?EventID=1&T
- eamID=43
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-shoot-out-20261212-round-three@lizardli.top
-DTSTAMP:20261211T180906Z
-DTSTART:20261212T130000Z
-DTEND:20261212T155000Z
-SUMMARY:斯诺克｜单局限时赛32强场次
-DESCRIPTION:美东12月12日08:00，英国布莱克浦当地13:00。为场
- 次开场，逐场对阵待上一轮结束。 结束时间为预计。
-URL:https://www.wst.tv/news/2025/september/08/fixtures/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:football-epl-20261212-manchester-city-chelsea@lizardli.top
-DTSTAMP:20261210T180359Z
-DTSTART:20261212T173000Z
-DTEND:20261212T193000Z
-SUMMARY:足球｜英超：曼城 vs 切尔西
-DESCRIPTION:美东12月12日12:30；英国当地17:30。曼城主场伊蒂
- 哈德球场。 结束时间为预计。
-URL:https://live.mancity.com/news/mens/city-v-chelsea-match-preview-pl-12-d
- ec-63932350
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-shoot-out-20261212-final-session@lizardli.top
-DTSTAMP:20261212T180824Z
-SEQUENCE:1
-DTSTART:20261212T190000Z
-DTEND:20261212T220000Z
-SUMMARY:斯诺克｜单局限时赛决赛日夜场（张安达、龙泽煌
- 等）
-DESCRIPTION:美东12月12日14:00；布莱克浦19:00开场。16强：14:00
- 张安达对安东尼·科瓦尔斯基；约14:15龙泽煌对阿尔菲·
- 伯登；约14:30张家玮对利亚姆·海菲尔德；约15:15蓝裕豪
- 对伊恩·马丁。之后对阵随比赛产生。 结束时间为估计
- 。
-URL:https://www.wst.tv/matches/64c10dcb-0337-445a-a0b2-c3f2e42cd0b9
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261213-kuai-man-sun-yingsha@lizardli
- .top
-DTSTAMP:20261212T180824Z
-DTSTART:20261213T030000Z
-DTEND:20261213T035000Z
-SUMMARY:乒乓球｜WTT香港总决赛女单半决赛：蒯曼 vs 孙颖莎
-DESCRIPTION:美东12月12日22:00；香港12月13日11:00，开场首战。
- 官方直播：https://www.youtube.com/watch?v=P6YRH5tB9Dg 结束时间为
- 估计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261213-wang-yidi-harimoto-miwa@lizar
- dli.top
-DTSTAMP:20261212T180824Z
-DTSTART:20261213T035000Z
-DTEND:20261213T044000Z
-SUMMARY:乒乓球｜WTT香港总决赛女单半决赛：王艺迪 vs 张本
- 美和（约）
-DESCRIPTION:美东12月12日22:50；香港12月13日11:50。顺延场次。
-  结束时间为估计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261213-wang-chuqin-calderano@lizardl
- i.top
-DTSTAMP:20261212T180824Z
-DTSTART:20261213T044000Z
-DTEND:20261213T053000Z
-SUMMARY:乒乓球｜WTT香港总决赛男单半决赛：王楚钦 vs 雨果
- ·卡尔德拉诺（约）
-DESCRIPTION:美东12月12日23:40；香港12月13日12:40。顺延场次。
-  结束时间为估计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261213-finals-session@lizardli.top
-DTSTAMP:20261212T180824Z
-SEQUENCE:1
-DTSTART:20261213T060000Z
-DTEND:20261213T070000Z
-SUMMARY:羽毛球｜杭州总决赛女单决赛：王祉怡 vs 陈雨菲
-DESCRIPTION:美东12月13日01:00；杭州14:00，决赛首场。混双冯
- 彦哲/黄东萍对吉凯尔/德尔吕已确认，具体开赛时间未核
- 实。BWF TV：https://www.youtube.com/@bwftv/streams 结束时间为估
- 计。
-URL:https://www.zhibo8.com/index.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261213-chen-liu-kim-seo-final@lizardli.top
-DTSTAMP:20261212T180824Z
-DTSTART:20261213T070000Z
-DTEND:20261213T080000Z
-SUMMARY:羽毛球｜杭州总决赛男双决赛：陈柏阳/刘毅 vs 金
- 元浩/徐承宰（约）
-DESCRIPTION:美东12月13日02:00；杭州15:00。顺延场次。 结束时
- 间为估计。
-URL:https://www.zhibo8.com/index.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:badminton-bwf-finals-20261213-liu-tan-fukushima-matsumoto-final@lizardl
- i.top
-DTSTAMP:20261212T180824Z
-DTSTART:20261213T080000Z
-DTEND:20261213T090000Z
-SUMMARY:羽毛球｜杭州总决赛女双决赛：刘圣书/谭宁 vs 福
- 岛由纪/松本麻佑（约）
-DESCRIPTION:美东12月13日03:00；杭州16:00。顺延场次。 结束时
- 间为估计。
-URL:https://www.zhibo8.com/index.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tabletennis-wtt-finals-hong-kong-20261213-womens-final@lizardli.top
-DTSTAMP:20261212T180824Z
-DTSTART:20261213T120000Z
-DTEND:20261213T130000Z
-SUMMARY:乒乓球｜WTT香港总决赛女单决赛
-DESCRIPTION:美东12月13日07:00；香港20:00。蒯曼对孙颖莎的胜
- 者确保国乒参赛，具体对阵待半决赛结束。 结束时间为
- 估计。
-URL:https://eleventabletennis.com/events/wtt-finals-hong-kong-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:curling-world-junior-b-20261213-men-china-quarterfinal@lizardli.top
-DTSTAMP:20261212T180824Z
-DTSTART:20261213T140000Z
-DTEND:20261213T160000Z
-SUMMARY:冰壶｜世界青年B级锦标赛男子八强：中国队（对手
- 待定）
-DESCRIPTION:美东12月13日09:00；芬兰洛赫亚16:00。中国队小组
- 赛6胜，对阵待官方签表。 结束时间为估计。
-URL:https://worldcurling.org/2026/12/wjbcc2026-men-preview/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:curling-world-junior-b-20261214-men-china-germany@lizardli.top
 DTSTAMP:20261213T180947Z
 DTSTART:20261214T080000Z
 DTEND:20261214T100000Z
 SUMMARY:冰壶｜世界青年B级锦标赛男子半决赛：中国 vs 德
  国
-DESCRIPTION:美东12月14日03:00；芬兰洛赫亚当地10:00。 结束时
- 间为估计。
+DESCRIPTION:男子半决赛；芬兰洛赫亚12月14日10:00；美东03:00
+ ；中国与德国均小组全胜，中国八强8比2胜匈牙利；时长
+ 估算2小时；来源：https://livescores.worldcurling.org/wjbcc/aspnet/
+ teamdetail?EventID=1&TeamID=43
 URL:https://livescores.worldcurling.org/wjbcc/aspnet/teamdetail?EventID=1&T
  eamID=43
 BEGIN:VALARM
@@ -728,9 +32,11 @@ DTEND:20261214T120000Z
 SUMMARY:斯诺克｜苏格兰公开赛64强：斯佳辉 vs 安东尼·麦
  克吉尔
 DESCRIPTION:美东12月14日05:00；爱丁堡当地10:00按场次排定，
- 实际开赛随台面进度。 结束时间为估计。
-URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
- 2C0
+ 实际开赛随台面进度。 结束时间为估计。；64强七局四
+ 胜；中国选手晋级争夺；官方赛程：https://www.wst.tv/news/20
+ 26/october/06/betvictor-scottish-open-line-up-confirmed/
+URL:https://www.wst.tv/news/2026/october/06/betvictor-scottish-open-line-up
+ -confirmed/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -744,9 +50,11 @@ DTSTART:20261214T130000Z
 DTEND:20261214T150000Z
 SUMMARY:斯诺克｜苏格兰公开赛64强：肖国栋 vs 江俊
 DESCRIPTION:美东12月14日08:00；爱丁堡当地13:00按场次排定，
- 实际开赛随台面进度。 结束时间为估计。
-URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
- 2C0
+ 实际开赛随台面进度。 结束时间为估计。；64强七局四
+ 胜；中国选手晋级争夺；官方赛程：https://www.wst.tv/news/20
+ 26/october/06/betvictor-scottish-open-line-up-confirmed/
+URL:https://www.wst.tv/news/2026/october/06/betvictor-scottish-open-line-up
+ -confirmed/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -761,9 +69,11 @@ DTEND:20261214T150000Z
 SUMMARY:斯诺克｜苏格兰公开赛64强：周跃龙 vs 迪伦·埃默
  里
 DESCRIPTION:美东12月14日08:00；爱丁堡当地13:00按场次排定，
- 实际开赛随台面进度。 结束时间为估计。
-URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
- 2C0
+ 实际开赛随台面进度。 结束时间为估计。；64强七局四
+ 胜；中国选手晋级争夺；官方赛程：https://www.wst.tv/news/20
+ 26/october/06/betvictor-scottish-open-line-up-confirmed/
+URL:https://www.wst.tv/news/2026/october/06/betvictor-scottish-open-line-up
+ -confirmed/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -795,7 +105,9 @@ SUMMARY:斯诺克｜苏格兰公开赛64强：吴宜泽 vs 刘宏宇（不
 DESCRIPTION:WST排定：美东12月14日不早于09:00，爱丁堡当地不
  早于14:00。顺延估计美东约10:00，提醒按最早可能开赛时
  间。估时来源：https://www.snooker.org/res/index.asp?template=45 结
- 束时间为估计。
+ 束时间为估计。；64强七局四胜；中国选手晋级争夺；官
+ 方赛程：https://www.wst.tv/news/2026/october/06/betvictor-scottish-ope
+ n-line-up-confirmed/
 URL:https://www.wst.tv/news/2026/october/06/betvictor-scottish-open-line-up
  -confirmed/
 BEGIN:VALARM
@@ -811,9 +123,11 @@ DTSTART:20261214T190000Z
 DTEND:20261214T210000Z
 SUMMARY:斯诺克｜苏格兰公开赛64强：雷佩凡 vs 高阳
 DESCRIPTION:美东12月14日14:00；爱丁堡当地19:00按场次排定，
- 实际开赛随台面进度。 结束时间为估计。
-URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
- 2C0
+ 实际开赛随台面进度。 结束时间为估计。；64强七局四
+ 胜；中国选手晋级争夺；官方赛程：https://www.wst.tv/news/20
+ 26/october/06/betvictor-scottish-open-line-up-confirmed/
+URL:https://www.wst.tv/news/2026/october/06/betvictor-scottish-open-line-up
+ -confirmed/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -828,9 +142,11 @@ DTEND:20261214T210000Z
 SUMMARY:斯诺克｜苏格兰公开赛64强：姚朋成 vs 尼尔·罗伯
  逊
 DESCRIPTION:美东12月14日14:00；爱丁堡当地19:00按场次排定，
- 实际开赛随台面进度。 结束时间为估计。
-URL:https://www.wst.tv/news/2025/september/08/fixtures/?dm_t=0%2C0%2C0%2C0%
- 2C0
+ 实际开赛随台面进度。 结束时间为估计。；64强七局四
+ 胜；中国选手晋级争夺；官方赛程：https://www.wst.tv/news/20
+ 26/october/06/betvictor-scottish-open-line-up-confirmed/
+URL:https://www.wst.tv/news/2026/october/06/betvictor-scottish-open-line-up
+ -confirmed/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
@@ -972,6 +288,23 @@ DESCRIPTION:美东12月15日15:00；爱丁堡当地20:00为排定时段。
  束时间为估计。
 URL:https://www.wst.tv/news/2026/october/06/betvictor-scottish-open-line-up
  -confirmed/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:football-carabao-cup-20261215-manchester-city-bradford-city@lizardli.to
+ p
+DTSTAMP:20261214T040330Z
+DTSTART:20261215T200000Z
+DTEND:20261215T220000Z
+SUMMARY:足球｜联赛杯：曼城 vs 布拉德福德城
+DESCRIPTION:英格兰联赛杯；曼彻斯特当地12月15日20:00；美东
+ 15:00；曼城主场杯赛淘汰战；时长估算2小时；来源：https
+ ://www.mancity.com/fixtures/mens
+URL:https://www.mancity.com/fixtures/mens
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
