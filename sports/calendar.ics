@@ -163,4 +163,134 @@ DESCRIPTION:比赛即将开始
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-si-jiahui-jack-lisowski@lizardli.top
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T100000Z
+DTEND:20261216T120000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：斯佳辉 vs 杰克·利索
+ 夫斯基
+DESCRIPTION:美东12月16日05:00。已公布的对阵时段，同一时段
+ 多桌开赛。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-yuan-sijun-wu-yize@lizardli.top
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T130000Z
+DTEND:20261216T150000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：袁思俊 vs 吴宜泽
+DESCRIPTION:美东12月16日08:00。已公布的对阵时段，同一时段
+ 多桌开赛。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-jiang-jun-ben-woollaston@lizardli.to
+ p
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T130000Z
+DTEND:20261216T150000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：江俊 vs 本·伍拉斯顿
+DESCRIPTION:美东12月16日08:00。已公布的对阵时段，同一时段
+ 多桌开赛。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-chang-bingyu-r2@lizardli.top
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T140000Z
+DTEND:20261216T160000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：常冰玉 vs 张安达／赵
+ 翰洋的胜者（不早于09:00美东）
+DESCRIPTION:美东12月16日09:00。公布的对阵表列于不早于09:00
+ 的时段，滚动赛程估计约10:00，以前序比赛为准。提醒按
+ 最早时段。对手待首轮结束确认。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-zhou-yuelong-jak-jones@lizardli.top
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T190000Z
+DTEND:20261216T210000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：周跃龙 vs 杰克·琼斯
+DESCRIPTION:美东12月16日14:00。已公布的对阵时段，同一时段
+ 多桌开赛。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-lei-peifan-mark-williams@lizardli.to
+ p
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T190000Z
+DTEND:20261216T210000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：雷佩凡 vs 马克·威廉
+ 姆斯
+DESCRIPTION:美东12月16日14:00。已公布的对阵时段，同一时段
+ 多桌开赛。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-fan-zhengyi-r2@lizardli.top
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T190000Z
+DTEND:20261216T210000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：范争一 vs 希金斯／博
+ 伊科的胜者
+DESCRIPTION:美东12月16日14:00。已公布的对阵时段，同一时段
+ 多桌开赛。对手待首轮结束确认。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261216-zhao-xintong-liam-davies@lizardli.to
+ p
+DTSTAMP:20261215T180750Z
+DTSTART:20261216T200000Z
+DTEND:20261216T220000Z
+SUMMARY:斯诺克｜苏格兰公开赛32强：赵心童 vs 利亚姆·戴
+ 维斯（不早于15:00美东）
+DESCRIPTION:美东12月16日15:00。公布的对阵表列于不早于15:00
+ 的时段，滚动赛程估计约16:00，以前序比赛为准。提醒按
+ 最早时段。结束时间为估计。
+URL:https://www.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
 END:VCALENDAR
