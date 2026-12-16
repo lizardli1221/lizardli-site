@@ -261,17 +261,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snooker-wst-scottish-open-20261216-fan-zhengyi-r2@lizardli.top
-DTSTAMP:20261215T180750Z
+DTSTAMP:20261216T180300Z
 DTSTART:20261216T190000Z
 DTEND:20261216T210000Z
-SUMMARY:斯诺克｜苏格兰公开赛32强：范争一 vs 希金斯／博
- 伊科的胜者
-DESCRIPTION:美东12月16日14:00。已公布的对阵时段，同一时段
- 多桌开赛。对手待首轮结束确认。结束时间为估计。
-URL:https://www.snooker.org/res/index.asp?event=2756
+SUMMARY:斯诺克｜苏格兰公开赛32强：范争一 vs 约翰·希金
+ 斯
+DESCRIPTION:美东12月16日14:00；爱丁堡当地19:00。对阵已确认
+ ，同一时段多桌开赛。结束时间为估计。
+URL:https://www.wst.tv/?s=schedule
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
+DESCRIPTION:美东12月16日14:00；爱丁堡当地19:00。对阵已确认
+ ，同一时段多桌开赛。结束时间为估计。
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
