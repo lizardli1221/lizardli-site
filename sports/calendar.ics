@@ -41,18 +41,37 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snooker-wst-scottish-open-20261217-zhou-yuelong-tom-ford@lizardli.top
-DTSTAMP:20261217T040233Z
-DTSTART:20261217T150000Z
-DTEND:20261217T170000Z
+DTSTAMP:20261217T042600Z
+DTSTART:20261217T140000Z
+DTEND:20261217T160000Z
 SUMMARY:斯诺克｜苏格兰公开赛16强：周跃龙 vs 汤姆·福德
-DESCRIPTION:爱丁堡 Meadowbank Sports Centre；当地12月17日15:00；
- 美东10:00；争夺八强；顺延预计时间；时长估算2小时；
- 赛程来源：https://about.snooker.org/res/index.asp?template=45
+ （不早于09:00美东）
+DESCRIPTION:爱丁堡 Meadowbank Sports Centre；WST当地不早于14:00（
+ 美东09:00），滚动赛程预计约10:00美东，以前序比赛为准
+ 。提醒按最早时段；结束时间估算。
 URL:https://about.snooker.org/res/index.asp?template=45
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
 TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snowsport-fis-copper-20261217-sb-women-qualification@lizardli.top
+DTSTAMP:20261217T042600Z
+DTSTART:20261217T171500Z
+DTEND:20261217T184500Z
+SUMMARY:单板滑雪｜铜山世界杯女子U型场地资格赛
+DESCRIPTION:美国科罗拉多铜山。张诗蕊第11位、孙语鸽第14
+ 位、胡馨予（HU Xinyu）第18位。当地10:15 MST／美东12:15为
+ 第一轮场次开始，非个人出场时间。赛程按FIS官方项目
+ 计划。
+URL:https://www.fis-ski.com/DB/general/results.html?raceid=25546&sectorcode
+ =SB
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -89,18 +108,54 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snooker-wst-scottish-open-20261217-lyu-haotian-mark-allen@lizardli.top
-DTSTAMP:20261217T040233Z
-DTSTART:20261217T210000Z
-DTEND:20261217T230000Z
+DTSTAMP:20261217T042600Z
+DTSTART:20261217T200000Z
+DTEND:20261217T220000Z
 SUMMARY:斯诺克｜苏格兰公开赛16强：吕昊天 vs 马克·艾伦
-DESCRIPTION:爱丁堡 Meadowbank Sports Centre；当地12月17日21:00；
- 美东16:00；挑战名将；顺延预计时间；时长估算2小时；
- 赛程来源：https://about.snooker.org/res/index.asp?template=45
+ （不早于15:00美东）
+DESCRIPTION:爱丁堡 Meadowbank Sports Centre；WST当地不早于20:00（
+ 美东15:00），滚动赛程预计约16:00美东，以前序比赛为准
+ 。提醒按最早时段；结束时间估算。
 URL:https://about.snooker.org/res/index.asp?template=45
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
 TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snowsport-fis-copper-20261217-sb-men-qualification@lizardli.top
+DTSTAMP:20261217T042600Z
+DTSTART:20261217T200000Z
+DTEND:20261217T213000Z
+SUMMARY:单板滑雪｜铜山世界杯男子U型场地资格赛
+DESCRIPTION:美国科罗拉多铜山。戴宇洋第16位、任重硕第18
+ 位、孟则第23位。当地13:00 MST／美东15:00为第一轮场次开
+ 始，非个人出场时间。赛程按FIS官方项目计划。
+URL:https://www.fis-ski.com/DB/general/results.html?raceid=25547&sectorcode
+ =SB
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snowsport-fis-copper-20261218-fs-women-qualification@lizardli.top
+DTSTAMP:20261217T042600Z
+DTSTART:20261218T171500Z
+DTEND:20261218T184500Z
+SUMMARY:自由式滑雪｜铜山世界杯女子U型场地资格赛：刘奕
+ 杉
+DESCRIPTION:美国科罗拉多铜山。FIS赛前预告确认刘奕杉参赛
+ 。当地10:15 MST／美东12:15为女子第一轮场次开始，非个人
+ 出场时间；出场顺序待公布。赛程按FIS官方项目计划。
+URL:https://www.fis-ski.com/freeski-park-and-pipe/news/2026-27/atkin-return
+ s-to-action-while-u-s-men-eye-sweep-in-copper-freeski-halfpipe
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
 END:VCALENDAR
