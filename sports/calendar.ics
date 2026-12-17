@@ -141,17 +141,100 @@ DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r32-20261218-dang-yifei-byun-sangil@lizardli.top
+DTSTAMP:20261217T181100Z
+DTSTART:20261218T010000Z
+DTEND:20261218T040000Z
+SUMMARY:围棋｜新韩银行世界棋仙战32强：党毅飞 vs 卞相壹
+DESCRIPTION:韩国龙仁。美东12月17日20:00；韩国12月18日10:00开
+ 局。中韩世界冠军对决；结束时间为估计。
+URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
+ _no=533040&spage=0
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r32-20261218-li-qincheng-park-junghwan@lizardli.t
+ op
+DTSTAMP:20261217T181100Z
+DTSTART:20261218T050000Z
+DTEND:20261218T080000Z
+SUMMARY:围棋｜新韩银行世界棋仙战32强：李钦诚 vs 朴廷桓
+DESCRIPTION:韩国龙仁。美东12月18日00:00；韩国12月18日14:00开
+ 局。李钦诚迎战卫冕冠军；结束时间为估计。
+URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
+ _no=533040&spage=0
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r32-20261218-shi-yue-shin-minjun@lizardli.top
+DTSTAMP:20261217T181100Z
+DTSTART:20261218T050000Z
+DTEND:20261218T080000Z
+SUMMARY:围棋｜新韩银行世界棋仙战32强：时越 vs 申旻埈
+DESCRIPTION:韩国龙仁。美东12月18日00:00；韩国12月18日14:00开
+ 局。中韩对局；结束时间为估计。
+URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
+ _no=533040&spage=0
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r32-20261218-yang-dingxin-iyama-yuta@lizardli.top
+DTSTAMP:20261217T181100Z
+DTSTART:20261218T050000Z
+DTEND:20261218T080000Z
+SUMMARY:围棋｜新韩银行世界棋仙战32强：杨鼎新 vs 井山裕
+ 太
+DESCRIPTION:韩国龙仁。美东12月18日00:00；韩国12月18日14:00开
+ 局。中日对局；结束时间为估计。
+URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
+ _no=533040&spage=0
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:snowsport-fis-copper-20261218-fs-women-qualification@lizardli.top
-DTSTAMP:20261217T042600Z
+DTSTAMP:20261217T181100Z
 DTSTART:20261218T171500Z
 DTEND:20261218T184500Z
 SUMMARY:自由式滑雪｜铜山世界杯女子U型场地资格赛：刘奕
- 杉
-DESCRIPTION:美国科罗拉多铜山。FIS赛前预告确认刘奕杉参赛
- 。当地10:15 MST／美东12:15为女子第一轮场次开始，非个人
- 出场时间；出场顺序待公布。赛程按FIS官方项目计划。
+ 杉、张可欣
+DESCRIPTION:美国科罗拉多铜山。FIS赛前预告确认刘奕杉和张
+ 可欣参赛。当地10:15 MST／美东12:15为女子第一轮场次开始
+ ，非个人出场时间；出场顺序待公布。赛程按FIS官方项
+ 目计划。
 URL:https://www.fis-ski.com/freeski-park-and-pipe/news/2026-27/atkin-return
  s-to-action-while-u-s-men-eye-sweep-in-copper-freeski-halfpipe
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r32-20261219-xu-jiayang-li-weiqing@lizardli.top
+DTSTAMP:20261217T181100Z
+DTSTART:20261219T010000Z
+DTEND:20261219T040000Z
+SUMMARY:围棋｜新韩银行世界棋仙战32强：许嘉阳 vs 李维清
+DESCRIPTION:韩国龙仁。美东12月18日20:00；韩国12月19日10:00开
+ 局。中国棋手对决；结束时间为估计。
+URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
+ _no=533040&spage=0
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
