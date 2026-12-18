@@ -206,4 +206,42 @@ DESCRIPTION:比赛即将开始
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:snowsport-fis-copper-20261219-sb-women-final@lizardli.top
+DTSTAMP:20261218T042451Z
+DTSTART:20261219T190000Z
+DTEND:20261219T202200Z
+SUMMARY:单板滑雪｜铜山世界杯女子U型场地决赛：SUN Yuge
+DESCRIPTION:美国科罗拉多铜山。SUN Yuge在资格赛排名第4（76.
+ 25分）并晋级。12月19日当地12:00 MST／美东14:00 EST为女子
+ 决赛第一轮计划开始时间，并非选手个人出场时间。FIS
+ 分组赛程：https://www.fis-ski.com/DB/v2/download/competition-attachme
+ nt/11f7767f-1d8f-49cf-8332-8fd127fe46ff.pdf
+URL:https://www.fis-ski.com/DB/general/results.html?raceid=25546&sectorcode
+ =SB
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snowsport-fis-copper-20261219-sb-men-final@lizardli.top
+DTSTAMP:20261218T042451Z
+DTSTART:20261219T192800Z
+DTEND:20261219T205100Z
+SUMMARY:单板滑雪｜铜山世界杯男子U型场地决赛：任重硕
+DESCRIPTION:美国科罗拉多铜山。任重硕在资格赛排名第8（76
+ .25分）并晋级。12月19日当地12:28 MST／美东14:28 EST为男子
+ 决赛第一轮计划开始时间，并非选手个人出场时间。FIS
+ 分组赛程：https://www.fis-ski.com/DB/v2/download/competition-attachme
+ nt/11f7767f-1d8f-49cf-8332-8fd127fe46ff.pdf
+URL:https://www.fis-ski.com/DB/general/results.html?raceid=25547&sectorcode
+ =SB
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
 END:VCALENDAR
