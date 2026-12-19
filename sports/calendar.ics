@@ -160,6 +160,53 @@ DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r16-20261220-yang-dingxin-lee-won-yeong@lizardli.
+ top
+DTSTAMP:20261219T180256Z
+DTSTART:20261220T010000Z
+DTEND:20261220T033000Z
+SUMMARY:围棋｜新韩银行世界棋仙战16强：杨鼎新 vs 李元荣
+DESCRIPTION:韩国龙仁。美东12月19日20:00 EST／韩国12月20日10:0
+ 0 KST；中韩对局。结束时间为估算。
+URL:https://m.mk.co.kr/news/sports/12238397
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r16-20261220-xu-jiayang-kang-dong-yun@lizardli.to
+ p
+DTSTAMP:20261219T180256Z
+DTSTART:20261220T050000Z
+DTEND:20261220T073000Z
+SUMMARY:围棋｜新韩银行世界棋仙战16强：许嘉阳 vs 姜东润
+DESCRIPTION:韩国龙仁。美东12月20日00:00 EST／韩国12月20日14:0
+ 0 KST；中韩对局。结束时间为估算。
+URL:https://m.mk.co.kr/news/sports/12238397
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r16-20261220-li-qincheng-ding-hao@lizardli.top
+DTSTAMP:20261219T180256Z
+DTSTART:20261220T050000Z
+DTEND:20261220T073000Z
+SUMMARY:围棋｜新韩银行世界棋仙战16强：李钦诚 vs 丁浩
+DESCRIPTION:韩国龙仁。美东12月20日00:00 EST／韩国12月20日14:0
+ 0 KST；中国棋手对决。结束时间为估算。
+URL:https://m.mk.co.kr/news/sports/12238397
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:luge-fil-yanqing-20261220-men-singles@lizardli.top
 DTSTAMP:20261219T041753Z
 DTSTART:20261220T071700Z
@@ -181,14 +228,46 @@ BEGIN:VEVENT
 UID:snowsport-fis-copper-20261220-fs-women-final@lizardli.top
 DTSTAMP:20261219T041753Z
 DTSTART:20261220T190000Z
-DTEND:20261220T203000Z
+DTEND:20261220T202200Z
 SUMMARY:自由式滑雪｜铜山世界杯女子U型场地决赛：张可欣
  、刘奕杉、陈紫菡
-DESCRIPTION:美国科罗拉多铜山，12月20日12:00 MST／美东14:00 ES
- T。资格赛张可欣第3、刘奕杉第4、陈紫菡第10，三人确认
- 晋级。时间为女子决赛场次开始；结束时间估计。
+DESCRIPTION:美国科罗拉多铜山。张可欣、刘奕杉、陈紫菡资
+ 格赛分列第3、4、10名。FIS出场顺序：陈紫菡第3位、刘奕
+ 杉第9位、张可欣第10位。当地12月20日12:00及12:56 MST／美
+ 东14:00及14:56 EST为两轮开始时间，不是个人出发时间。
 URL:https://www.fis-ski.com/DB/general/results.html?raceid=19564&sectorcode
  =FS
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r16-20261221-wang-xinghao-kim-myeong-hun@lizardli
+ .top
+DTSTAMP:20261219T180256Z
+DTSTART:20261221T010000Z
+DTEND:20261221T033000Z
+SUMMARY:围棋｜新韩银行世界棋仙战16强：王星昊 vs 金明训
+DESCRIPTION:韩国龙仁。美东12月20日20:00 EST／韩国12月21日10:0
+ 0 KST；中韩对局。结束时间为估算。
+URL:https://m.mk.co.kr/news/sports/12238397
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:go-kba-shinhan-giseon-r16-20261221-dang-yifei-lee-won-do@lizardli.top
+DTSTAMP:20261219T180256Z
+DTSTART:20261221T010000Z
+DTEND:20261221T033000Z
+SUMMARY:围棋｜新韩银行世界棋仙战16强：党毅飞 vs 李元道
+DESCRIPTION:韩国龙仁。美东12月20日20:00 EST／韩国12月21日10:0
+ 0 KST；中韩对局。结束时间为估算。
+URL:https://m.mk.co.kr/news/sports/12238397
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
