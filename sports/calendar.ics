@@ -6,176 +6,6 @@ METHOD:PUBLISH
 X-WR-CALNAME:中国体育赛事日历
 X-WR-TIMEZONE:America/New_York
 BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-r32-20261218-dang-yifei-byun-sangil@lizardli.top
-DTSTAMP:20261217T181100Z
-DTSTART:20261218T010000Z
-DTEND:20261218T040000Z
-SUMMARY:围棋｜新韩银行世界棋仙战32强：党毅飞 vs 卞相壹
-DESCRIPTION:韩国龙仁。美东12月17日20:00；韩国12月18日10:00开
- 局。中韩世界冠军对决；结束时间为估计。
-URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
- _no=533040&spage=0
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-r32-20261218-li-qincheng-park-junghwan@lizardli.t
- op
-DTSTAMP:20261217T181100Z
-DTSTART:20261218T050000Z
-DTEND:20261218T080000Z
-SUMMARY:围棋｜新韩银行世界棋仙战32强：李钦诚 vs 朴廷桓
-DESCRIPTION:韩国龙仁。美东12月18日00:00；韩国12月18日14:00开
- 局。李钦诚迎战卫冕冠军；结束时间为估计。
-URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
- _no=533040&spage=0
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-r32-20261218-shi-yue-shin-minjun@lizardli.top
-DTSTAMP:20261217T181100Z
-DTSTART:20261218T050000Z
-DTEND:20261218T080000Z
-SUMMARY:围棋｜新韩银行世界棋仙战32强：时越 vs 申旻埈
-DESCRIPTION:韩国龙仁。美东12月18日00:00；韩国12月18日14:00开
- 局。中韩对局；结束时间为估计。
-URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
- _no=533040&spage=0
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-r32-20261218-yang-dingxin-iyama-yuta@lizardli.top
-DTSTAMP:20261217T181100Z
-DTSTART:20261218T050000Z
-DTEND:20261218T080000Z
-SUMMARY:围棋｜新韩银行世界棋仙战32强：杨鼎新 vs 井山裕
- 太
-DESCRIPTION:韩国龙仁。美东12月18日00:00；韩国12月18日14:00开
- 局。中日对局；结束时间为估计。
-URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
- _no=533040&spage=0
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-scottish-open-20261218-zhou-yuelong-kyren-wilson@lizardli.t
- op
-DTSTAMP:20261218T035653Z
-DTSTART:20261218T130000Z
-DTEND:20261218T160000Z
-SUMMARY:斯诺克｜苏格兰公开赛八强：周跃龙 vs 凯伦·威尔
- 逊
-DESCRIPTION:爱丁堡；当地13:00 GMT／美东08:00；挑战世界冠军
- ；时长估算3小时；来源：https://finals.snooker.org/res/index.asp
- ?template=24
-URL:https://finals.snooker.org/res/index.asp?template=24
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-scottish-open-20261218-pang-junxu-mark-williams@lizardli.to
- p
-DTSTAMP:20261218T035653Z
-DTSTART:20261218T130000Z
-DTEND:20261218T160000Z
-SUMMARY:斯诺克｜苏格兰公开赛八强：庞俊旭 vs 马克·威廉
- 姆斯
-DESCRIPTION:爱丁堡；当地13:00 GMT／美东08:00；挑战三届世锦
- 赛冠军；时长估算3小时；来源：https://finals.snooker.org/res/
- index.asp?template=24
-URL:https://finals.snooker.org/res/index.asp?template=24
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snowsport-fis-copper-20261218-fs-women-qualification@lizardli.top
-DTSTAMP:20261217T181100Z
-DTSTART:20261218T171500Z
-DTEND:20261218T184500Z
-SUMMARY:自由式滑雪｜铜山世界杯女子U型场地资格赛：刘奕
- 杉、张可欣
-DESCRIPTION:美国科罗拉多铜山。FIS赛前预告确认刘奕杉和张
- 可欣参赛。当地10:15 MST／美东12:15为女子第一轮场次开始
- ，非个人出场时间；出场顺序待公布。赛程按FIS官方项
- 目计划。
-URL:https://www.fis-ski.com/freeski-park-and-pipe/news/2026-27/atkin-return
- s-to-action-while-u-s-men-eye-sweep-in-copper-freeski-halfpipe
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-scottish-open-20261218-si-jiahui-john-higgins@lizardli.top
-DTSTAMP:20261218T035653Z
-DTSTART:20261218T190000Z
-DTEND:20261218T220000Z
-SUMMARY:斯诺克｜苏格兰公开赛八强：斯佳辉 vs 约翰·希金
- 斯
-DESCRIPTION:爱丁堡；当地19:00 GMT／美东14:00；挑战四届世锦
- 赛冠军；时长估算3小时；来源：https://finals.snooker.org/res/
- index.asp?template=24
-URL:https://finals.snooker.org/res/index.asp?template=24
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-scottish-open-20261218-lyu-haotian-wu-yize@lizardli.top
-DTSTAMP:20261218T035653Z
-DTSTART:20261218T190000Z
-DTEND:20261218T220000Z
-SUMMARY:斯诺克｜苏格兰公开赛八强：吕昊天 vs 吴宜泽
-DESCRIPTION:爱丁堡；当地19:00 GMT／美东14:00；中国德比；时
- 长估算3小时；来源：https://finals.snooker.org/res/index.asp?templ
- ate=24
-URL:https://finals.snooker.org/res/index.asp?template=24
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-r32-20261219-xu-jiayang-li-weiqing@lizardli.top
-DTSTAMP:20261217T181100Z
-DTSTART:20261219T010000Z
-DTEND:20261219T040000Z
-SUMMARY:围棋｜新韩银行世界棋仙战32强：许嘉阳 vs 李维清
-DESCRIPTION:韩国龙仁。美东12月18日20:00；韩国12月19日10:00开
- 局。中国棋手对决；结束时间为估计。
-URL:https://cooperate.cyberoro.com/lg/kor/news_view.asp?frpg=MN&gdiv=12&gul
- _no=533040&spage=0
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:go-kba-shinhan-giseon-r32-20261219-ding-hao-choi-jeong@lizardli.top
 DTSTAMP:20261218T035653Z
 DTSTART:20261219T050000Z
@@ -189,6 +19,75 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
 TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:luge-fil-yanqing-20261219-women-doubles@lizardli.top
+DTSTAMP:20261219T041753Z
+DTSTART:20261219T050100Z
+DTEND:20261219T081500Z
+SUMMARY:雪橇｜延庆世界杯暨亚锦赛女子双人：古丽洁乃提
+ ·阿迪克尤木／赵佳颖
+DESCRIPTION:北京12月19日13:01及14:44，美东00:01及01:44。世界杯
+ 与第12届亚洲锦标赛同场计成绩；时间为场次而非个人出
+ 发。结束时间估计。
+URL:https://www.fil-luge.org/cdn/uploads/startlist-wc-women-s-doubles-yanqi
+ ng-1st-run-2026-12-19-1.pdf
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:luge-fil-yanqing-20261219-men-doubles@lizardli.top
+DTSTAMP:20261219T041753Z
+DTSTART:20261219T052700Z
+DTEND:20261219T084500Z
+SUMMARY:雪橇｜延庆世界杯暨亚锦赛男子双人：中国组合
+DESCRIPTION:居巴依·赛克依／Haoning Liu 出赛。北京12月19日13:
+ 27及15:10，美东00:27及02:10，按更新后的官方出发名单。世
+ 界杯与第12届亚洲锦标赛同场计成绩；时间为场次而非个
+ 人出发。结束时间估计。
+URL:https://www.fil-luge.org/cdn/uploads/startlist-wc-men-s-doubles-yanqing
+ -1st-run-2026-12-19.pdf
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:luge-fil-yanqing-20261219-women-singles@lizardli.top
+DTSTAMP:20261219T041753Z
+DTSTART:20261219T083200Z
+DTEND:20261219T105000Z
+SUMMARY:雪橇｜延庆世界杯暨亚锦赛女子单人：王沛宣等
+DESCRIPTION:中国队王沛宣、胡慧兰、周梁子婷出赛。北京12
+ 月19日16:32及18:08，美东03:32及05:08。世界杯与第12届亚洲
+ 锦标赛同场计成绩；时间为场次而非个人出发。结束时
+ 间估计。
+URL:https://www.fil-luge.org/cdn/uploads/startlist-wc-women-s-singles-yanqi
+ ng-1st-run-2026-12-19.pdf
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261219-zhou-yuelong-pang-junxu@lizardli.top
+DTSTAMP:20261219T041753Z
+DTSTART:20261219T130000Z
+DTEND:20261219T163000Z
+SUMMARY:斯诺克｜苏格兰公开赛半决赛：周跃龙 vs 庞俊旭
+DESCRIPTION:爱丁堡12月19日13:00 GMT／美东08:00 EST。十一局六
+ 胜，中国德比；结束时间估计。
+URL:https://www.wst.tv/?p=14056
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -211,14 +110,30 @@ UID:snowsport-fis-copper-20261219-sb-women-final@lizardli.top
 DTSTAMP:20261218T042451Z
 DTSTART:20261219T190000Z
 DTEND:20261219T202200Z
-SUMMARY:单板滑雪｜铜山世界杯女子U型场地决赛：SUN Yuge
-DESCRIPTION:美国科罗拉多铜山。SUN Yuge在资格赛排名第4（76.
- 25分）并晋级。12月19日当地12:00 MST／美东14:00 EST为女子
+SUMMARY:单板滑雪｜铜山世界杯女子U型场地决赛：孙语鸽
+DESCRIPTION:美国科罗拉多铜山。孙语鸽在资格赛排名第4（76
+ .25分）并晋级。12月19日当地12:00 MST／美东14:00 EST为女子
  决赛第一轮计划开始时间，并非选手个人出场时间。FIS
  分组赛程：https://www.fis-ski.com/DB/v2/download/competition-attachme
  nt/11f7767f-1d8f-49cf-8332-8fd127fe46ff.pdf
 URL:https://www.fis-ski.com/DB/general/results.html?raceid=25546&sectorcode
  =SB
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-wst-scottish-open-20261219-higgins-wu-yize@lizardli.top
+DTSTAMP:20261219T041753Z
+DTSTART:20261219T190000Z
+DTEND:20261219T223000Z
+SUMMARY:斯诺克｜苏格兰公开赛半决赛：约翰·希金斯 vs 吴
+ 宜泽
+DESCRIPTION:爱丁堡12月19日19:00 GMT／美东14:00 EST。十一局六
+ 胜，吴宜泽迎战四届世锦赛冠军；结束时间估计。
+URL:https://www.wst.tv/match-centre/24d9468e-6d4f-4544-8a16-b5d69c39cf7d
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
@@ -238,6 +153,42 @@ DESCRIPTION:美国科罗拉多铜山。任重硕在资格赛排名第8（76
  nt/11f7767f-1d8f-49cf-8332-8fd127fe46ff.pdf
 URL:https://www.fis-ski.com/DB/general/results.html?raceid=25547&sectorcode
  =SB
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:luge-fil-yanqing-20261220-men-singles@lizardli.top
+DTSTAMP:20261219T041753Z
+DTSTART:20261220T071700Z
+DTEND:20261220T092500Z
+SUMMARY:雪橇｜延庆世界杯暨亚锦赛男子单人：鲍振宇等
+DESCRIPTION:中国队鲍振宇、Wang Qingxiu、Li Jing 出赛。北京12
+ 月20日15:17及16:43，美东02:17及03:43。世界杯与第12届亚洲
+ 锦标赛同场计成绩；时间为场次而非个人出发。结束时
+ 间估计。
+URL:https://www.fil-luge.org/cdn/uploads/startlist-wc-men-s-singles-yanqing
+ -1st-run-2026-12-20.pdf
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snowsport-fis-copper-20261220-fs-women-final@lizardli.top
+DTSTAMP:20261219T041753Z
+DTSTART:20261220T190000Z
+DTEND:20261220T203000Z
+SUMMARY:自由式滑雪｜铜山世界杯女子U型场地决赛：张可欣
+ 、刘奕杉、陈紫菡
+DESCRIPTION:美国科罗拉多铜山，12月20日12:00 MST／美东14:00 ES
+ T。资格赛张可欣第3、刘奕杉第4、陈紫菡第10，三人确认
+ 晋级。时间为女子决赛场次开始；结束时间估计。
+URL:https://www.fis-ski.com/DB/general/results.html?raceid=19564&sectorcode
+ =FS
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
