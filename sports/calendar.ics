@@ -6,176 +6,6 @@ METHOD:PUBLISH
 X-WR-CALNAME:中国体育赛事日历
 X-WR-TIMEZONE:America/New_York
 BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-r32-20261219-ding-hao-choi-jeong@lizardli.top
-DTSTAMP:20261218T035653Z
-DTSTART:20261219T050000Z
-DTEND:20261219T080000Z
-SUMMARY:围棋｜世界棋仙战32强：丁浩 vs 崔精
-DESCRIPTION:韩国龙仁；当地12月19日14:00 KST／美东12月19日00:0
- 0；中韩焦点战；时长估算3小时；来源：https://www.bjnews.co
- m.cn/detail/1797512124019906.html
-URL:https://www.bjnews.com.cn/detail/1797512124019906.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:luge-fil-yanqing-20261219-women-doubles@lizardli.top
-DTSTAMP:20261219T041753Z
-DTSTART:20261219T050100Z
-DTEND:20261219T081500Z
-SUMMARY:雪橇｜延庆世界杯暨亚锦赛女子双人：古丽洁乃提
- ·阿迪克尤木／赵佳颖
-DESCRIPTION:北京12月19日13:01及14:44，美东00:01及01:44。世界杯
- 与第12届亚洲锦标赛同场计成绩；时间为场次而非个人出
- 发。结束时间估计。
-URL:https://www.fil-luge.org/cdn/uploads/startlist-wc-women-s-doubles-yanqi
- ng-1st-run-2026-12-19-1.pdf
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:luge-fil-yanqing-20261219-men-doubles@lizardli.top
-DTSTAMP:20261219T041753Z
-DTSTART:20261219T052700Z
-DTEND:20261219T084500Z
-SUMMARY:雪橇｜延庆世界杯暨亚锦赛男子双人：中国组合
-DESCRIPTION:居巴依·赛克依／Haoning Liu 出赛。北京12月19日13:
- 27及15:10，美东00:27及02:10，按更新后的官方出发名单。世
- 界杯与第12届亚洲锦标赛同场计成绩；时间为场次而非个
- 人出发。结束时间估计。
-URL:https://www.fil-luge.org/cdn/uploads/startlist-wc-men-s-doubles-yanqing
- -1st-run-2026-12-19.pdf
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:luge-fil-yanqing-20261219-women-singles@lizardli.top
-DTSTAMP:20261219T041753Z
-DTSTART:20261219T083200Z
-DTEND:20261219T105000Z
-SUMMARY:雪橇｜延庆世界杯暨亚锦赛女子单人：王沛宣等
-DESCRIPTION:中国队王沛宣、胡慧兰、周梁子婷出赛。北京12
- 月19日16:32及18:08，美东03:32及05:08。世界杯与第12届亚洲
- 锦标赛同场计成绩；时间为场次而非个人出发。结束时
- 间估计。
-URL:https://www.fil-luge.org/cdn/uploads/startlist-wc-women-s-singles-yanqi
- ng-1st-run-2026-12-19.pdf
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-scottish-open-20261219-zhou-yuelong-pang-junxu@lizardli.top
-DTSTAMP:20261219T041753Z
-DTSTART:20261219T130000Z
-DTEND:20261219T163000Z
-SUMMARY:斯诺克｜苏格兰公开赛半决赛：周跃龙 vs 庞俊旭
-DESCRIPTION:爱丁堡12月19日13:00 GMT／美东08:00 EST。十一局六
- 胜，中国德比；结束时间估计。
-URL:https://www.wst.tv/?p=14056
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:football-epl-20261219-manchester-city-hull-city@lizardli.top
-DTSTAMP:20261218T035653Z
-DTSTART:20261219T150000Z
-DTEND:20261219T170000Z
-SUMMARY:足球｜曼城 vs 赫尔城
-DESCRIPTION:曼城主场；当地12月19日15:00 GMT／美东10:00；联赛
- ；时长估算2小时；来源：https://www.mancity.com/fixtures/mens
-URL:https://www.mancity.com/fixtures/mens
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-TRIGGER:-PT5M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snowsport-fis-copper-20261219-sb-women-final@lizardli.top
-DTSTAMP:20261218T042451Z
-DTSTART:20261219T190000Z
-DTEND:20261219T202200Z
-SUMMARY:单板滑雪｜铜山世界杯女子U型场地决赛：孙语鸽
-DESCRIPTION:美国科罗拉多铜山。孙语鸽在资格赛排名第4（76
- .25分）并晋级。12月19日当地12:00 MST／美东14:00 EST为女子
- 决赛第一轮计划开始时间，并非选手个人出场时间。FIS
- 分组赛程：https://www.fis-ski.com/DB/v2/download/competition-attachme
- nt/11f7767f-1d8f-49cf-8332-8fd127fe46ff.pdf
-URL:https://www.fis-ski.com/DB/general/results.html?raceid=25546&sectorcode
- =SB
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snooker-wst-scottish-open-20261219-higgins-wu-yize@lizardli.top
-DTSTAMP:20261219T041753Z
-DTSTART:20261219T190000Z
-DTEND:20261219T223000Z
-SUMMARY:斯诺克｜苏格兰公开赛半决赛：约翰·希金斯 vs 吴
- 宜泽
-DESCRIPTION:爱丁堡12月19日19:00 GMT／美东14:00 EST。十一局六
- 胜，吴宜泽迎战四届世锦赛冠军；结束时间估计。
-URL:https://www.wst.tv/match-centre/24d9468e-6d4f-4544-8a16-b5d69c39cf7d
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:snowsport-fis-copper-20261219-sb-men-final@lizardli.top
-DTSTAMP:20261218T042451Z
-DTSTART:20261219T192800Z
-DTEND:20261219T205100Z
-SUMMARY:单板滑雪｜铜山世界杯男子U型场地决赛：任重硕
-DESCRIPTION:美国科罗拉多铜山。任重硕在资格赛排名第8（76
- .25分）并晋级。12月19日当地12:28 MST／美东14:28 EST为男子
- 决赛第一轮计划开始时间，并非选手个人出场时间。FIS
- 分组赛程：https://www.fis-ski.com/DB/v2/download/competition-attachme
- nt/11f7767f-1d8f-49cf-8332-8fd127fe46ff.pdf
-URL:https://www.fis-ski.com/DB/general/results.html?raceid=25547&sectorcode
- =SB
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-r16-20261220-yang-dingxin-lee-won-yeong@lizardli.
- top
-DTSTAMP:20261219T180256Z
-DTSTART:20261220T010000Z
-DTEND:20261220T033000Z
-SUMMARY:围棋｜新韩银行世界棋仙战16强：杨鼎新 vs 李元荣
-DESCRIPTION:韩国龙仁。美东12月19日20:00 EST／韩国12月20日10:0
- 0 KST；中韩对局。结束时间为估算。
-URL:https://m.mk.co.kr/news/sports/12238397
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:go-kba-shinhan-giseon-r16-20261220-xu-jiayang-kang-dong-yun@lizardli.to
  p
 DTSTAMP:20261219T180256Z
@@ -225,6 +55,23 @@ DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:snooker-scottish-open-20261220-zhou-yuelong-wu-yize-130000@lizardli.top
+DTSTAMP:20261220T035528Z
+DTSTART:20261220T130000Z
+DTEND:20261220T163000Z
+SUMMARY:斯诺克｜苏格兰公开赛决赛第一阶段：周跃龙 vs 吴
+ 宜泽
+DESCRIPTION:爱丁堡当地12月20日13:00 GMT；美东08:00 EST；中国
+ 德比，十七局九胜；结束时间估算。来源：https://www.wst.t
+ v/ 及 https://about.snooker.org/res/index.asp?event=2756
+URL:https://about.snooker.org/res/index.asp?event=2756
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:snowsport-fis-copper-20261220-fs-women-final@lizardli.top
 DTSTAMP:20261219T041753Z
 DTSTART:20261220T190000Z
@@ -237,6 +84,23 @@ DESCRIPTION:美国科罗拉多铜山。张可欣、刘奕杉、陈紫菡资
  东14:00及14:56 EST为两轮开始时间，不是个人出发时间。
 URL:https://www.fis-ski.com/DB/general/results.html?raceid=19564&sectorcode
  =FS
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:snooker-scottish-open-20261220-zhou-yuelong-wu-yize-190000@lizardli.top
+DTSTAMP:20261220T035528Z
+DTSTART:20261220T190000Z
+DTEND:20261220T230000Z
+SUMMARY:斯诺克｜苏格兰公开赛决赛第二阶段：周跃龙 vs 吴
+ 宜泽
+DESCRIPTION:爱丁堡当地12月20日19:00 GMT；美东14:00 EST；中国
+ 德比，十七局九胜；结束时间估算。来源：https://www.wst.t
+ v/ 及 https://about.snooker.org/res/index.asp?event=2756
+URL:https://about.snooker.org/res/index.asp?event=2756
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
