@@ -55,6 +55,41 @@ DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tabletennis-china-national-championships-20261220-men-team-final@lizard
+ li.top
+DTSTAMP:20261220T042134Z
+DTSTART:20261220T090000Z
+DTEND:20261220T110000Z
+SUMMARY:乒乓球｜全锦赛男团决赛：广东 vs 浙江
+DESCRIPTION:福州12月20日17:00／美东04:00 EST。林高远、周启豪
+ 领衔的广东队与浙江争冠。结束时间为估计。对阵：https
+ ://huacheng.gz-cmc.com/pages/2026/12/19/58d3c1953a1e44d1bfd5bc58ce136dd8.h
+ tml
+URL:https://tyj.fuzhou.gov.cn/zwgk/gzdt/202612/t20261211_5402761.htm
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:luge-fil-yanqing-20261220-mixed-doubles@lizardli.top
+DTSTAMP:20261220T042134Z
+DTSTART:20261220T101000Z
+DTEND:20261220T105000Z
+SUMMARY:雪橇｜延庆混合双人世界杯：中国队
+DESCRIPTION:北京12月20日18:10／美东05:10 EST。中国队第3组，
+ 居巴依·赛克依／刘浩宁和古丽洁乃提·阿迪克尤木／赵
+ 佳颖。时间为全场开始，非个人出发；结束时间估计。
+URL:https://www.fil-luge.org/cdn/uploads/startlist-mixed-doubles-yanqing-ru
+ n-2026-12-20.pdf
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:snooker-scottish-open-20261220-zhou-yuelong-wu-yize-130000@lizardli.top
 DTSTAMP:20261220T035528Z
 DTSTART:20261220T130000Z
