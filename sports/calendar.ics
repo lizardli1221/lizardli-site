@@ -5,20 +5,4 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:中国体育赛事日历
 X-WR-TIMEZONE:America/New_York
-BEGIN:VEVENT
-UID:go-kba-shinhan-giseon-qf-20261222-ding-hao-lee-won-yeong@lizardli.top
-DTSTAMP:20261221T180307Z
-DTSTART:20261222T010000Z
-DTEND:20261222T033000Z
-SUMMARY:围棋｜新韩银行世界棋仙战八强：丁浩 vs 李元荣
-DESCRIPTION:韩国龙仁。美东12月21日20:00 EST／韩国12月22日10:0
- 0 KST／北京时间12月22日09:00。八强唯一中韩对局，丁浩是
- 唯一晋级的中国棋手。结束时间为估计。
-URL:https://baduk.or.kr/news/report_view.asp?news_no=6086
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
 END:VCALENDAR
