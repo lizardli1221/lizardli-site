@@ -6,70 +6,6 @@ METHOD:PUBLISH
 X-WR-CALNAME:中国体育赛事日历
 X-WR-TIMEZONE:America/New_York
 BEGIN:VEVENT
-UID:tt-cttsl-guangzhou-20261225-women-sf1@lizardli.top
-DTSTAMP:20261224T180430Z
-DTSTART:20261225T030000Z
-DTEND:20261225T050000Z
-SUMMARY:乒乓球｜乒超女团半决赛：山东鲁能 vs 黄石东楚
-DESCRIPTION:广州宝能国际体育演艺中心。北京时间12月25日11
- :00，美东12月24日22:00。球队阵容以赛前名单为准；结束
- 时间估计。
-URL:https://m.weibo.cn/2/detail/5377488402255773
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tt-cttsl-guangzhou-20261225-women-sf2@lizardli.top
-DTSTAMP:20261224T180430Z
-DTSTART:20261225T110000Z
-DTEND:20261225T130000Z
-SUMMARY:乒乓球｜乒超女团半决赛：山东魏桥·向尚运动 vs 
- 上海中心
-DESCRIPTION:广州。北京时间12月25日19:00，美东12月25日06:00。
- 实际出场以赛前阵容为准；结束时间估计。
-URL:https://m.weibo.cn/2/detail/5377488402255773
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tennis-wtcc-shenzhen-20261225-wang-xinyu-lys@lizardli.top
-DTSTAMP:20261224T180430Z
-DTSTART:20261225T110000Z
-DTEND:20261225T123000Z
-SUMMARY:网球｜WTCC洲际对抗赛：王欣瑜 vs 利斯
-DESCRIPTION:深圳宝安体育中心。北京时间12月25日19:00，美东
- 12月25日06:00，晚场首场；随后王曦雨对赫瓦林斯卡，具
- 体开赛时间未定。邀请赛团体积分赛；结束时间估计。
-URL:https://www.uphos.com.cn/news-detail/1071.html
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:tennis-wtcc-shenzhen-20261226-zhang-zhizhen-rublev@lizardli.top
-DTSTAMP:20261224T180430Z
-DTSTART:20261226T020000Z
-DTEND:20261226T033000Z
-SUMMARY:网球｜WTCC洲际对抗赛：张之臻 vs 卢布列夫
-DESCRIPTION:深圳宝安体育中心。北京时间12月26日10:00，美东
- 12月25日21:00，上午场首场；随后王曦雨对利斯，具体开
- 赛时间未定。邀请赛团体积分赛；结束时间估计。
-URL:https://www.uphos.com.cn/news-detail/1071.html
-BEGIN:VALARM
-TRIGGER:-PT5M
-ACTION:DISPLAY
-DESCRIPTION:比赛即将开始
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:tt-cttsl-guangzhou-20261226-men-sf1@lizardli.top
 DTSTAMP:20261224T180430Z
 DTSTART:20261226T030000Z
@@ -79,6 +15,76 @@ SUMMARY:乒乓球｜乒超男团半决赛：北京一点心动 vs 上海地
 DESCRIPTION:广州。北京时间12月26日11:00，美东12月25日22:00。
  实际出场以赛前阵容为准；结束时间估计。
 URL:https://m.weibo.cn/2/detail/5377488402255773
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-wtcc-shenzhen-20261226-bu-bublik@lizardli.top
+DTSTAMP:20261226T040243Z
+DTSTART:20261226T063000Z
+DTEND:20261226T090000Z
+SUMMARY:网球｜WTCC：布云朝克特 vs 布勃利克
+DESCRIPTION:深圳宝安体育中心，北京时间12月26日14:30，美东01:30；随后混双布云朝克特/王欣瑜对卢布列夫/赫瓦林斯卡。结束时间估计。
+URL:https://huodong.com/event/detail/bnozoy
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:football-epl-20261226-newcastle-mancity@lizardli.top
+DTSTAMP:20261226T040243Z
+DTSTART:20261226T200000Z
+DTEND:20261226T220000Z
+SUMMARY:足球｜英超：纽卡斯尔联 vs 曼城
+DESCRIPTION:圣詹姆斯公园，英国12月26日20:00 GMT，美东15:00。节礼日英超。结束时间估计。
+URL:https://live.mancity.com/news/mens/newcastle-v-city-match-preview-pl-26-dec-63933283
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-wtcc-shenzhen-20261227-am@lizardli.top
+DTSTAMP:20261226T040243Z
+DTSTART:20261227T020000Z
+DTEND:20261227T043000Z
+SUMMARY:网球｜WTCC上午场：中国选手焦点战
+DESCRIPTION:深圳，北京时间12月27日10:00，美东12月26日21:00。布云朝克特对卢布列夫；首场对阵来源冲突，按场次提醒。结束时间估计。
+URL:https://huodong.com/event/detail/bnozoy
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tennis-wtcc-shenzhen-20261227-pm@lizardli.top
+DTSTAMP:20261226T040243Z
+DTSTART:20261227T063000Z
+DTEND:20261227T090000Z
+SUMMARY:网球｜WTCC下午场：中国选手焦点战
+DESCRIPTION:深圳，北京时间12月27日14:30，美东01:30。随后布云朝克特/张之臻对卢布列夫/布勃利克；首场对阵来源冲突。结束时间估计。
+URL:https://huodong.com/event/detail/bnozoy
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tt-cttsl-guangzhou-20261227-women-final-luneng-shanghai@lizardli.top
+DTSTAMP:20261226T040243Z
+DTSTART:20261227T080000Z
+DTEND:20261227T100000Z
+SUMMARY:乒乓球｜乒超女团决赛：山东鲁能 vs 上海中心
+DESCRIPTION:广州，北京时间12月27日16:00，美东03:00。争夺女团冠军；男团决赛随后举行。结束时间估计。
+URL:https://www2.xinhuanet.com/sports/20261226/549ea623391e42aeb2f24ba1bfe69437/c.html
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
