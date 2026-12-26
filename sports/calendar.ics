@@ -26,9 +26,29 @@ UID:tennis-wtcc-shenzhen-20261226-bu-bublik@lizardli.top
 DTSTAMP:20261226T040243Z
 DTSTART:20261226T063000Z
 DTEND:20261226T090000Z
-SUMMARY:网球｜WTCC：布云朝克特 vs 布勃利克
-DESCRIPTION:深圳宝安体育中心，北京时间12月26日14:30，美东01:30；随后混双布云朝克特/王欣瑜对卢布列夫/赫瓦林斯卡。结束时间估计。
+SUMMARY:网球｜WTCC：布云朝克特 vs 布勃利克（不早于）
+DESCRIPTION:深圳宝安体育中心，北京时间12月26日不早于14:30
+ ，美东不早于01:30；随后混双布云朝克特/王欣瑜对卢布
+ 列夫/赫瓦林斯卡。结束时间估计。
 URL:https://huodong.com/event/detail/bnozoy
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tt-cttsl-guangzhou-20261226-men-sf2@lizardli.top
+DTSTAMP:20261226T042130Z
+DTSTART:20261226T110000Z
+DTEND:20261226T130000Z
+SUMMARY:乒乓球｜乒超男团半决赛：山东魏桥·向尚运动 vs 
+ 黄石东楚
+DESCRIPTION:广州宝能国际体育演艺中心。北京时间12月26日19
+ :00，美东12月26日06:00。广州官方报道和咪咕乒乓球预告
+ 确认对阵，实际出场以赛前阵容为准；结束时间估计。
+URL:https://www.guangzhou.gov.cn/content/ead482c1-1cf8-494b-9050-1e8b8c9742
+ ef
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
@@ -41,8 +61,10 @@ DTSTAMP:20261226T040243Z
 DTSTART:20261226T200000Z
 DTEND:20261226T220000Z
 SUMMARY:足球｜英超：纽卡斯尔联 vs 曼城
-DESCRIPTION:圣詹姆斯公园，英国12月26日20:00 GMT，美东15:00。节礼日英超。结束时间估计。
-URL:https://live.mancity.com/news/mens/newcastle-v-city-match-preview-pl-26-dec-63933283
+DESCRIPTION:圣詹姆斯公园，英国12月26日20:00 GMT，美东15:00。
+ 节礼日英超。结束时间估计。
+URL:https://live.mancity.com/news/mens/newcastle-v-city-match-preview-pl-26
+ -dec-63933283
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
@@ -55,7 +77,9 @@ DTSTAMP:20261226T040243Z
 DTSTART:20261227T020000Z
 DTEND:20261227T043000Z
 SUMMARY:网球｜WTCC上午场：中国选手焦点战
-DESCRIPTION:深圳，北京时间12月27日10:00，美东12月26日21:00。布云朝克特对卢布列夫；首场对阵来源冲突，按场次提醒。结束时间估计。
+DESCRIPTION:深圳，北京时间12月27日10:00，美东12月26日21:00。
+ 布云朝克特对卢布列夫；首场对阵来源冲突，按场次提
+ 醒。结束时间估计。
 URL:https://huodong.com/event/detail/bnozoy
 BEGIN:VALARM
 TRIGGER:-PT5M
@@ -69,7 +93,9 @@ DTSTAMP:20261226T040243Z
 DTSTART:20261227T063000Z
 DTEND:20261227T090000Z
 SUMMARY:网球｜WTCC下午场：中国选手焦点战
-DESCRIPTION:深圳，北京时间12月27日14:30，美东01:30。随后布云朝克特/张之臻对卢布列夫/布勃利克；首场对阵来源冲突。结束时间估计。
+DESCRIPTION:深圳，北京时间12月27日14:30，美东01:30。随后布
+ 云朝克特/张之臻对卢布列夫/布勃利克；首场对阵来源冲
+ 突。结束时间估计。
 URL:https://huodong.com/event/detail/bnozoy
 BEGIN:VALARM
 TRIGGER:-PT5M
@@ -83,8 +109,10 @@ DTSTAMP:20261226T040243Z
 DTSTART:20261227T080000Z
 DTEND:20261227T100000Z
 SUMMARY:乒乓球｜乒超女团决赛：山东鲁能 vs 上海中心
-DESCRIPTION:广州，北京时间12月27日16:00，美东03:00。争夺女团冠军；男团决赛随后举行。结束时间估计。
-URL:https://www2.xinhuanet.com/sports/20261226/549ea623391e42aeb2f24ba1bfe69437/c.html
+DESCRIPTION:广州，北京时间12月27日16:00，美东03:00。争夺女
+ 团冠军；男团决赛随后举行。结束时间估计。
+URL:https://www2.xinhuanet.com/sports/20261226/549ea623391e42aeb2f24ba1bfe6
+ 9437/c.html
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
