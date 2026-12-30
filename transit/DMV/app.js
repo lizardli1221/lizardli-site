@@ -2,6 +2,9 @@
 const $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:760px)');
 const icons = {
+  locate:'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0 M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+  feedback:'M4 3h16q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 1-2 M8 8h9 M8 13h6',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2',
   lens:'M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
   info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5 M12 7v.5',
   layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
@@ -14,7 +17,7 @@ const icons = {
   pin:'M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0'
 };
 const icon = (name,size=19) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
-for (const id of ['lens','info','home','share','layers']) $(id).insertAdjacentHTML('afterbegin', icon(id));
+for (const id of ['locate','feedback','lens','info','home','share','layers']) $(id).insertAdjacentHTML('afterbegin', icon(id));
 const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const modes = ['all','rail','train','bus'];
@@ -25,6 +28,7 @@ function routeTitle(r) {
 }
 const routes = [], stations = [], byId = new Map();
 let network, map, mode='all', agency='', full=false, selected=null, place=null, variant=0;
+let boardingStop=null;
 let visible=[], query='', toastTimer, previousView;
 const view = () => [map.getCenter(),map.getZoom()];
 function notify(message) {
@@ -49,6 +53,7 @@ function prepare() {
       r.id=key+':'+r.id;
       r.type=type;
       r.operator=feed.name;
+      r.bike=riderPolicy(r).bike;
       const useFeedColor=type==='rail'||!colors[key];
       r.paint=useFeedColor&&/^[0-9a-f]{6}$/i.test(r.color) ? '#'+r.color : colors[key]||'#206799';
       r.title=r.name||r.code;
@@ -95,7 +100,7 @@ function heading(text,n,type) {
 }
 function listRoutes() {
   query=normalize($('search').value);
-  visible=routes.filter(r=>(mode==='all'||r.type===mode)&&(!agency||agency===r.key));
+  visible=routes.filter(r=>allowed(r)&&(mode==='all'||r.type===mode)&&(!agency||agency===r.key));
   let matches=visible.filter(r=>r.search.includes(query)||normalize(r.operator+r.code).includes(query));
   let html='';
   if(query) {
@@ -107,7 +112,7 @@ function listRoutes() {
     html=matches.slice(0,60).map(r=>routeRow(r)).join('');
     if(found.length) html+=heading(t('stops'),found.length,'station');
     for(const s of found.slice(0,80)) {
-      html+=`<button class="row station" data-point="${stations.indexOf(s)}">${icon('pin')}<span><b>${escapeText(s.name)}</b><small>${escapeText(network[s.key].name)} · ${t('routeCount',s.routes.size)}</small></span>${icon('next',16)}</button>`;
+      html+=`<button class="row station" data-point="${stations.indexOf(s)}">${icon('pin')}<span><b>${escapeText(s.name)}</b><small>${escapeText(network[s.key].name)} · ${t('routeCount',[...s.routes].filter(allowed).length)}</small></span>${icon('next',16)}</button>`;
     }
     if(matches.length>60||found.length>80) html+=`<p class="empty">${t('more')}</p>`;
   } else {
@@ -127,9 +132,10 @@ function filters() {
   }
   $('agency').replaceChildren(new Option(t('agencies'),''));
   for(const [key,f] of Object.entries(network)) {
-    if(routes.some(r=>r.key===key&&(mode==='all'||r.type===mode))) $('agency').add(new Option(f.name,key));
+    if(routes.some(r=>allowed(r)&&r.key===key&&(mode==='all'||r.type===mode))) $('agency').add(new Option(f.name,key));
   }
   $('agency').value=agency;
+  agency=$('agency').value;
   listRoutes();
 }
 function details(html) {
@@ -140,6 +146,7 @@ function details(html) {
 }
 function openRoute(r,index=0,fit=true) {
   if(!selected&&!place) previousView=view();
+  if(place||selected!==r) boardingStop=place;
   place=null;
   selected=r;
   variant=r.variants[index]?index:0;
@@ -149,6 +156,12 @@ function openRoute(r,index=0,fit=true) {
     ${riderRow(r)}
     <div class="direction"><select id="pattern" aria-label="${t('pattern')}"></select><button id="reverse" aria-label="${t('reverse')}" title="${t('reverse')}">${icon('reverse')}</button></div>
     <div class="scroll" style="--color:${r.paint}">${v.stops.map((s,i)=>`<button class="stop" data-stop="${i}">${escapeText(s.name)}</button>`).join('')}</div>`);
+  const actions=document.createElement('div');
+  actions.className='routeActions';
+  actions.innerHTML='<button id="times">'+icon('clock',16)+t('timetable')+'</button>';
+  $('details').prepend(actions);
+  actions.prepend($('back'));
+  $('times').onclick=()=>showTimes(r,variant);
   $('rider').onclick=()=>showPolicy(r);
   r.variants.forEach((p,i)=>$('pattern').add(new Option(t('trip',p.end,t('stopCount',p.stops.length),p.start)+' ('+(i+1)+')',i)));
   $('pattern').value=variant;
@@ -172,11 +185,11 @@ function openStop(s,center=true) {
     if(Math.abs(other.ll.lat-s.ll.lat)>.003) continue;
     const distance=s.ll.distanceTo(other.ll);
     if(distance<=300) for(const r of other.routes) {
-      if(!s.routes.has(r)&&(!nearby.has(r)||distance<nearby.get(r).distance)) nearby.set(r,{distance,other});
+      if(allowed(r)&&!s.routes.has(r)&&(!nearby.has(r)||distance<nearby.get(r).distance)) nearby.set(r,{distance,other});
     }
   }
-  let html=`<div class="summary">${icon('pin',24)}<div><h2>${escapeText(s.name)}</h2><div class="muted">${network[s.key].name}</div></div></div><div class="scroll">${heading(t('serving'),s.routes.size,s.type)}`;
-  for(const r of s.routes) html+=routeRow(r,true);
+  let html=`<div class="summary">${icon('pin',24)}<div><h2>${escapeText(s.name)}</h2><div class="muted">${network[s.key].name}</div></div></div><div class="scroll">${heading(t('serving'),[...s.routes].filter(allowed).length,s.type)}`;
+  for(const r of s.routes) if(allowed(r)) html+=routeRow(r,true);
   if(nearby.size) html+=heading(t('nearby'),nearby.size,'station');
   for(const [r,{distance,other}] of [...nearby].sort((a,b)=>a[1].distance-b[1].distance)) {
     html+=`<button class="row" data-point="${stations.indexOf(other)}">${badge(r)}<span><b>${escapeText(other.name)}</b><small>${r.operator} · ${Math.round(distance)} m</small></span>${icon('next',16)}</button>`;
@@ -297,7 +310,7 @@ function draw() {
   dots=[];
   strokes=[];
   const stops=new Set();
-  const active=place?[...place.routes]:selected?[selected]:visible;
+  const active=place?[...place.routes].filter(allowed):selected?[selected]:visible;
   const focus=selected||place;
   const showBus=full||agency||mode==='bus'||z>=13||focus;
   const ordered=active.filter(r=>r.type!=='bus'||showBus||
@@ -396,6 +409,8 @@ function hit({x,y}) {
 function saveView() {
   const center=map.getCenter();
   const params=new URLSearchParams({view:[center.lat.toFixed(5),center.lng.toFixed(5),map.getZoom()].join(','),mode});
+  if(userDot) params.delete('view');
+  if(bikesOnly) params.set('bike','1');
   if(agency) params.set('agency',agency);
   if(full) params.set('all','1');
   if(selected) {params.set('route',selected.id);params.set('v',selected.variants[variant].token);}
@@ -433,15 +448,16 @@ function start(data,region) {
   if(Object.hasOwn(network,hash.get('agency'))) agency=hash.get('agency');
   full=hash.has('all');
   $('layers').setAttribute('aria-pressed',full);
+  setupFeatures(hash);
   filters();
   const route=byId.get('r'+hash.get('route'));
   const stop=byId.get('s'+hash.get('stop'));
-  if(route) {
+  if(route&&allowed(route)) {
     const index=route.variants.findIndex(v=>v.token===hash.get('v'));
-    if(index<0) notify(t('changed'));
-    openRoute(route,index,false);
+    if(index<0&&hash.has('v')) notify(t('changed'));
+    openRoute(route,index,!hash.has('view'));
   }
-  if(stop) openStop(stop,false);
+  if(stop&&[...stop.routes].some(allowed)) openStop(stop,!hash.has('view'));
   loadStreets();
   map.on('moveend resize',draw);
   map.on('click',e=>{
@@ -527,7 +543,7 @@ function showFailure() {
 }
 async function init() {
   try {
-    const data=window.transitData||await fetch('network.json?v=2').then(r=>r.json());
+    const data=window.transitData||await fetch('network.json?v=4').then(r=>r.json());
     const region=window.regionData||await fetch('region.json').then(r=>r.json());
     start(data,region);
   } catch(error) {

@@ -70,6 +70,28 @@ const messages = {
   O: ['Orange Line','橙线','오렌지 라인','オレンジライン','Línea naranja'],
   S: ['Silver Line','银线','실버 라인','シルバーライン','Línea plateada']
 };
+Object.assign(messages,{
+  directory:['Route directory','线路目录','노선 목록','路線一覧','Directorio de líneas'],
+  views:['Views today / total · Hits Counter','今日 / 累计浏览量 · Hits Counter','오늘 / 총 조회수 · Hits Counter','本日 / 累計閲覧数 · Hits Counter','Visitas hoy / total · Hits Counter'],
+  bikeOnly:['Only routes that allow bikes','仅显示明确支持自行车的线路','자전거 허용 노선만','自転車持ち込み可の路線のみ','Solo líneas que admiten bicicletas'],
+  bikeOff:['Bike filter off','已关闭自行车筛选','자전거 필터 해제','自転車フィルター解除','Filtro de bicicletas desactivado'],
+  locate:['My location','定位当前位置','내 위치','現在地','Mi ubicación'],
+  locating:['Finding your location…','正在定位…','위치 확인 중…','現在地を取得中…','Buscando tu ubicación…'],
+  denied:['Allow location access in your browser to use this feature.','请在浏览器中允许使用位置。','브라우저에서 위치 권한을 허용하세요.','ブラウザで位置情報を許可してください。','Permite el acceso a tu ubicación en el navegador.'],
+  unavailable:['Location unavailable. Try again.','无法定位，请重试。','위치를 확인할 수 없습니다.','現在地を取得できません。','Ubicación no disponible. Inténtalo de nuevo.'],
+  feedback:['Corrections & feedback','纠错与反馈','오류 신고 및 의견','訂正・フィードバック','Correcciones y sugerencias'],
+  correction:['What should we change?','哪里有误？有什么建议？','무엇을 수정해야 하나요?','修正点やご意見をお聞かせください','¿Qué deberíamos cambiar?'],
+  public:['Review and submit on GitHub. A GitHub account is required. Posts are public. Omit personal information.','前往 GitHub 核对并提交，需要登录。提交后内容公开，请勿填写个人信息。','GitHub에 로그인한 후 검토하고 제출하세요. 공개되므로 개인정보는 적지 마세요.','GitHub にログインして確認・投稿してください。公開されるため個人情報は入力しないでください。','Revisa y envía en GitHub. Requiere una cuenta. El mensaje será público. Omite datos personales.'],
+  draft:['Review on GitHub ↗','去 GitHub 确认 ↗','GitHub에서 검토 ↗','GitHub で確認 ↗','Revisar en GitHub ↗'],
+  timetable:['Timetable','时刻表','시간표','時刻表','Horarios'],
+  boarding:['Boarding stop','上车站','탑승 정류장','乗車駅・停留所','Parada de salida'],
+  day:['Date','日期','날짜','日付','Fecha'],
+  scheduled:['Scheduled departures in this direction · Eastern time · ≈ estimated','该方向计划发车时间 · 美国东部时间 · ≈ 为估算','이 방향의 출발 예정 시각 · 미국 동부 시간 · ≈ 추정','この方面の出発予定時刻 · 米国東部時間 · ≈ 推定','Salidas programadas en esta dirección · Hora del Este · ≈ estimada'],
+  noRuns:['No scheduled departures here for this date and direction.','该站当天此方向没有可用的发车时刻。','해당 날짜와 방향에 출발 정보가 없습니다.','この日、この方向の出発時刻はありません。','Sin salidas disponibles en esta fecha y dirección.'],
+  timeError:['Timetable unavailable. Please check with the operator.','时刻表暂不可用，请向运营商确认。','시간표를 불러올 수 없습니다. 운송사에 확인하세요.','時刻表を取得できません。運行会社にご確認ください。','Horario no disponible. Consulta al operador.'],
+  nextRun:['Next','下一班','다음','次発','Próxima'],
+  loadingTimes:['Loading timetable…','正在加载时刻表…','시간표 로딩 중…','時刻表を読み込み中…','Cargando horarios…']
+});
 function t(key,...args) {
   if (language==='es' && args[0]===1) {
     if (key==='routeCount') return '1 línea';
@@ -83,7 +105,7 @@ function t(key,...args) {
 }
 function translatePage() {
   document.documentElement.lang=language==='zh'?'zh-CN':language;
-  document.title='DMV Transit · '+t('map');
+  document.title=language==='en'?'DMV Transit Map & Schedules | Washington DC, Baltimore & Annapolis':'DMV Transit · '+t('map');
   document.querySelectorAll('[data-text]').forEach(el=>el.textContent=t(el.dataset.text));
   document.querySelectorAll('[data-label]').forEach(el=>{
     el.setAttribute('aria-label',t(el.dataset.label));

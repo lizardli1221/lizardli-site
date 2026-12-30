@@ -144,3 +144,44 @@ nav button:nth-child(2),nav button:nth-child(3) {flex:1.6}
   #details {overflow:auto}
   #details .scroll {flex:none}
 }
+#tools #locate {margin-bottom:9px;color:var(--blue)}
+#locate:disabled {opacity:.6}
+#bikes {margin-left:auto;flex:none;width:39px;height:31px;color:#34516a;border-radius:9px;background:#eef3f9}
+#bikes[aria-pressed=true] {background:#107151;color:white;box-shadow:inset 0 0 0 1px #07583e}
+#agency {max-width:52%;min-width:0}
+.count {padding-block:9px}
+.routeActions,.resources,#stats {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.routeActions {margin:0 20px 10px}
+.routeActions #back {margin:0}
+#times,#draft {background:#195ec9;color:#fff;border-radius:9px;padding:8px 13px;font-weight:600}
+#times {font-size:13px}
+#draft {width:100%;padding:12px}
+.resources {margin-top:14px;flex-wrap:wrap}
+.resources a,#report {color:var(--blue);font-weight:600;text-decoration:none}
+#stats {font-size:12px;color:var(--muted);flex-wrap:wrap}
+[data-close] {font-size:24px;width:32px;height:32px;border-radius:50%}
+#comment {display:block;width:100%;padding:12px;margin-top:8px;border:1px solid #bbc6d4;border-radius:10px;font:inherit;resize:vertical}
+#clock {width:min(510px,94vw);max-height:90dvh}
+#clock label {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-weight:500;font-size:13px}
+#clock select,#day {background:#f2f6fb;border-radius:8px;padding:10px 6px;width:68%;max-width:68%;min-width:0;flex:none;color:var(--blue)}
+#runs {max-height:36dvh;overflow:auto;position:relative;color:#47586d;overscroll-behavior:contain}
+#runs div {display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:11px 6px}
+#runs b {font-variant-numeric:tabular-nums;min-width:55px}
+#runs strong {margin-left:auto;font-size:12px}
+#runs .upcoming {background:#e8f1ff;color:#134fa9;border-radius:7px}
+@media(max-width:760px){
+ .routeActions {margin:0 15px 6px}
+ .count {padding-block:6px}
+ #clock {padding:16px}
+ #clock select,#day,#comment {font-size:16px}
+ body.expanded #tools #plus,body.expanded #tools #minus {display:none}
+ body.expanded #tools {left:12px;right:auto;top:12px;bottom:auto;flex-direction:row;gap:6px}
+}
+@media(max-height:620px) and (max-width:760px){
+ #tools #plus,#tools #minus {display:none}
+}
+@media(max-height:550px) and (max-width:760px){
+ #tools {left:8px;right:auto;top:12px;bottom:auto;flex-direction:row;gap:4px}
+ #browse {overflow:auto}
+ #list {flex:none}
+}
