@@ -43,3 +43,48 @@ test('retry a visible tile once but discard late failures after panning',async()
   });
   assert.equal(stale,undefined);
 });
+
+test('pinching scales a canvas from its last painted world position, even after a pan',()=>{
+  // Small stand-ins for Leaflet points and DOM writes, in CSS pixels.
+  const point=(x,y)=>({x,y,
+    multiplyBy:k=>point(x*k,y*k),subtract:p=>point(x-p.x,y-p.y),
+    round:()=>point(Math.round(x),Math.round(y))});
+  let zoom=10, origin=point(120,190), transform;
+  const events={};
+  const map={
+    getZoom:()=>zoom,getZoomScale:(to,from)=>2**(to-from),
+    getPixelOrigin:()=>origin,
+    on:(name,fn)=>events[name]=fn
+  };
+  base.L={DomUtil:{
+    setPosition:(_,p)=>transform=[p.x,p.y,1],
+    setTransform:(_,p,k)=>transform=[p.x,p.y,k]
+  }};
+  const surface={style:{}};
+  const reset=base.trackCanvasZoom(map,surface);
+  reset(point(100,200));
+  assert.deepEqual(transform,[-20,10,1]);
+  assert.equal(surface.style.transformOrigin,'0 0');
+  // Each step is relative to the original paint, not the previous gesture frame.
+  zoom=10+Math.log2(1.5); origin=point(160,285);
+  events.zoom();
+  assert.deepEqual(transform.slice(0,2),[-10,15]);
+  assert.ok(Math.abs(transform[2]-1.5)<1e-9);
+  zoom=11; origin=point(240,375);
+  events.zoom();
+  assert.deepEqual(transform,[-40,25,2]);
+  zoom=9; origin=point(52,77);
+  events.zoom();
+  assert.deepEqual(transform,[-2,23,0.5]);
+  reset(origin);
+  assert.deepEqual(transform,[0,0,1]);
+  zoom=10; origin=point(100,150);
+  events.zoom();
+  assert.deepEqual(transform,[4,4,2]);
+  // A padded route canvas starts 32 pixels above and left of the viewport.
+  reset(point(68,118));
+  assert.deepEqual(transform,[-32,-32,1]);
+  zoom=9; origin=point(40,60);
+  events.zoom();
+  assert.deepEqual(transform,[-6,-1,0.5]);
+});

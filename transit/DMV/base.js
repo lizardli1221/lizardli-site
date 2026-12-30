@@ -107,9 +107,28 @@ async function readTile(tile,url,load=tileBytes) {
   }
 }
 
+// Match Leaflet's tile transforms between full paints. Anchor the top-left
+// world pixel of each canvas, including any padding and prior pan offset.
+function trackCanvasZoom(map,surface) {
+  let paintedZoom, topLeft;
+  surface.style.transformOrigin='0 0';
+  map.on('zoom',()=>{
+    if(!topLeft) return;
+    const scale=map.getZoomScale(map.getZoom(),paintedZoom);
+    const offset=topLeft.multiplyBy(scale).subtract(map.getPixelOrigin()).round();
+    L.DomUtil.setTransform(surface,offset,scale);
+  });
+  return function reset(origin) {
+    paintedZoom=map.getZoom();
+    topLeft=origin;
+    L.DomUtil.setPosition(surface,topLeft.subtract(map.getPixelOrigin()));
+  };
+}
+
 // Draw place names on a shared surface so labels can cross tile edges.
 function placeLabels(map,layer) {
   const surface=L.DomUtil.create('canvas','leaflet-zoom-hide',map.getPanes().tilePane);
+  const resetLabels=trackCanvasZoom(map,surface);
   Object.assign(surface.style,{position:'absolute',pointerEvents:'none',zIndex:3});
   const places=new Map();
   let frame;
@@ -119,6 +138,7 @@ function placeLabels(map,layer) {
   function paint() {
     frame=null;
     const z=map.getZoom();
+    if(!Number.isInteger(z)) return; // Keep the last labels during a pinch.
     surface.hidden=z>12;
     if(surface.hidden) return;
     const {x:w,y:h}=map.getSize(), scale=Math.min(devicePixelRatio,2);
@@ -126,8 +146,8 @@ function placeLabels(map,layer) {
     surface.height=h*scale;
     surface.style.width=w+'px';
     surface.style.height=h+'px';
-    L.DomUtil.setPosition(surface,map.containerPointToLayerPoint([0,0]));
     const ctx=surface.getContext('2d'), origin=map.getPixelBounds().min;
+    resetLabels(origin);
     ctx.scale(scale,scale);
     ctx.textAlign='center';
     ctx.lineWidth=3;

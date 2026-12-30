@@ -223,7 +223,7 @@ document.querySelector('aside').onclick=e=>{
 
 const canvas=document.createElement('canvas');
 const ctx=canvas.getContext('2d');
-let dots=[], strokes=[];
+let dots=[], strokes=[], resetRoutes;
 function decode(encoded) {
   const points=[];
   let offset=0, lat=0, lon=0;
@@ -296,14 +296,19 @@ function sharedTracks(strokes,zoom,origin) {
 function draw() {
   const z=map.getZoom(), size=map.getSize(), zoom=2**z;
   const scale=Math.min(devicePixelRatio,2);
+  // Include nearby tracks as a pinch reveals more of the map. Keep paths
+  // and hit targets in viewport coordinates and cap the extra canvas area.
+  const pad=L.Browser.touch?Math.min(256,Math.ceil(Math.min(size.x,size.y)/2)):0;
   const origin=map.getPixelBounds().min;
-  const bounds=L.bounds(origin.divideBy(zoom),origin.add(size).divideBy(zoom));
-  canvas.width=size.x*scale;
-  canvas.height=size.y*scale;
-  canvas.style.width=size.x+'px';
-  canvas.style.height=size.y+'px';
-  L.DomUtil.setPosition(canvas,map.containerPointToLayerPoint([0,0]));
+  const topLeft=origin.subtract([pad,pad]), extent=size.add([2*pad,2*pad]);
+  const bounds=L.bounds(topLeft.divideBy(zoom),topLeft.add(extent).divideBy(zoom));
+  canvas.width=extent.x*scale;
+  canvas.height=extent.y*scale;
+  canvas.style.width=extent.x+'px';
+  canvas.style.height=extent.y+'px';
+  resetRoutes(topLeft);
   ctx.scale(scale,scale);
+  ctx.translate(pad,pad);
   ctx.lineCap='round';
   ctx.lineJoin='round';
   dots=[];
@@ -357,7 +362,7 @@ function draw() {
   const cells=new Set(), labels=[];
   for(const s of [...stops].reverse()) {
     const {x,y}=map.latLngToContainerPoint(s.ll);
-    if(x<0||x>size.x||y<0||y>size.y) continue;
+    if(x< -pad||x>size.x+pad||y< -pad||y>size.y+pad) continue;
     const cell=Math.round(x/8)+','+Math.round(y/8);
     if(cells.has(cell)&&s!==place) continue;
     cells.add(cell);
@@ -386,7 +391,7 @@ function draw() {
   for(const {s,x,y} of labels) {
     const name=s.name.replace(/ MARC.*$/,'');
     const right=x+ctx.measureText(name).width;
-    if(right>size.x||boxes.some(b=>x<b.right+9&&right>b.x-9&&Math.abs(y-b.y)<17)) continue;
+    if(right>size.x+pad||boxes.some(b=>x<b.right+9&&right>b.x-9&&Math.abs(y-b.y)<17)) continue;
     boxes.push({x,right,y});
     ctx.strokeText(name,x,y);
     ctx.fillText(name,x,y);
@@ -432,6 +437,7 @@ function start(data) {
   map.attributionControl.addAttribution('<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
   canvas.style.pointerEvents='none';
   map.getPanes().overlayPane.appendChild(canvas);
+  resetRoutes=trackCanvasZoom(map,canvas);
   home();
   previousView=view();
   const [lat,lon,z]=(hash.get('view')||'').split(',').map(Number);
