@@ -308,6 +308,10 @@ function draw() {
   ctx.lineJoin='round';
   dots=[];
   strokes=[];
+  if(z<7) {
+    saveView();
+    return;
+  }
   const stops=new Set();
   const active=place?[...place.routes].filter(allowed):selected?[selected]:visible;
   const focus=selected||place;
@@ -406,7 +410,7 @@ function hit({x,y}) {
   return best;
 }
 function saveView() {
-  const center=map.getCenter();
+  const center=map.getCenter().wrap();
   const params=new URLSearchParams({view:[center.lat.toFixed(5),center.lng.toFixed(5),map.getZoom()].join(','),mode});
   if(userDot) params.delete('view');
   if(bikesOnly) params.set('bike','1');
@@ -419,30 +423,19 @@ function saveView() {
 function home() {
   map.setView([38.915,-77.043],mobile.matches?10:11,{animate:false});
 }
-function start(data,region) {
+function start(data) {
   network=data;
   prepare();
   const hash=new URLSearchParams(location.hash.slice(1));
-  map=L.map('map',{zoomControl:false,zoomAnimation:false,minZoom:7,maxZoom:19,attributionControl:false});
+  map=L.map('map',{zoomControl:false,zoomAnimation:false,minZoom:2,maxZoom:19,worldCopyJump:true,maxBounds:[[-85.05113,-540],[85.05113,540]],attributionControl:false});
   L.control.attribution({prefix:false}).addTo(map);
   map.attributionControl.addAttribution('<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
-  overview(region).addTo(map);
-  let loading=false;
-  function loadStreets() {
-    if(map.getZoom()<13||loading) return;
-    loading=true;
-    streets().then(layer=>layer.addTo(map)).catch(()=>{
-      loading=false;
-      notify(t('streetError'));
-    });
-  }
-  map.on('zoomend',loadStreets);
   canvas.style.pointerEvents='none';
   map.getPanes().overlayPane.appendChild(canvas);
   home();
   previousView=view();
   const [lat,lon,z]=(hash.get('view')||'').split(',').map(Number);
-  if(Math.abs(lat)<85&&Math.abs(lon)<=180&&Number.isInteger(z)) map.setView([lat,lon],z);
+  if(Math.abs(lat)<=85.05113&&Math.abs(lon)<=180&&Number.isInteger(z)) map.setView([lat,lon],z);
   if(modes.includes(hash.get('mode'))) mode=hash.get('mode');
   if(Object.hasOwn(network,hash.get('agency'))) agency=hash.get('agency');
   full=hash.has('all');
@@ -457,7 +450,19 @@ function start(data,region) {
     openRoute(route,index,!hash.has('view'));
   }
   if(stop&&[...stop.routes].some(allowed)) openStop(stop,!hash.has('view'));
-  loadStreets();
+  installBasemap(map);
+  // At continental scales the entire network occupies only a few pixels.
+  const regionPoint=L.latLng(38.98,-77.04);
+  const marker=L.marker(regionPoint,{
+    title:'DMV Transit',
+    icon:L.divIcon({className:'region-marker',iconSize:[112,34],iconAnchor:[56,40],html:'DMV Transit'})
+  }).on('click',()=>map.setView(regionPoint,9,{animate:false}));
+  function updateMarker() {
+    if(map.getZoom()<7) marker.addTo(map);
+    else marker.remove();
+  }
+  map.on('zoomend',updateMarker);
+  updateMarker();
   map.on('moveend resize',draw);
   map.on('click',e=>{
     const target=hit(e.containerPoint);
@@ -543,8 +548,7 @@ function showFailure() {
 async function init() {
   try {
     const data=window.transitData||await fetch('network.json?v=4').then(r=>r.json());
-    const region=window.regionData||await fetch('region.json').then(r=>r.json());
-    start(data,region);
+    start(data);
   } catch(error) {
     console.error(error);
     showFailure();

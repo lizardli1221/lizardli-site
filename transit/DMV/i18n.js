@@ -43,7 +43,7 @@ const messages = {
   trip: ['To {0} · {1} · From {2}','往 {0} · {1} · 从 {2} 出发','{0} 방면 · {1} · {2} 출발','{0} 行き · {1} · {2} 発','Hacia {0} · {1} · Desde {2}'],
   serving: ['Routes at this stop','本站线路','이 정류장의 노선','この駅・停留所の路線','Líneas en esta parada'],
   nearby: ['Transfers within 300 m','附近换乘 · 直线距离 300 米内','300m 이내 환승','300 m 以内の乗り換え','Conexiones a menos de 300 m'],
-  streetError: ['Street map unavailable. Showing the regional map.','街道底图暂时不可用，显示区域地图','상세 지도를 불러올 수 없어 광역 지도를 표시합니다.','詳細地図を読み込めないため広域地図を表示します。','El mapa de calles no está disponible. Se muestra el mapa regional.'],
+  streetError: ['Some map tiles could not load. Routes remain available.','部分底图未能加载，仍可查看线路。','일부 지도를 불러오지 못했습니다. 노선은 볼 수 있습니다.','地図の一部を読み込めませんでした。路線は表示できます。','Parte del mapa no se pudo cargar. Las líneas siguen disponibles.'],
   changed: ['Service changed. Showing the main route.','班次已更新，显示该线路的主线','운행 정보가 변경되어 기본 노선을 표시합니다.','運行情報が変わったため主な経路を表示しています。','El servicio ha cambiado. Se muestra el recorrido principal.'],
   shown: ['Showing all routes','已显示全部线路','모든 노선 표시 중','全路線を表示中','Se muestran todas las líneas'],
   zoomBus: ['Zoom in to see buses','放大地图可查看公交线路','확대하면 버스 노선이 표시됩니다','拡大するとバス路線が表示されます','Acerca el mapa para ver los autobuses'],

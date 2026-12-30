@@ -18,7 +18,7 @@ function drawBase(ctx, paths, units) {
     }
   }
 }
-function overview(data) {
+function overview(data,bounds) {
   const paths={};
   for(const key of Object.keys(baseStyles)) {
     const path=paths[key]=new Path2D();
@@ -27,7 +27,7 @@ function overview(data) {
       for(let i=2;i<line.length;i+=2) path.lineTo(line[i],line[i+1]);
     }
   }
-  const layer=L.gridLayer({tileSize:512,maxNativeZoom:12,keepBuffer:1});
+  const layer=L.gridLayer({tileSize:512,minZoom:7,maxNativeZoom:12,keepBuffer:1,bounds,zIndex:1});
   layer.createTile=({x,y,z})=>{
     const tile=document.createElement('canvas');
     tile.width=tile.height=1024;
@@ -57,33 +57,197 @@ function overview(data) {
   };
   return layer;
 }
-async function streets() {
+// Leaflet uses a 256px world at zoom zero. Our 512px tiles are one
+// zoom lower. At street level several canvases share one source tile.
+function sourceTile({x,y,z},maxZoom) {
+  const factor=2**Math.max(0,z-1-maxZoom);
+  return {x:Math.floor(x/factor),y:Math.floor(y/factor),z:Math.min(maxZoom,z-1),factor};
+}
+
+// Keep a small LRU on top of the browser's HTTP cache. Store bytes, not
+// canvases or decoded geometry. A rejected download must be retryable.
+function tileCache(download,limit=12*1024*1024) {
+  const recent=new Map(), pending=new Map();
+  let size=0;
+  return async url=>{
+    if(recent.has(url)) {
+      const bytes=recent.get(url);
+      recent.delete(url);
+      recent.set(url,bytes);
+      return bytes;
+    }
+    if(!pending.has(url)) {
+      const request=download(url).then(bytes=>{
+        size+=bytes.byteLength;
+        recent.set(url,bytes);
+        while(size>limit||recent.size>128) {
+          const oldest=recent.keys().next().value;
+          size-=recent.get(oldest).byteLength;
+          recent.delete(oldest);
+        }
+        return bytes;
+      }).finally(()=>pending.delete(url));
+      pending.set(url,request);
+    }
+    return pending.get(url);
+  };
+}
+
+const tileBytes=tileCache(async url=>{
+  const response=await fetch(url);
+  if(!response.ok) throw Error('Tile unavailable');
+  return new Uint8Array(await response.arrayBuffer());
+});
+
+async function readTile(tile,url,load=tileBytes) {
+  try {
+    return await load(url);
+  } catch {
+    if(!tile.removed) return load(url);
+  }
+}
+
+// Draw place names on a shared surface so labels can cross tile edges.
+function placeLabels(map,layer) {
+  const surface=L.DomUtil.create('canvas','leaflet-zoom-hide',map.getPanes().tilePane);
+  Object.assign(surface.style,{position:'absolute',pointerEvents:'none',zIndex:3});
+  const places=new Map();
+  let frame;
+  function schedule() {
+    if(!frame) frame=requestAnimationFrame(paint);
+  }
+  function paint() {
+    frame=null;
+    const z=map.getZoom();
+    surface.hidden=z>12;
+    if(surface.hidden) return;
+    const {x:w,y:h}=map.getSize(), scale=Math.min(devicePixelRatio,2);
+    surface.width=w*scale;
+    surface.height=h*scale;
+    surface.style.width=w+'px';
+    surface.style.height=h+'px';
+    L.DomUtil.setPosition(surface,map.containerPointToLayerPoint([0,0]));
+    const ctx=surface.getContext('2d'), origin=map.getPixelBounds().min;
+    ctx.scale(scale,scale);
+    ctx.textAlign='center';
+    ctx.lineWidth=3;
+    ctx.lineJoin='round';
+    ctx.strokeStyle='#f5f6f4';
+    ctx.fillStyle='#667780';
+    const labels=[], boxes=[];
+    for(const [tile,coords] of places) {
+      if(coords.z!==z) continue;
+      const dx=coords.x*512-origin.x, dy=coords.y*512-origin.y;
+      for(const [px,py,name,rank] of tile.places) {
+        const x=px+dx,y=py+dy;
+        if(x>=-50&&x<w+50&&y>=0&&y<h+10) labels.push({x,y,name,rank});
+      }
+    }
+    labels.sort((a,b)=>a.rank-b.rank);
+    for(const {x,y,name,rank} of labels) {
+      ctx.font=rank<4?'600 15px Arial':'500 12px Arial';
+      const half=ctx.measureText(name).width/2+6;
+      if(boxes.some(b=>Math.abs(b.y-y)<19&&Math.abs(b.x-x)<half+b.half)) continue;
+      boxes.push({x,y,half});
+      ctx.strokeText(name,x,y);
+      ctx.fillText(name,x,y);
+    }
+  }
+  layer.on('tileload',({tile,coords})=>{
+    if(tile.places?.length) { places.set(tile,coords); schedule(); }
+  });
+  layer.on('tileunload',({tile})=>{
+    tile.removed=true;
+    if(places.delete(tile)) schedule();
+  });
+  map.on('moveend resize',schedule);
+}
+
+function readPlaces(features,z) {
+  const places=[];
+  if(!features||z>12) return places;
+  for(let i=0;i<features.length;i++) {
+    const f=features.feature(i);
+    const {'name:en':english,name,rank=10,class:kind}=f.properties;
+    if(!name&&!english) continue;
+    if(z<5&&kind!=='country') continue;
+    if(kind==='continent'||(z>=8&&kind==='country')) continue;
+    if(z<10&&['suburb','neighbourhood','village','hamlet'].includes(kind)) continue;
+    const p=f.loadGeometry()[0][0];
+    if(p.x<0||p.y<0||p.x>=features.extent||p.y>=features.extent) continue;
+    places.push([p.x*512/features.extent,p.y*512/features.extent,english||name,rank]);
+  }
+  return places;
+}
+
+function installBasemap(map) {
+  const regionBounds=L.latLngBounds([38.715,-77.781],[39.62,-76.425]);
+  let fallback,loading=false,layer,lastWarning=0;
+  function warn() {
+    if(Date.now()-lastWarning>30000) {
+      lastWarning=Date.now();
+      notify(t('streetError'));
+    }
+  }
+  function preview() {
+    if(fallback||map.getZoom()<7||!regionBounds.intersects(map.getBounds())) return;
+    fallback=Promise.resolve(window.regionData||fetch('region.json').then(r=>r.json()))
+      .then(data=>overview(data,regionBounds).addTo(map))
+      .catch(()=>{fallback=null;});
+  }
+  async function load() {
+    preview();
+    if(loading||layer) return;
+    loading=true;
+    try {
+      layer=await worldTiles();
+      placeLabels(map,layer);
+      layer.on('tileerror',warn);
+      layer.addTo(map);
+    } catch {
+      layer=null;
+      warn();
+    } finally {
+      loading=false;
+    }
+  }
+  map.on('moveend',load);
+  window.addEventListener('online',()=>layer?layer.redraw():load());
+  load();
+}
+
+
+async function worldTiles() {
   const [{VectorTile},{default:Pbf},source]=await Promise.all([
     import('https://esm.sh/@mapbox/vector-tile@2.0.4?bundle'),
     import('https://esm.sh/pbf@4.0.1?bundle'),
     fetch('https://tiles.openfreemap.org/planet').then(r=>r.json())
   ]);
-  const layer=L.gridLayer({tileSize:512,minZoom:13,maxNativeZoom:19,keepBuffer:1,updateWhenIdle:true});
+  const layer=L.gridLayer({tileSize:512,minZoom:2,maxZoom:19,zIndex:2,keepBuffer:1,updateWhenIdle:true});
   layer.createTile=(coords,done)=>{
     const tile=document.createElement('canvas');
     tile.width=tile.height=1024;
     const ctx=tile.getContext('2d');
     ctx.scale(2,2);
-    const factor=2**Math.max(0,coords.z-15);
-    const parent={x:Math.floor(coords.x/factor),y:Math.floor(coords.y/factor),z:Math.min(14,coords.z-1)};
-    fetch(L.Util.template(source.tiles[0],parent))
-      .then(r=>{if(!r.ok) throw Error('Tile unavailable');return r.arrayBuffer();})
-      .then(buffer=>{
-        const layers=new VectorTile(new Pbf(new Uint8Array(buffer))).layers;
+    const parent=sourceTile(coords,source.maxzoom);
+    const {factor}=parent;
+    const detailed=coords.z>=13;
+    readTile(tile,L.Util.template(source.tiles[0],parent))
+      .then(bytes=>{
+        if(tile.removed) return;
+        const layers=new VectorTile(new Pbf(bytes)).layers;
+        tile.places=readPlaces(layers.place,coords.z);
         ctx.translate(-512*(coords.x%factor),-512*(coords.y%factor));
         const paths={}, labels=[];
         for(const key of [...Object.keys(baseStyles),'transportation_name','building']) {
+          if(!detailed&&(key==='building'||key==='transportation_name')) continue;
           const features=layers[key];
           if(!features) continue;
           const path=paths[key]=new Path2D();
           const unit=512*factor/features.extent;
           for(let i=0;i<features.length;i++) {
             const f=features.feature(i);
+            if(key==='boundary'&&coords.z<6&&f.properties.admin_level>2) continue;
             if(key==='transportation'&&['rail','path'].includes(f.properties.class)) continue;
             for(const line of f.loadGeometry()) {
               if(key==='transportation_name') {
@@ -101,8 +265,8 @@ async function streets() {
             }
           }
         }
-        ctx.fillStyle='#eceeea';ctx.fillRect(0,0,512*factor,512*factor);
-        drawBase(ctx,paths,1.8);
+        ctx.fillStyle=detailed?'#eceeea':'#f0f1ef';ctx.fillRect(0,0,512*factor,512*factor);
+        drawBase(ctx,paths,detailed?1.8:coords.z<9?0.65:1);
         if(paths.building) {ctx.fillStyle='#dadeda';ctx.fill(paths.building);}
         ctx.textAlign='center';
         ctx.font='11px Arial';
@@ -115,7 +279,7 @@ async function streets() {
           ctx.strokeText(name,0,3);ctx.fillText(name,0,3);ctx.restore();
         }
         done(null,tile);
-      }).catch(error=>done(error,tile));
+      }).catch(error=>{if(!tile.removed) done(error,tile);});
     return tile;
   };
   return layer;
