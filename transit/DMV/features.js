@@ -62,7 +62,7 @@ function feedback() {
 let cached;
 async function timetable(key) {
   if(cached?.key===key) return cached.data;
-  const response=await fetch('times/'+key+'.bin?v=2&d='+network[key].date);
+  const response=await fetch('times/'+key+'.bin?v=3&d='+network[key].date);
   if(!response.ok) throw Error('Timetable '+response.status);
   const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
   const data=await new Response(stream).json();
@@ -145,6 +145,7 @@ async function showTimes(route,index) {
   try {
     const table=await timetable(route.key);
     if(token!==requestId) return;
+    if(table.estimatedFrom) $('lineName').textContent+=' · '+t('retainedTimes');
     const patterns=table.routes[route.id.slice(route.key.length+1)];
     date.min=calendarDay(table.first,1);
     date.max=calendarDay(table.first,28);

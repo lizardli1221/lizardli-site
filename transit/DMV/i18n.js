@@ -80,6 +80,7 @@ Object.assign(messages,{
   chooseTrip:["Choose stops & trip", "选站和班次", "정류장과 편 선택", "乗降場所と便を選択", "Elegir paradas y viaje"],
   onlyBoard:["Board only", "仅上车", "승차만", "乗車のみ", "Solo subida"],
   onlyExit:["Exit only", "仅下车", "하차만", "降車のみ", "Solo bajada"],
+  retainedTimes:['Saved schedule · Missing times estimated from distance and typical route speed','沿用上次时刻表，缺失时刻按距离和线路典型速度估算','저장된 시간표 · 누락 시각은 거리와 노선 속도로 추정','保存済み時刻表 · 欠落時刻は距離と通常の速度から推定','Horario guardado · Horas faltantes estimadas por distancia y velocidad habitual'],
   directory:['Route directory','线路目录','노선 목록','路線一覧','Directorio de líneas'],
 
   bikeOnly:["Bikes allowed, including conditional access", "可携带自行车，含有条件允许的线路", "조건부 포함 자전거 허용 노선", "条件付きも含む自転車持ち込み可の路線", "Bicicletas permitidas, incluso con condiciones"],
