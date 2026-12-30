@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DMV Transit · 华盛顿都会区公共交通</title>
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="map" aria-label="华盛顿都会区公共交通地图"></main>
+<aside>
+  <button id="handle" aria-label="展开或收起面板"></button>
+  <header><span class="mark"><i></i><i></i><i></i></span><strong>DMV Transit</strong><button id="info" aria-label="数据来源" title="数据来源"></button></header>
+  <div id="browse">
+    <label class="search"><span id="lens"></span><input type="search" id="search" placeholder="搜索线路、站名或运营商" aria-label="搜索线路、站名或运营商" autocomplete="off"></label>
+    <nav><button data-mode="all">全部</button><button data-mode="rail">地铁</button><button data-mode="train">通勤铁路</button><button data-mode="bus">公交</button></nav>
+    <div class="count"><b id="total"></b><select id="agency" aria-label="选择运营商"></select></div>
+    <div id="list" class="scroll">正在载入线路…</div>
+  </div>
+  <section id="details" hidden></section>
+</aside>
+<div id="top"><button id="layers" aria-pressed="false">显示全部线路</button><button id="share" title="分享地图" aria-label="分享地图"></button></div>
+<div id="tools"><button id="home" title="回到全图" aria-label="回到全图"></button><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button></div>
+<div id="note" role="status"></div>
+<dialog><div class="heading"><b>数据与覆盖范围</b><button id="close" aria-label="关闭">×</button></div><div id="sources"></div></dialog>
+<script src="leaflet.js"></script>
+<script src="base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

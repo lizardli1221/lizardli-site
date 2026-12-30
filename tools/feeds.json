@@ -1,0 +1,74 @@
+{
+  "rail": {
+    "name": "Metrorail",
+    "url": "https://files.mobilitydatabase.org/mdb-1847/latest.zip"
+  },
+  "marc": {
+    "name": "MARC",
+    "url": "https://feeds.mta.maryland.gov/gtfs/marc"
+  },
+  "vre": {
+    "name": "VRE",
+    "url": "https://gtfs.vre.org/containercdngtfsupload/google_transit.zip"
+  },
+  "bus": {
+    "name": "Metrobus",
+    "url": "https://files.mobilitydatabase.org/mdb-1846/latest.zip"
+  },
+  "rideon": {
+    "name": "Ride On",
+    "url": "https://www.montgomerycountymd.gov/DOT-Transit/Resources/Files/GTFS/RideOnGTFS.zip"
+  },
+  "thebus": {
+    "name": "TheBus",
+    "url": "https://files.mobilitydatabase.org/mdb-477/latest.zip"
+  },
+  "fairfax": {
+    "name": "Fairfax Connector",
+    "url": "https://www.fairfaxcounty.gov/connector/sites/connector/files/assets/connector_gtfs.zip"
+  },
+  "art": {
+    "name": "ART",
+    "url": "https://www.arlingtontransit.com/shared/content/gtfs/art/google_transit.zip"
+  },
+  "dash": {
+    "name": "DASH",
+    "url": "https://www.dashbus.com/google_transit.zip"
+  },
+  "cue": {
+    "name": "CUE",
+    "url": "https://www.fairfaxva.gov/files/assets/city/v/2/public-works/documents/schedules-and-maps/cue-gtfs.zip"
+  },
+  "commuter": {
+    "name": "MTA Commuter Bus",
+    "url": "https://feeds.mta.maryland.gov/gtfs/commuter-bus"
+  },
+  "loudoun": {
+    "name": "Loudoun County",
+    "url": "https://www.loudoun.gov/loudountransitgtfs"
+  },
+  "omni": {
+    "name": "OmniRide",
+    "url": "https://omniride.com/omniride/assets/File/google_transit.zip"
+  },
+  "frederick": {
+    "name": "Frederick TransIT",
+    "url": "https://passio3.com/frederick/passioTransit/gtfs/google_transit.zip"
+  },
+  "rta": {
+    "name": "RTA of Central Maryland",
+    "url": "https://data.trilliumtransit.com/gtfs/centralmarylandrta-md-us/centralmarylandrta-md-us.zip"
+  },
+  "vrt": {
+    "name": "Virginia Regional Transit",
+    "url": "https://data.trilliumtransit.com/gtfs/vatransit-va-us/vatransit-va-us.zip"
+  },
+  "vango": {
+    "name": "VanGO",
+    "url": "https://charlescounty.tripshot.com/v1/gtfs/feed/VanGO"
+  },
+  "calvert": {
+    "name": "Calvert County",
+    "url": "https://gis.calvertcountymd.gov/GTFS/Calvert_GTFS.zip"
+  }
+}
