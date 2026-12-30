@@ -70,5 +70,33 @@
   "calvert": {
     "name": "Calvert County",
     "url": "https://gis.calvertcountymd.gov/GTFS/Calvert_GTFS.zip"
+  },
+  "metro": {
+    "name": "Baltimore Metro SubwayLink",
+    "url": "https://feeds.mta.maryland.gov/gtfs/metro"
+  },
+  "light": {
+    "name": "Baltimore Light RailLink",
+    "url": "https://feeds.mta.maryland.gov/gtfs/light-rail"
+  },
+  "baltbus": {
+    "name": "BaltimoreLink",
+    "url": "https://feeds.mta.maryland.gov/gtfs/local-bus"
+  },
+  "ccc": {
+    "name": "Charm City Circulator",
+    "url": "https://passio3.com/charmcity/passioTransit/gtfs/google_transit.zip"
+  },
+  "towson": {
+    "name": "Towson Loop",
+    "url": "https://passio3.com/towson/passioTransit/gtfs/google_transit.zip"
+  },
+  "annapolis": {
+    "name": "Annapolis Transit",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/c307923d57ab4871aff79491b4a1bfd3/data"
+  },
+  "anne": {
+    "name": "Anne Arundel County Transit",
+    "url": "https://passio3.com/AnneC/passioTransit/gtfs/google_transit.zip"
   }
 }

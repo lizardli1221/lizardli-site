@@ -1,0 +1,96 @@
+'use strict';
+const languages = ['en', 'zh', 'ko', 'ja'];
+const preference = 'dmv-transit.language';
+let language = 'en';
+try {
+  const saved = localStorage.getItem(preference);
+  if (languages.includes(saved)) language = saved;
+} catch {
+  // Browsers may disable storage. The selector still works for this visit.
+}
+
+const messages = {
+  map: ['Washington, Baltimore & Annapolis transit map', '华盛顿、巴尔的摩和安纳波利斯公共交通地图', '워싱턴·볼티모어·아나폴리스 대중교통 지도', 'ワシントン・ボルチモア・アナポリスの公共交通マップ'],
+  panel: ['Expand or collapse panel','展开或收起面板','패널 펼치기 또는 접기','パネルを開閉'],
+  language: ['Language','语言','언어','言語'],
+  info: ['Data sources','数据来源','데이터 출처','データ提供元'],
+  search: ['Search routes, stops or agencies','搜索线路、站名或运营商','노선, 정류장, 운영사 검색','路線・駅・バス停・事業者を検索'],
+  all: ['All','全部','전체','すべて'],
+  rail: ['Metro & light rail','地铁和轻轨','지하철·경전철','地下鉄・ライトレール'],
+  train: ['Commuter rail','通勤铁路','통근열차','通勤鉄道'],
+  bus: ['Bus','公交','버스','バス'],
+  agency: ['Choose an agency','选择运营商','운영사 선택','事業者を選択'],
+  agencies: ['All agencies','所有运营商','모든 운영사','すべての事業者'],
+  city: ['Go to city','前往城市','도시 이동','都市に移動'],
+  washington: ['Washington, DC','华盛顿特区','워싱턴 DC','ワシントンDC'],
+  baltimore: ['Baltimore','巴尔的摩','볼티모어','ボルチモア'],
+  annapolis: ['Annapolis','安纳波利斯','아나폴리스','アナポリス'],
+  loading: ['Loading routes…','正在载入线路…','노선 불러오는 중…','路線を読み込み中…'],
+  layers: ['All routes','显示全部线路','모든 노선','全路線を表示'],
+  share: ['Share map','分享地图','지도 공유','地図を共有'],
+  home: ['Reset view','重置视图','지도 초기화','表示をリセット'],
+  plus: ['Zoom in','放大','확대','拡大'],
+  minus: ['Zoom out','缩小','축소','縮小'],
+  coverage: ['Data and coverage','数据与覆盖范围','데이터 및 서비스 지역','データと対象エリア'],
+  close: ['Close','关闭','닫기','閉じる'],
+  routeCount: ['{0} routes','{0} 条线路','노선 {0}개','{0} 路線'],
+  stopCount: ['{0} stops','{0} 站','정류장 {0}개','{0} 駅・停留所'],
+  stops: ['Stops','站点','정류장','駅・停留所'],
+  more: ['Refine your search to see more matches.','结果较多，请输入更完整的名称。','검색어를 더 구체적으로 입력하세요.','検索条件を絞り込んでください。'],
+  empty: ['No matches. Try another name or clear the filters.','没有匹配的线路或站点。试试其他名称或取消筛选。','검색 결과가 없습니다. 다른 이름으로 검색하거나 필터를 해제하세요.','該当する路線や駅がありません。別の名前を入力するか、絞り込みを解除してください。'],
+  backRoute: ['Back to route','返回线路','노선으로 돌아가기','路線に戻る'],
+  backList: ['Back to list','返回列表','목록으로 돌아가기','一覧に戻る'],
+  approx: ['Dashed lines connect stops','虚线为站点连线','점선은 정류장 간 직선','破線は停留所を結ぶ直線'],
+  pattern: ['Direction or branch','选择行驶方向或支线','방향 또는 지선 선택','方向・支線を選択'],
+  reverse: ['Reverse direction','切换方向','방향 전환','方向を切り替え'],
+  trip: ['To {0} · {1} · From {2}','往 {0} · {1} · 从 {2} 出发','{0} 방면 · {1} · {2} 출발','{0} 行き · {1} · {2} 発'],
+  serving: ['Routes at this stop','本站线路','이 정류장의 노선','この駅・停留所の路線'],
+  nearby: ['Transfers within 300 m','附近换乘 · 直线距离 300 米内','300m 이내 환승','300 m 以内の乗り換え'],
+  streetError: ['Street map unavailable. Showing the regional map.','街道底图暂时不可用，显示区域地图','상세 지도를 불러올 수 없어 광역 지도를 표시합니다.','詳細地図を読み込めないため広域地図を表示します。'],
+  changed: ['Service changed. Showing the main route.','班次已更新，显示该线路的主线','운행 정보가 변경되어 기본 노선을 표시합니다.','運行情報が変わったため主な経路を表示しています。'],
+  shown: ['Showing all routes','已显示全部线路','모든 노선 표시 중','全路線を表示中'],
+  zoomBus: ['Zoom in to see buses','放大地图可查看公交线路','확대하면 버스 노선이 표시됩니다','拡大するとバス路線が表示されます'],
+  copied: ['Map link copied','地图链接已复制','지도 링크가 복사되었습니다','地図のリンクをコピーしました'],
+  copy: ['Copy map link','复制地图链接','지도 링크 복사','地図のリンクをコピー'],
+  summary: [
+    'Washington, Baltimore and Annapolis · {0} routes and {1} stop records. Includes scheduled service over 28 days from each import date. Zoom in for bus stops.',
+    '华盛顿、巴尔的摩和安纳波利斯 · {0} 条线路，{1} 条站点记录。按各数据源导入日起 28 天内的计划班次汇总。放大地图可查看公交站点。',
+    '워싱턴·볼티모어·아나폴리스 · 노선 {0}개, 정류장 기록 {1}건. 각 자료를 불러온 날부터 28일간의 운행 계획을 표시합니다. 확대하면 버스 정류장이 보입니다.',
+    'ワシントン・ボルチモア・アナポリス · {0} 路線、駅・停留所の登録件数 {1} 件。各データの取得日から28日間の運行予定に基づいています。拡大するとバス停が表示されます。'
+  ],
+  data: [
+    'Dates below show the latest imports. WMATA and TheBus data come via Mobility Database. Dashed lines connect stops where paths are missing. Transfer distances are straight-line estimates. Check schedules with the operator.',
+    '下方列出各数据源的导入日期。WMATA 和 TheBus 数据经 Mobility Database 获取。缺少轨迹时以虚线连接站点。换乘距离按直线计算。当天班次请向运营商核对。',
+    '아래 날짜는 데이터 수집일입니다. WMATA와 TheBus 자료는 Mobility Database에서 제공합니다. 경로 정보가 없는 구간은 점선으로 연결하며 환승 거리는 직선 기준입니다. 시간표는 운영사에서 확인하세요.',
+    '下記の日付はデータ取得日です。WMATA と TheBus のデータは Mobility Database 経由です。経路情報がない区間は破線で結び、乗り換え距離は直線で計算しています。時刻表は各事業者にご確認ください。'
+  ],
+  stale: ['Previous data','沿用旧版','이전 자료','前回のデータ'],
+  warning: ['Some routes use previous data. See data sources.','部分线路沿用上次数据，详见数据来源','일부 노선은 이전 자료를 사용합니다. 데이터 출처를 확인하세요.','一部の路線は前回のデータを使用しています。提供元をご確認ください。'],
+  failed: ['Map unavailable. Check your connection and reload.','无法加载地图，请检查网络并刷新。','지도를 불러올 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.','地図を読み込めません。接続を確認して再読み込みしてください。'],
+  retry: ['Reload','重新载入','다시 시도','再読み込み'],
+  R: ['Red Line','红线','레드 라인','レッドライン'],
+  B: ['Blue Line','蓝线','블루 라인','ブルーライン'],
+  G: ['Green Line','绿线','그린 라인','グリーンライン'],
+  Y: ['Yellow Line','黄线','옐로 라인','イエローライン'],
+  O: ['Orange Line','橙线','오렌지 라인','オレンジライン'],
+  S: ['Silver Line','银线','실버 라인','シルバーライン']
+};
+function t(key,...args) {
+  if (language==='en' && args[0]===1) {
+    if (key==='routeCount') return '1 route';
+    if (key==='stopCount') return '1 stop';
+  }
+  return messages[key][languages.indexOf(language)].replace(/\{(\d+)\}/g,(_,i)=>args[i]);
+}
+function translatePage() {
+  document.documentElement.lang=language==='zh'?'zh-CN':language;
+  document.title='DMV Transit · '+t('map');
+  document.querySelectorAll('[data-text]').forEach(el=>el.textContent=t(el.dataset.text));
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    el.setAttribute('aria-label',t(el.dataset.label));
+    if(el.tagName==='BUTTON') el.title=t(el.dataset.label);
+  });
+  document.getElementById('search').placeholder=t('search');
+  document.getElementById('language').value=language;
+}
+translatePage();

@@ -16,10 +16,19 @@ const icons = {
 const icon = (name,size=19) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
 for (const id of ['lens','info','home','share','layers']) $(id).insertAdjacentHTML('afterbegin', icon(id));
 const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const normalize = s => s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
-const modes = {rail:'地铁',train:'通勤铁路',bus:'公交'};
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const modes = ['all','rail','train','bus'];
+const cities = {
+  washington: {center:[38.915,-77.043],zoom:11,feeds:[]},
+  baltimore: {center:[39.292,-76.613],zoom:12,feeds:['metro','light','baltbus','ccc','towson']},
+  annapolis: {center:[38.978,-76.507],zoom:13,feeds:['annapolis','anne']}
+};
+let city='washington';
 const colors = {rail:'#195ec9',marc:'#81469a',vre:'#20508c',bus:'#0083b6',rideon:'#188265',thebus:'#b44b58',fairfax:'#b35b16',art:'#60852f',dash:'#1365b4',cue:'#226c55',commuter:'#824584',loudoun:'#396387',omni:'#2d7479',frederick:'#aa5829',rta:'#507539',vrt:'#5853a3',vango:'#b24a46',calvert:'#247d67'};
-const lines = {R:'红线',B:'蓝线',G:'绿线',Y:'黄线',O:'橙线',S:'银线'};
+function routeTitle(r) {
+  if (r.key==='rail') return language==='en' ? t(r.code) : r.name+' Line · '+t(r.code);
+  return r.title;
+}
 const routes = [], stations = [], byId = new Map();
 let network, map, mode='all', agency='', full=false, selected=null, place=null, variant=0;
 let visible=[], query='', toastTimer, previousView;
@@ -35,7 +44,7 @@ function sheet(state='') {
 }
 function prepare() {
   for (const [key,feed] of Object.entries(network)) {
-    const type = key==='rail' ? 'rail' : ['marc','vre'].includes(key) ? 'train' : 'bus';
+    const type = ['rail','metro','light'].includes(key) ? 'rail' : ['marc','vre'].includes(key) ? 'train' : 'bus';
     for (const [id,[name,lat,lon]] of Object.entries(feed.stops)) {
       const point = {id:key+':'+id,name,ll:L.latLng(lat,lon),routes:new Set(),key,type,search:normalize(name)};
       byId.set('s'+point.id,point);
@@ -46,10 +55,14 @@ function prepare() {
       r.id=key+':'+r.id;
       r.type=type;
       r.operator=feed.name;
-      r.paint=type==='rail' ? '#'+r.color : colors[key];
-      r.title=type==='rail' ? r.name+' Line · '+lines[r.code] : r.name || r.code;
+      const useFeedColor=type==='rail'||!colors[key];
+      r.paint=useFeedColor&&/^[0-9a-f]{6}$/i.test(r.color) ? '#'+r.color : colors[key]||'#206799';
+      r.title=r.name||r.code;
+      if(key==='rail') r.title=r.name+' Line';
+      if(key==='metro'||key==='light') r.title=feed.name;
+      if(r.code.startsWith('CityLink ')) r.title=r.code+' · '+r.name;
       if (key==='marc') r.title=r.name.split(' - ')[0].toLowerCase().replace(/^./,s=>s.toUpperCase())+' Line';
-      r.search=normalize([r.operator,r.code,r.name,r.title,key==='rail'||key==='bus'?'WMATA':''].join(' '));
+      r.search=normalize([r.operator,r.code,r.name,r.title,key==='rail'?messages[r.code].join(' '):'',key==='rail'||key==='bus'?'WMATA':''].join(' '));
       for (const v of r.variants) {
         v.stops=v.stops.map(id=>byId.get('s'+key+':'+id));
         for (const stop of v.stops) stop.routes.add(r);
@@ -71,13 +84,17 @@ function prepare() {
 }
 function badge(r) {
   const round=r.type==='rail';
-  const code=r.type==='train'?r.operator:r.code.length>8?'BUS':r.code;
-  return `<span class="badge ${round?'round':''}" style="--color:${r.paint};color:${r.code==='Y'||r.code==='S'?'#14283b':'white'}">${escapeText(code)}</span>`;
+  const railCode={metro:'M',light:'LR'};
+  const short=r.code.replace(/^CityLink /,'').replace(/ Route$/,'');
+  const code=railCode[r.key]||(r.type==='train'?r.operator:short.length>8?t('bus'):short);
+  const [red,green,blue]=r.paint.slice(1).match(/../g).map(hex=>parseInt(hex,16));
+  const light=red*0.299+green*0.587+blue*0.114>151;
+  return `<span class="badge ${round?'round':''}" style="--color:${r.paint};color:${light?'#14283b':'white'}">${escapeText(code)}</span>`;
 }
 function routeRow(r,transfer=false) {
   const v=r.variants[0];
-  const subtitle=r.type==='bus'?r.operator+' · '+v.stops.length+' 站':v.start+' ↔ '+v.end;
-  return `<button class="row route ${transfer?'transfer':''}" data-route="${routes.indexOf(r)}">${badge(r)}<span><b>${escapeText(r.title)}</b><small>${escapeText(subtitle)}</small></span>${icon('next',16)}</button>`;
+  const subtitle=r.type==='bus'?r.operator+' · '+t('stopCount',v.stops.length):v.start+' ↔ '+v.end;
+  return `<button class="row route ${transfer?'transfer':''}" data-route="${routes.indexOf(r)}">${badge(r)}<span><b>${escapeText(routeTitle(r))}</b><small>${escapeText(subtitle)}</small></span>${icon('next',16)}</button>`;
 }
 function heading(text,n,type) {
   return `<h3>${icon(type==='bus'?'bus':type==='station'?'pin':'rail',16)}${escapeText(text)}<small>${n}</small></h3>`;
@@ -92,21 +109,25 @@ function listRoutes() {
     const found=stations.filter(s=>s.search.includes(query)&&[...s.routes].some(r=>set.has(r)));
     found.sort((a,b)=>a.search.indexOf(query)-b.search.indexOf(query));
     matches.sort((a,b)=>Number(normalize(b.code)===query)-Number(normalize(a.code)===query));
-    $('total').textContent=matches.length+' 条线路 · '+found.length+' 站';
+    $('total').textContent=t('routeCount',matches.length)+' · '+t('stopCount',found.length);
     html=matches.slice(0,60).map(r=>routeRow(r)).join('');
-    if(found.length) html+=heading('站点',found.length,'station');
+    if(found.length) html+=heading(t('stops'),found.length,'station');
     for(const s of found.slice(0,80)) {
-      html+=`<button class="row station" data-point="${stations.indexOf(s)}">${icon('pin')}<span><b>${escapeText(s.name)}</b><small>${escapeText(network[s.key].name)} · ${s.routes.size} 条线路</small></span>${icon('next',16)}</button>`;
+      html+=`<button class="row station" data-point="${stations.indexOf(s)}">${icon('pin')}<span><b>${escapeText(s.name)}</b><small>${escapeText(network[s.key].name)} · ${t('routeCount',s.routes.size)}</small></span>${icon('next',16)}</button>`;
     }
-    if(matches.length>60||found.length>80) html+='<p class="empty">结果较多，请输入更完整的名称。</p>';
+    if(matches.length>60||found.length>80) html+=`<p class="empty">${t('more')}</p>`;
   } else {
-    $('total').textContent=visible.length+' 条线路';
-    for(const [key,feed] of Object.entries(network)) {
+    $('total').textContent=t('routeCount',visible.length);
+    const priority=cities[city].feeds;
+    const ordered=[...priority,...Object.keys(network).filter(k=>!priority.includes(k))];
+    for(const key of ordered) {
+      const feed=network[key];
+      if(!feed) continue;
       const group=visible.filter(r=>r.key===key);
       if(group.length) html+=heading(feed.name,group.length,group[0].type)+group.map(r=>routeRow(r)).join('');
     }
   }
-  $('list').innerHTML=html||'<p class="empty">没有匹配的线路或站点。试试其他名称或取消筛选。</p>';
+  $('list').innerHTML=html||`<p class="empty">${t('empty')}</p>`;
   $('list').scrollTop=0;
 }
 function filters() {
@@ -114,7 +135,7 @@ function filters() {
     b.classList.toggle('active',b.dataset.mode===mode);
     b.setAttribute('aria-pressed',b.dataset.mode===mode);
   }
-  $('agency').replaceChildren(new Option('所有运营商',''));
+  $('agency').replaceChildren(new Option(t('agencies'),''));
   for(const [key,f] of Object.entries(network)) {
     if(routes.some(r=>r.key===key&&(mode==='all'||r.type===mode))) $('agency').add(new Option(f.name,key));
   }
@@ -124,7 +145,7 @@ function filters() {
 function details(html) {
   $('browse').hidden=true;
   $('details').hidden=false;
-  $('details').innerHTML='<button id="back">'+icon('back',16)+(place&&selected?'返回线路':'返回列表')+'</button>'+html;
+  $('details').innerHTML='<button id="back">'+icon('back',16)+(place&&selected?t('backRoute'):t('backList'))+'</button>'+html;
   $('back').onclick=back;
 }
 function openRoute(r,index=0,fit=true) {
@@ -134,10 +155,10 @@ function openRoute(r,index=0,fit=true) {
   variant=r.variants[index]?index:0;
   const v=r.variants[variant];
   sheet();
-  details(`<div class="summary">${badge(r)}<div><h2>${escapeText(r.title)}</h2><div class="muted">${r.operator} · ${v.stops.length} 站${v.encoded?'':' · 虚线为站点连线'}</div></div></div>
-    <div class="direction"><select id="pattern" aria-label="选择行驶方向或支线"></select><button id="reverse" aria-label="切换方向" title="切换方向">${icon('reverse')}</button></div>
+  details(`<div class="summary">${badge(r)}<div><h2>${escapeText(routeTitle(r))}</h2><div class="muted">${r.operator} · ${t('stopCount',v.stops.length)}${v.encoded?'':' · '+t('approx')}</div></div></div>
+    <div class="direction"><select id="pattern" aria-label="${t('pattern')}"></select><button id="reverse" aria-label="${t('reverse')}" title="${t('reverse')}">${icon('reverse')}</button></div>
     <div class="scroll" style="--color:${r.paint}">${v.stops.map((s,i)=>`<button class="stop" data-stop="${i}">${escapeText(s.name)}</button>`).join('')}</div>`);
-  r.variants.forEach((p,i)=>$('pattern').add(new Option('往 '+p.end+' · '+p.stops.length+' 站 · '+p.start+' 发车 ('+(i+1)+')',i)));
+  r.variants.forEach((p,i)=>$('pattern').add(new Option(t('trip',p.end,t('stopCount',p.stops.length),p.start)+' ('+(i+1)+')',i)));
   $('pattern').value=variant;
   $('pattern').onchange=e=>openRoute(r,Number(e.target.value));
   const opposite=r.variants.filter(p=>p.dir!==v.dir);
@@ -162,9 +183,9 @@ function openStop(s,center=true) {
       if(!s.routes.has(r)&&(!nearby.has(r)||distance<nearby.get(r).distance)) nearby.set(r,{distance,other});
     }
   }
-  let html=`<div class="summary">${icon('pin',24)}<div><h2>${escapeText(s.name)}</h2><div class="muted">${network[s.key].name}</div></div></div><div class="scroll">${heading('本站线路',s.routes.size,s.type)}`;
+  let html=`<div class="summary">${icon('pin',24)}<div><h2>${escapeText(s.name)}</h2><div class="muted">${network[s.key].name}</div></div></div><div class="scroll">${heading(t('serving'),s.routes.size,s.type)}`;
   for(const r of s.routes) html+=routeRow(r,true);
-  if(nearby.size) html+=heading('附近换乘 · 直线距离 300 米内',nearby.size,'station');
+  if(nearby.size) html+=heading(t('nearby'),nearby.size,'station');
   for(const [r,{distance,other}] of [...nearby].sort((a,b)=>a[1].distance-b[1].distance)) {
     html+=`<button class="row" data-point="${stations.indexOf(other)}">${badge(r)}<span><b>${escapeText(other.name)}</b><small>${r.operator} · ${Math.round(distance)} m</small></span>${icon('next',16)}</button>`;
   }
@@ -287,7 +308,8 @@ function draw() {
   const active=place?[...place.routes]:selected?[selected]:visible;
   const focus=selected||place;
   const showBus=full||agency||mode==='bus'||z>=13||focus;
-  const ordered=active.filter(r=>r.type!=='bus'||showBus).reverse();
+  const localBus=city==='baltimore'&&z>=12;
+  const ordered=active.filter(r=>r.type!=='bus'||showBus||(localBus&&cities.baltimore.feeds.includes(r.key))).reverse();
   for(const r of ordered) {
     const metro=r.type==='rail', bus=r.type==='bus';
     const variants=place?r.variants.filter(v=>v.stops.includes(place)):selected?[r.variants[variant]]:r.variants;
@@ -382,6 +404,7 @@ function hit({x,y}) {
 function saveView() {
   const center=map.getCenter();
   const params=new URLSearchParams({view:[center.lat.toFixed(5),center.lng.toFixed(5),map.getZoom()].join(','),mode});
+  if(city!=='washington') params.set('city',city);
   if(agency) params.set('agency',agency);
   if(full) params.set('all','1');
   if(selected) {params.set('route',selected.id);params.set('v',selected.variants[variant].token);}
@@ -389,7 +412,8 @@ function saveView() {
   history.replaceState(null,'','#'+params);
 }
 function home() {
-  map.setView([38.915,-77.043],mobile.matches?10:11,{animate:false});
+  const {center,zoom}=cities[city];
+  map.setView(center,zoom-(mobile.matches&&city==='washington'?1:0),{animate:false});
 }
 function start(data,region) {
   network=data;
@@ -405,17 +429,19 @@ function start(data,region) {
     loading=true;
     streets().then(layer=>layer.addTo(map)).catch(()=>{
       loading=false;
-      notify('街道底图暂时不可用，显示区域地图');
+      notify(t('streetError'));
     });
   }
   map.on('zoomend',loadStreets);
   canvas.style.pointerEvents='none';
   map.getPanes().overlayPane.appendChild(canvas);
+  if(Object.hasOwn(cities,hash.get('city'))) city=hash.get('city');
+  $('city').value=city;
   home();
   previousView=view();
   const [lat,lon,z]=(hash.get('view')||'').split(',').map(Number);
   if(Math.abs(lat)<85&&Math.abs(lon)<=180&&Number.isInteger(z)) map.setView([lat,lon],z);
-  if(Object.hasOwn(modes,hash.get('mode'))) mode=hash.get('mode');
+  if(modes.includes(hash.get('mode'))) mode=hash.get('mode');
   if(Object.hasOwn(network,hash.get('agency'))) agency=hash.get('agency');
   full=hash.has('all');
   $('layers').setAttribute('aria-pressed',full);
@@ -424,7 +450,7 @@ function start(data,region) {
   const stop=byId.get('s'+hash.get('stop'));
   if(route) {
     const index=route.variants.findIndex(v=>v.token===hash.get('v'));
-    if(index<0) notify('班次已更新，显示该线路的主线');
+    if(index<0) notify(t('changed'));
     openRoute(route,index,false);
   }
   if(stop) openStop(stop,false);
@@ -439,6 +465,12 @@ function start(data,region) {
   map.on('mousemove',e=>{if(!mobile.matches) $('map').style.cursor=hit(e.containerPoint)?'pointer':'';});
   $('plus').onclick=()=>map.zoomIn();
   $('minus').onclick=()=>map.zoomOut();
+  $('city').onchange=()=>{
+    city=$('city').value;
+    mode='all';
+    agency='';
+    $('home').click();
+  };
   $('home').onclick=()=>{
     place=null;selected=null;previousView=null;
     back();home();
@@ -448,39 +480,82 @@ function start(data,region) {
     $('layers').setAttribute('aria-pressed',full);
     if(full) {mode='all';agency='';selected=place=null;back();}
     draw();
-    notify(full?'已显示全部线路':'放大地图可查看公交线路');
+    notify(t(full?'shown':'zoomBus'));
   };
   $('share').onclick=async()=>{
     saveView();
     try {
       await navigator.clipboard.writeText(location.href);
-      notify(location.protocol==='file:'?'已复制本地视图地址':'地图链接已复制');
-    } catch {window.prompt('复制地图链接',location.href);}
+      notify(t('copied'));
+    } catch {window.prompt(t('copy'),location.href);}
   };
   $('handle').onclick=()=>sheet(document.body.className==='expanded'?'compact':'expanded');
   $('search').onfocus=()=>sheet('expanded');
   $('search').oninput=listRoutes;
   $('search').onkeydown=e=>{if(e.key==='Enter') $('list').querySelector('button')?.click();};
-  $('agency').onchange=e=>{agency=e.target.value;listRoutes();draw();};
+  $('agency').onchange=e=>{
+    agency=e.target.value;
+    const region=Object.keys(cities).find(k=>cities[k].feeds.includes(agency));
+    if(region) {
+      city=region;
+      $('city').value=city;
+    }
+    listRoutes();
+    if(agency) {
+      const points=stations.filter(s=>s.key===agency).map(s=>s.ll);
+      map.fitBounds(points,{padding:[32,48],maxZoom:15,animate:false});
+    }
+    draw();
+  };
   $('info').onclick=()=>$('sources').parentElement.showModal();
   $('close').onclick=()=>$('sources').parentElement.close();
-  $('sources').innerHTML=`<p>华盛顿都会区 · ${routes.length} 条线路，${stations.length.toLocaleString()} 条站点记录。按快照日起 28 天内的计划班次汇总，包含部分跨区线路。放大至街区可查看公交站点。</p><p>以下日期为各数据源的导入日期。WMATA 和 TheBus 数据经 Mobility Database 获取。虚线代表缺少道路轨迹的站点连线。换乘距离按直线计算。仅供线路查询，请向运营商核对当天班次。</p>`+
-    Object.values(network).map(f=>`<a target="_blank" rel="noopener" href="${f.url}">${f.name} ↗ <small>${f.stale?'沿用旧版 ':''}${f.date}</small></a>`).join('');
+  updateSources();
   if(Object.values(network).some(f=>f.stale)) {
     $('info').style.color='#ba5312';
-    notify('部分线路沿用上次数据，详见数据来源');
+    notify(t('warning'));
   }
   draw();
 }
+function updateSources() {
+  const summary=t('summary',routes.length,stations.length.toLocaleString(language));
+  $('sources').innerHTML=`<p>${summary}</p><p>${t('data')}</p>`+
+    Object.values(network).map(f=>`<a target="_blank" rel="noopener" href="${f.url}">${escapeText(f.name)} ↗ <small>${f.stale?t('stale')+' ':''}${f.date}</small></a>`).join('');
+}
+
+$('language').onchange=()=>{
+  language=$('language').value;
+  try {localStorage.setItem(preference,language);} catch { /* Storage disabled. */ }
+  translatePage();
+  $('note').textContent='';
+  if(!map) {
+    if($('retry')) showFailure();
+    return;
+  }
+  const state=document.body.className;
+  const scroll=document.querySelector('#details .scroll')?.scrollTop||0;
+  const listScroll=$('list').scrollTop;
+  filters();
+  $('list').scrollTop=listScroll;
+  if(place) openStop(place,false);
+  else if(selected) openRoute(selected,variant,false);
+  sheet(state);
+  const detail=document.querySelector('#details .scroll');
+  if(detail) detail.scrollTop=scroll;
+  updateSources();
+  draw();
+};
+function showFailure() {
+  $('list').innerHTML=`<p class="empty">${t('failed')}</p><button class="row" id="retry">${t('retry')}</button>`;
+  $('retry').onclick=()=>location.reload();
+}
 async function init() {
   try {
-    const data=window.transitData||await fetch('network.json').then(r=>r.json());
+    const data=window.transitData||await fetch('network.json?v=2').then(r=>r.json());
     const region=window.regionData||await fetch('region.json').then(r=>r.json());
     start(data,region);
   } catch(error) {
     console.error(error);
-    $('list').innerHTML='<p class="empty">无法加载地图，请检查网络并刷新。</p><button class="row" id="retry">重新载入</button>';
-    $('retry').onclick=()=>location.reload();
+    showFailure();
   }
 }
 init();

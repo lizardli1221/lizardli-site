@@ -91,6 +91,9 @@ def build(key, archive):
     for row in rows(archive, 'routes'):
         rid = row['route_id']
         name = row.get('route_long_name') or ''
+        # Annapolis includes Go Time call-in trips alongside its fixed routes.
+        if key == 'annapolis' and 'call-in' in name.lower():
+            continue
         if key == 'vrt' and not name.startswith(('Circuit Rider','Purcellville')):
             continue
         variants = []
