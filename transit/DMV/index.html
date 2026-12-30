@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DMV Transit · Washington, Baltimore &amp; Annapolis</title>
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="map" data-label="map"></main>
@@ -15,6 +15,7 @@
     <span class="mark"><i></i><i></i><i></i></span><strong>DMV Transit</strong>
     <select id="language" data-label="language">
       <option value="en" lang="en">English</option>
+      <option value="es" lang="es">Español</option>
       <option value="zh" lang="zh-CN">中文</option>
       <option value="ko" lang="ko">한국어</option>
       <option value="ja" lang="ja">日本語</option>
@@ -34,19 +35,18 @@
   </div>
   <section id="details" hidden></section>
 </aside>
-<select id="city" data-label="city">
-  <option value="" data-text="city" disabled></option>
-  <option value="washington" data-text="washington"></option>
-  <option value="baltimore" data-text="baltimore"></option>
-  <option value="annapolis" data-text="annapolis"></option>
-</select>
 <div id="top"><button id="layers" aria-pressed="false" data-label="layers"><span data-text="layers"></span></button><button id="share" data-label="share"></button></div>
 <div id="tools"><button id="home" data-label="home"></button><button id="plus" data-label="plus">+</button><button id="minus" data-label="minus">−</button></div>
 <div id="note" role="status"></div>
 <dialog><div class="heading"><b data-text="coverage"></b><button id="close" data-label="close">×</button></div><div id="sources"></div></dialog>
+<dialog id="policy" aria-labelledby="policy-title">
+  <div class="heading"><b id="policy-title" data-text="riderTitle"></b><button id="dismiss" data-label="close">×</button></div>
+  <div id="terms"></div>
+</dialog>
 <script src="leaflet.js"></script>
 <script src="base.js"></script>
-<script src="i18n.js"></script>
-<script src="app.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
+<script src="rider.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

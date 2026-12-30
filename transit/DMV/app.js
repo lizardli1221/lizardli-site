@@ -18,12 +18,6 @@ for (const id of ['lens','info','home','share','layers']) $(id).insertAdjacentHT
 const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const modes = ['all','rail','train','bus'];
-const cities = {
-  washington: {center:[38.915,-77.043],zoom:11,feeds:[]},
-  baltimore: {center:[39.292,-76.613],zoom:12,feeds:['metro','light','baltbus','ccc','towson']},
-  annapolis: {center:[38.978,-76.507],zoom:13,feeds:['annapolis','anne']}
-};
-let city='washington';
 const colors = {rail:'#195ec9',marc:'#81469a',vre:'#20508c',bus:'#0083b6',rideon:'#188265',thebus:'#b44b58',fairfax:'#b35b16',art:'#60852f',dash:'#1365b4',cue:'#226c55',commuter:'#824584',loudoun:'#396387',omni:'#2d7479',frederick:'#aa5829',rta:'#507539',vrt:'#5853a3',vango:'#b24a46',calvert:'#247d67'};
 function routeTitle(r) {
   if (r.key==='rail') return language==='en' ? t(r.code) : r.name+' Line · '+t(r.code);
@@ -118,11 +112,7 @@ function listRoutes() {
     if(matches.length>60||found.length>80) html+=`<p class="empty">${t('more')}</p>`;
   } else {
     $('total').textContent=t('routeCount',visible.length);
-    const priority=cities[city].feeds;
-    const ordered=[...priority,...Object.keys(network).filter(k=>!priority.includes(k))];
-    for(const key of ordered) {
-      const feed=network[key];
-      if(!feed) continue;
+    for(const [key,feed] of Object.entries(network)) {
       const group=visible.filter(r=>r.key===key);
       if(group.length) html+=heading(feed.name,group.length,group[0].type)+group.map(r=>routeRow(r)).join('');
     }
@@ -156,8 +146,10 @@ function openRoute(r,index=0,fit=true) {
   const v=r.variants[variant];
   sheet();
   details(`<div class="summary">${badge(r)}<div><h2>${escapeText(routeTitle(r))}</h2><div class="muted">${r.operator} · ${t('stopCount',v.stops.length)}${v.encoded?'':' · '+t('approx')}</div></div></div>
+    ${riderRow(r)}
     <div class="direction"><select id="pattern" aria-label="${t('pattern')}"></select><button id="reverse" aria-label="${t('reverse')}" title="${t('reverse')}">${icon('reverse')}</button></div>
     <div class="scroll" style="--color:${r.paint}">${v.stops.map((s,i)=>`<button class="stop" data-stop="${i}">${escapeText(s.name)}</button>`).join('')}</div>`);
+  $('rider').onclick=()=>showPolicy(r);
   r.variants.forEach((p,i)=>$('pattern').add(new Option(t('trip',p.end,t('stopCount',p.stops.length),p.start)+' ('+(i+1)+')',i)));
   $('pattern').value=variant;
   $('pattern').onchange=e=>openRoute(r,Number(e.target.value));
@@ -308,8 +300,8 @@ function draw() {
   const active=place?[...place.routes]:selected?[selected]:visible;
   const focus=selected||place;
   const showBus=full||agency||mode==='bus'||z>=13||focus;
-  const localBus=city==='baltimore'&&z>=12;
-  const ordered=active.filter(r=>r.type!=='bus'||showBus||(localBus&&cities.baltimore.feeds.includes(r.key))).reverse();
+  const ordered=active.filter(r=>r.type!=='bus'||showBus||
+    (z>=12&&['baltbus','ccc','towson'].includes(r.key))).reverse();
   for(const r of ordered) {
     const metro=r.type==='rail', bus=r.type==='bus';
     const variants=place?r.variants.filter(v=>v.stops.includes(place)):selected?[r.variants[variant]]:r.variants;
@@ -404,7 +396,6 @@ function hit({x,y}) {
 function saveView() {
   const center=map.getCenter();
   const params=new URLSearchParams({view:[center.lat.toFixed(5),center.lng.toFixed(5),map.getZoom()].join(','),mode});
-  if(city!=='washington') params.set('city',city);
   if(agency) params.set('agency',agency);
   if(full) params.set('all','1');
   if(selected) {params.set('route',selected.id);params.set('v',selected.variants[variant].token);}
@@ -412,8 +403,7 @@ function saveView() {
   history.replaceState(null,'','#'+params);
 }
 function home() {
-  const {center,zoom}=cities[city];
-  map.setView(center,zoom-(mobile.matches&&city==='washington'?1:0),{animate:false});
+  map.setView([38.915,-77.043],mobile.matches?10:11,{animate:false});
 }
 function start(data,region) {
   network=data;
@@ -435,8 +425,6 @@ function start(data,region) {
   map.on('zoomend',loadStreets);
   canvas.style.pointerEvents='none';
   map.getPanes().overlayPane.appendChild(canvas);
-  if(Object.hasOwn(cities,hash.get('city'))) city=hash.get('city');
-  $('city').value=city;
   home();
   previousView=view();
   const [lat,lon,z]=(hash.get('view')||'').split(',').map(Number);
@@ -465,12 +453,6 @@ function start(data,region) {
   map.on('mousemove',e=>{if(!mobile.matches) $('map').style.cursor=hit(e.containerPoint)?'pointer':'';});
   $('plus').onclick=()=>map.zoomIn();
   $('minus').onclick=()=>map.zoomOut();
-  $('city').onchange=()=>{
-    city=$('city').value;
-    mode='all';
-    agency='';
-    $('home').click();
-  };
   $('home').onclick=()=>{
     place=null;selected=null;previousView=null;
     back();home();
@@ -495,11 +477,6 @@ function start(data,region) {
   $('search').onkeydown=e=>{if(e.key==='Enter') $('list').querySelector('button')?.click();};
   $('agency').onchange=e=>{
     agency=e.target.value;
-    const region=Object.keys(cities).find(k=>cities[k].feeds.includes(agency));
-    if(region) {
-      city=region;
-      $('city').value=city;
-    }
     listRoutes();
     if(agency) {
       const points=stations.filter(s=>s.key===agency).map(s=>s.ll);
