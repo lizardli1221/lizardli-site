@@ -56,7 +56,6 @@ h3 small {margin-left:auto;font-weight:500;font-size:12px}
 .summary {display:flex;align-items:center;gap:12px;padding:0 20px 15px}
 h2 {font-size:19px;line-height:1.3;margin:0;overflow-wrap:anywhere}
 .direction {display:flex;align-items:center;gap:8px;margin:0 20px 15px}
-.direction select {min-width:0;flex:1;max-width:100%;background:#f3f6fa;border-radius:9px;padding:10px;color:var(--ink)}
 #reverse {padding:10px;color:var(--blue);background:#edf4ff;border-radius:9px}
 .stop {position:relative;width:100%;text-align:left;justify-content:flex-start;padding:13px 22px;gap:14px}
 .stop:before {content:"";border:3px solid var(--color);background:white;border-radius:50%;width:8px;height:8px;flex:none;z-index:1}
@@ -150,7 +149,7 @@ nav button:nth-child(2),nav button:nth-child(3) {flex:1.6}
 #bikes[aria-pressed=true] {background:#107151;color:white;box-shadow:inset 0 0 0 1px #07583e}
 #agency {max-width:52%;min-width:0}
 .count {padding-block:9px}
-.routeActions,.resources,#stats {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.routeActions,.resources {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .routeActions {margin:0 20px 10px}
 .routeActions #back {margin:0}
 #times,#draft {background:#195ec9;color:#fff;border-radius:9px;padding:8px 13px;font-weight:600}
@@ -158,15 +157,12 @@ nav button:nth-child(2),nav button:nth-child(3) {flex:1.6}
 #draft {width:100%;padding:12px}
 .resources {margin-top:14px;flex-wrap:wrap}
 .resources a,#report {color:var(--blue);font-weight:600;text-decoration:none}
-#stats {font-size:12px;color:var(--muted);flex-wrap:wrap}
 [data-close] {font-size:24px;width:32px;height:32px;border-radius:50%}
 #comment {display:block;width:100%;padding:12px;margin-top:8px;border:1px solid #bbc6d4;border-radius:10px;font:inherit;resize:vertical}
 #clock {width:min(510px,94vw);max-height:90dvh}
 #clock label {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-weight:500;font-size:13px}
 #clock select,#day {background:#f2f6fb;border-radius:8px;padding:10px 6px;width:68%;max-width:68%;min-width:0;flex:none;color:var(--blue)}
 #runs {max-height:36dvh;overflow:auto;position:relative;color:#47586d;overscroll-behavior:contain}
-#runs div {display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:11px 6px}
-#runs b {font-variant-numeric:tabular-nums;min-width:55px}
 #runs strong {margin-left:auto;font-size:12px}
 #runs .upcoming {background:#e8f1ff;color:#134fa9;border-radius:7px}
 @media(max-width:760px){
@@ -184,4 +180,53 @@ nav button:nth-child(2),nav button:nth-child(3) {flex:1.6}
  #tools {left:8px;right:auto;top:12px;bottom:auto;flex-direction:row;gap:4px}
  #browse {overflow:auto}
  #list {flex:none}
+}
+#pattern {text-align:left;flex:1;min-width:0;justify-content:space-between;background:#f2f6fb;padding:8px 11px;border-radius:10px;color:var(--blue)}
+#pattern span {min-width:0}
+#pattern small {display:block;font-size:11px;font-weight:600}
+#pattern b {font-size:13px;color:var(--ink);display:block;line-height:1.32;overflow-wrap:anywhere}
+.stop time {margin-left:auto;font-weight:650;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+#clock {width:min(560px,96vw);padding:20px 22px;max-height:94dvh}
+#clock[open] {display:flex;flex-direction:column;overflow:auto}
+#lineName {margin:2px 0 14px;font-weight:600;color:#435971}
+.journey {background:#f2f6fb;border-radius:13px}
+#clock .journey label {position:relative;margin:0;padding:5px 8px 5px 28px}
+.journey label+label {border-top:1px solid #fff}
+.journey label:before {content:'';position:absolute;left:12px;border:2px solid var(--blue);width:6px;height:6px;border-radius:50%}
+.journey label+label:before {background:var(--blue)}
+.journey label:first-child:after {content:'';position:absolute;top:calc(50% + 6px);height:calc(100% - 11px);left:16px;border-left:2px dotted #91acd4}
+#clock .journey select {width:75%;max-width:75%;font-weight:600;padding:8px 0}
+.dateRow {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;color:#536479;font-size:12px}
+#clock .dateRow label {margin:4px 0}
+#clock #day {max-width:none;width:auto;padding:6px;font-size:14px}
+#clock .muted {margin:6px 0 10px;font-size:12px}
+#runs {min-height:115px;max-height:52dvh;flex:1 1 auto;font-variant-numeric:tabular-nums}
+#runs summary {display:flex;align-items:center;gap:7px;cursor:pointer;padding:11px;border-top:1px solid var(--line);color:var(--ink)}
+#runs summary::-webkit-details-marker {display:none}
+#runs summary b {font-size:16px;letter-spacing:.1px}
+#runs summary small {display:block;font-size:12px;margin-top:3px;color:#51677c}
+#runs strong {white-space:nowrap}
+#runs summary span {flex:1}
+#runs details[open] summary svg {transform:rotate(90deg)}
+#runs details[open] summary {background:#e7f0ff;border-radius:8px}
+.timeline {padding:4px 6px 12px}
+.timeline button {font-weight:600;color:var(--blue);padding:8px;width:100%;background:#f2f6fb;border-radius:8px}
+.timeline div {display:grid;grid-template-columns:minmax(0,1fr) 68px 68px;align-items:center;font-size:13px;text-align:right;padding:9px 2px;position:relative}
+.timeline div span:first-child {text-align:left;padding-left:20px;overflow-wrap:anywhere}
+.timeline .columns {font-size:11px;color:#60788c}
+.timeline div:not(.columns):before {content:'';position:absolute;border-left:3px solid var(--lineColor);left:7px;top:0;bottom:0}
+.timeline .columns+div:before {top:50%}
+.timeline div:last-child:before {bottom:50%}
+.timeline div:not(.columns):after {content:'';position:absolute;left:3px;background:white;border:2px solid var(--lineColor);border-radius:50%;width:7px;height:7px}
+.timeline .endpoint {font-weight:700;color:var(--blue);background:#f1f6ff}
+.timeline .outside {color:#6a7887}
+.timeline small {display:block;color:#8e5100}
+@media(max-width:760px){
+ #clock {padding:14px;width:96vw;max-width:96vw}
+ #clock .journey label {padding-left:26px}
+ #clock .journey select {font-size:14px}
+ #clock .dateRow span {font-size:11px}
+ .timeline {padding-inline:1px}
+ #runs summary {padding:10px 6px}
+ body:not(.compact):not(.expanded):has(#rider) {--sheet:max(48dvh,min(420px,72dvh))}
 }

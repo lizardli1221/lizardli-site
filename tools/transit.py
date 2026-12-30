@@ -54,8 +54,30 @@ def seconds(value):
     return 3600*h + 60*m + s
 
 
-def departures(times, intervals):
-    # Negative minutes encode estimates as -(minute+1). Never invent blank times.
+def interpolate(times):
+    # Fill only gaps bounded by two published times. Use along-route distance
+    # where available, otherwise space the estimates by stop sequence.
+    prev = None
+    for i, row in enumerate(times):
+        arrive = row[5] if row[5] is not None else row[2]
+        if arrive is None:
+            continue
+        if prev is not None and i > prev + 1:
+            origin = times[prev][2]
+            left, right = times[prev][7], row[7]
+            for j in range(prev+1, i):
+                distance = times[j][7]
+                fraction = (j-prev)/(i-prev)
+                if None not in (left, distance, right) and left < distance < right:
+                    fraction = (distance-left)/(right-left)
+                estimate = round(origin + fraction*(arrive-origin))
+                times[j][2] = times[j][5] = estimate
+                times[j][4] = True
+        prev = i
+
+
+def trip_times(times, intervals):
+    # Keep departure and arrival separate. Encode estimates as -(minute+1).
     start = times[0][2]
     if start is None:
         return
@@ -66,15 +88,22 @@ def departures(times, intervals):
         else:
             starts = [start]
         for origin in starts:
-            values = []
-            for _, _, value, pickup, approx in times:
-                if value is None or not pickup:
-                    values.append(None)
-                    continue
+            values, arrivals, restrictions = [], {}, {}
+            def encode_time(value, estimated):
+                if value is None:
+                    return None
                 minute = (value + origin - start) // 60
+                return -1-minute if estimated else minute
+            for i, (_, _, departure, pickup, approx, arrival, drop, _) in enumerate(times):
                 estimated = approx or (interval and interval.get('exact_times') != '1')
-                values.append(-1-minute if estimated else minute)
-            yield values
+                value = encode_time(departure, estimated)
+                values.append(value)
+                at = encode_time(arrival, estimated)
+                if at != value:
+                    arrivals[i] = at
+                if not pickup or not drop:
+                    restrictions[i] = int(not pickup) + 2*int(not drop)
+            yield values, arrivals, restrictions
 
 
 def station(stops, key):
@@ -119,8 +148,12 @@ def build(key, archive):
     ordered = defaultdict(list)
     for r in rows(archive, 'stop_times'):
         if r['trip_id'] in trips and r['stop_id'] in stops:
-            ordered[r['trip_id']].append((int(r['stop_sequence']), station(stops, r['stop_id']),
-                seconds(r.get('departure_time')), r.get('pickup_type') != '1', r.get('timepoint') == '0'))
+            arr = seconds(r.get('arrival_time'))
+            dep = seconds(r.get('departure_time'))
+            ordered[r['trip_id']].append([int(r['stop_sequence']), station(stops, r['stop_id']),
+                dep if dep is not None else arr, r.get('pickup_type') != '1', r.get('timepoint') == '0',
+                arr if arr is not None else dep, r.get('drop_off_type') != '1',
+                float(r['shape_dist_traveled']) if r.get('shape_dist_traveled') else None])
     patterns = defaultdict(lambda: defaultdict(int))
     for tid, times in ordered.items():
         trip = trips[tid]
@@ -130,8 +163,10 @@ def build(key, archive):
             continue
         pattern = (trip.get('direction_id') or '0', trip.get('shape_id',''), ids)
         sid = trip['service_id']
-        for values in departures(times, intervals.get(tid)):
-            schedules[trip['route_id']][pattern[0], ids].append([masks[sid], values[:-1]])
+        interpolate(times)
+        for values, arrivals, restrictions in trip_times(times, intervals.get(tid)):
+            run = [masks[sid], values, arrivals, restrictions, trip.get('trip_short_name') or '']
+            schedules[trip['route_id']][pattern[0], ids].append(run)
         if sid in active:
             patterns[trip['route_id']][pattern] += 1
     del ordered, trips
@@ -169,7 +204,7 @@ def build(key, archive):
                                color=row.get('route_color'), variants=variants))
     if not routes:
         raise ValueError('No scheduled routes within 28 days')
-    table = dict(first=str(first), routes={
+    table = dict(version=2, first=str(first), routes={
         route['id']: [[direction, ids, runs] for (direction, ids), runs in schedules[route['id']].items()]
         for route in routes})
     return table, dict(**FEEDS[key], date=str(TODAY), routes=routes, stops=places, paths=paths)

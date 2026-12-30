@@ -1,5 +1,8 @@
 name: Refresh DMV transit network
 on:
+  push:
+    branches: [main]
+    paths: ['tools/transit.py', 'tools/feeds.json']
   schedule:
     - cron: '23 9 * * *'
   workflow_dispatch:

@@ -1,6 +1,6 @@
 'use strict';
 let bikesOnly=false, userDot=null;
-const allowed=r=>!bikesOnly||r.bike==='yes';
+const allowed=r=>!bikesOnly||r.bike==='yes'||r.bike==='limited';
 
 function setupFeatures(hash) {
   bikesOnly=hash.get('bike')==='1';
@@ -62,7 +62,7 @@ function feedback() {
 let cached;
 async function timetable(key) {
   if(cached?.key===key) return cached.data;
-  const response=await fetch('times/'+key+'.bin?d='+network[key].date);
+  const response=await fetch('times/'+key+'.bin?v=2&d='+network[key].date);
   if(!response.ok) throw Error('Timetable '+response.status);
   const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
   const data=await new Response(stream).json();
@@ -78,21 +78,52 @@ function easternNow() {
 const calendarDay=(date,offset)=>new Date(Date.parse(date)+offset*86400000).toISOString().slice(0,10);
 const clockText=minute=>[Math.floor(minute/60),minute%60].map(n=>String(n).padStart(2,'0')).join(':');
 
-function departuresAt(patterns,dir,id,day) {
+// MARC represents opposite platforms as separate stops. Group the platform
+// names for planning, while preserving each train's actual stop IDs on the map.
+function stopLabel(route,name) {
+  if(route.key!=='marc') return name;
+  return name.replace(/ MARC(?: (?:eb|wb|nb|sb))?$/i,'').replace(' MARC Washington',', Washington').replace(' W VA',', WV').replace(' OF ',' of ')
+    .replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
+}
+const rawMinute=n=>n==null?null:n<0?-1-n:n;
+function localTime(value,offset) {
+  if(value==null) return '—';
+  const n=rawMinute(value);
+  const delta=Math.floor(n/1440)-offset;
+  return (value<0?'≈ ':'')+clockText(n%1440)+(delta?' '+(delta>0?'+':'')+delta:'');
+}
+
+function tripOptions(route,patterns) {
+  const stops=network[route.key].stops;
+  const ids=new Set(patterns.flatMap(p=>p[1]));
+  const labels=new Map(), groups=new Map(), counts=new Map();
+  for(const id of ids) {
+    const label=stopLabel(route,stops[id]?.[0]||id);
+    const key=route.key==='marc'?label:id;
+    groups.set(id,key);
+    if(!labels.has(key)) counts.set(label,(counts.get(label)||0)+1);
+    labels.set(key,label);
+  }
+  for(const [key,label] of labels) if(counts.get(label)>1) labels.set(key,label+' · #'+key);
+  const lines=patterns.map(([dir,ids,runs])=>({dir,ids,runs,keys:ids.map(id=>groups.get(id))}));
+  return {labels,groups,lines};
+}
+function findRuns(lines,from,to,day) {
   const result=[];
-  for(const [direction,stops,runs] of patterns) {
-    if(direction!==dir) continue;
-    stops.forEach((sid,i)=>{
-      if(sid!==id||i===stops.length-1) return;
-      for(const [mask,values] of runs) {
-        const raw=values[i];
-        if(raw==null) continue;
-        const minutes=raw<0?-raw-1:raw;
-        // A service-day departure at 25:00 belongs to the following civil day.
-        const service=day-Math.floor(minutes/1440);
-        if(service>=0&&(mask & (1<<service))) {
-          result.push({minute:minutes%1440,estimated:raw<0,end:stops.at(-1)});
-        }
+  for(const {ids,dir,keys,runs} of lines) {
+    keys.forEach((key,i)=>{
+      if(key!==from||i===keys.length-1) return;
+      const j=to?keys.indexOf(to,i+1):keys.length-1;
+      if(j<0) return;
+      for(const [mask,values,arrivals={},flags={},name=''] of runs) {
+        if((flags[i]&1)||(to&&(flags[j]&2))) continue;
+        const start=rawMinute(values[i]);
+        if(start==null) continue;
+        // GTFS 25:00 belongs to 01:00 on the following calendar day.
+        const offset=Math.floor(start/1440), service=day-offset;
+        if(service<0||!(mask & (1<<service))) continue;
+        const at=k=>Object.hasOwn(arrivals,k)?arrivals[k]:values[k];
+        result.push({minute:start%1440,offset,dir,ids,i,j,values,flags,name,at});
       }
     });
   }
@@ -102,19 +133,13 @@ function departuresAt(patterns,dir,id,day) {
 let requestId=0;
 async function showTimes(route,index) {
   const token=++requestId;
-  const pattern=$('tripPattern'), stop=$('boarding'), date=$('day'), runs=$('runs');
+  const from=$('boarding'),to=$('alight'),date=$('day'),runs=$('runs');
   $('lineName').textContent=route.operator+' · '+routeTitle(route);
-  pattern.replaceChildren(...Array.from($('pattern').options,o=>new Option(o.text,o.value)));
-  pattern.value=index;
-  const populate=()=>{
-    const v=route.variants[pattern.value];
-    stop.replaceChildren(...v.stops.slice(0,-1).map(s=>new Option(s.name,s.id)));
-  };
-  populate();
-  if(boardingStop&&Array.from(stop.options).some(o=>o.value===boardingStop.id)) stop.value=boardingStop.id;
-  pattern.disabled=stop.disabled=date.disabled=true;
-  pattern.onchange=stop.onchange=date.onchange=null;
-  date.value=easternNow().date;
+  from.replaceChildren();
+  to.replaceChildren();
+  from.disabled=to.disabled=date.disabled=true;
+  from.onchange=to.onchange=date.onchange=null;
+  date.value=mappedTrip?.date||easternNow().date;
   runs.textContent=t('loadingTimes');
   $('clock').showModal();
   try {
@@ -125,34 +150,85 @@ async function showTimes(route,index) {
     date.max=calendarDay(table.first,28);
     if(!patterns||date.value>date.max) throw Error('Expired timetable');
     if(date.value<date.min) date.value=date.min;
+    const {lines,groups,labels}=tripOptions(route,patterns);
+    const label=id=>labels.get(groups.get(id));
+    const origins=new Set(lines.flatMap(l=>l.keys.slice(0,-1)));
+    const options=keys=>[...keys].sort((a,b)=>labels.get(a).localeCompare(labels.get(b),'en',{numeric:true}))
+      .map(k=>new Option(labels.get(k),k));
+    from.replaceChildren(...options(origins));
+    const keyFor=s=>s&&groups.get(s.id.slice(route.key.length+1));
+    const chosen=keyFor(boardingStop);
+    const initial=origins.has(chosen)?chosen:keyFor(route.variants[index].stops[0]);
+    if(origins.has(initial)) from.value=initial;
+    function destinations() {
+      const reachable=new Set();
+      for(const {keys} of lines) {
+        const i=keys.indexOf(from.value);
+        if(i>=0) for(const dest of keys.slice(i+1)) reachable.add(dest);
+      }
+      to.replaceChildren(new Option(t('anyStop'),''),...options(reachable));
+    }
+    destinations();
+    if(mappedTrip?.to&&Array.from(to.options).some(o=>o.value===mappedTrip.to)) to.value=mappedTrip.to;
     function render() {
-      const v=route.variants[pattern.value];
       const day=(Date.parse(date.value)-Date.parse(table.first))/86400000;
       if(!(day>=1&&day<=28)) {runs.textContent=t('timeError');return;}
-      const trips=departuresAt(patterns,v.dir,stop.value.slice(route.key.length+1),day);
+      const trips=findRuns(lines,from.value,to.value,day);
       const now=easternNow();
       const next=date.value===now.date?trips.findIndex(trip=>trip.minute>=now.minute):-1;
-      runs.innerHTML=trips.map(({minute,estimated,end},i)=>{
-        const name=network[route.key].stops[end]?.[0]||end;
-        return '<div'+(i===next?' class="upcoming"':'')+'><b>'+(estimated?'≈ ':'')+clockText(minute)+
-          '</b><span>→ '+escapeText(name)+'</span>'+(i===next?'<strong>'+t('nextRun')+'</strong>':'')+'</div>';
+      runs.innerHTML=trips.map((trip,k)=>{
+        const {values,i,j,ids,name,offset,at}=trip;
+        const caption=[name,label(ids[0])+' → '+label(ids.at(-1)),t('stopCount',ids.length)].filter(Boolean).join(' · ');
+        return '<details><summary class="'+(k===next?'upcoming':'')+'"><span><b>'+
+          localTime(values[i],offset)+' → '+localTime(at(j),offset)+'</b><small>'+escapeText(caption)+'</small></span>'+
+          (k===next?'<strong>'+t('nextRun')+'</strong>':'')+icon('next',16)+'</summary></details>';
       }).join('')||t('noRuns');
-      runs.scrollTop=0;
-      const current=runs.querySelector('.upcoming');
-      if(current) runs.scrollTop=current.offsetTop;
+      const rows=Array.from(runs.children);
+      rows.forEach((row,k)=>{
+        row.ontoggle=()=>{
+          if(!row.open) return;
+          for(const other of rows) if(other!==row) other.open=false;
+          if(row.childElementCount===1) expand(row,trips[k]);
+          runs.scrollTop=row.offsetTop;
+        };
+      });
+      runs.scrollTop=rows[next]?.offsetTop||0;
     }
-    pattern.onchange=()=>{populate();render();};
-    stop.onchange=date.onchange=render;
-    pattern.disabled=stop.disabled=date.disabled=false;
+    function expand(row,trip) {
+      const {ids,dir,values,at,flags,offset,i,j,name}=trip;
+      const times=ids.map((_,k)=>localTime(k===0?values[k]:at(k),offset));
+      const detail=document.createElement('section');
+      detail.className='timeline';
+      detail.style.setProperty('--lineColor',route.paint);
+      detail.innerHTML='<div class="columns"><span>'+t('stops')+'</span><span>'+t('arrival')+'</span><span>'+t('depart')+'</span></div>'+
+        ids.map((id,k)=>{
+          const note=k===0||k===ids.length-1?'':flags[k]===1?t('onlyExit'):flags[k]===2?t('onlyBoard'):'';
+          return '<div class="'+(k===i||k===j?'endpoint':k<i||k>j?'outside':'')+'"><span>'+
+            escapeText(label(id))+(note?'<small>'+note+'</small>':'')+'</span><time>'+
+            (k===0?'—':times[k])+'</time><time>'+(k===ids.length-1?'—':localTime(values[k],offset))+'</time></div>';
+        }).join('');
+      const match=route.variants.findIndex(v=>v.dir===dir&&v.stops.length===ids.length&&
+        v.stops.every((s,k)=>s.id===route.key+':'+ids[k]));
+      if(match>=0) {
+        const button=document.createElement('button');
+        button.textContent=t('showTrip');
+        button.onclick=()=>{
+          mappedTrip={route,index:match,date:date.value,name:name||localTime(values[i],offset),times,to:to.value};
+          boardingStop=route.variants[match].stops[i];
+          $('clock').close();
+          openRoute(route,match);
+          sheet('expanded');
+        };
+        detail.prepend(button);
+      }
+      row.append(detail);
+    }
+    from.onchange=()=>{destinations();render();};
+    to.onchange=date.onchange=render;
+    from.disabled=to.disabled=date.disabled=false;
     render();
-  } catch {
+  } catch(error) {
+    console.error(error);
     runs.textContent=t('timeError');
   }
-}
-
-// A fixed page identifier keeps searches, route fragments and location out of the counter.
-if(location.hostname==='lizardli.top') {
-  document.getElementById('hits').src='https://hitscounter.dev/api/hit?url='+encodeURIComponent('https://lizardli.top/transit/DMV/');
-} else {
-  document.getElementById('stats').hidden=true;
 }

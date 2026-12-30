@@ -22,16 +22,24 @@ class DepartureTests(unittest.TestCase):
         self.assertEqual(calendar_masks([], special, date(2026,12,31), 3), {'A': 5})
 
     def test_night_and_no_pickup(self):
-        from transit import seconds, departures
-        times = [(1, 'A', seconds('24:25:00'), True, False),
-                 (2, 'B', seconds('25:10:00'), False, False),
-                 (3, 'C', None, True, False)]
-        self.assertEqual(list(departures(times, [])), [[1465, None, None]])
+        from transit import seconds, trip_times
+        times = [[1, 'A', seconds('24:25:00'), True, False, 87840, False, None],
+                 [2, 'B', seconds('25:10:00'), False, False, 90540, True, None]]
+        self.assertEqual(list(trip_times(times, [])), [([1465,1510], {0:1464,1:1509}, {0:2,1:1})])
 
     def test_frequency(self):
-        from transit import departures
-        times = [(1, 'A', 0, True, False), (2, 'B', 60, True, True)]
+        from transit import trip_times
+        times = [[1, 'A', 0, True, False, 0, True, None], [2, 'B', 60, True, True, 60, True, None]]
         intervals = [dict(start_time='06:00:00', end_time='06:20:00', headway_secs='600')]
-        self.assertEqual(list(departures(times, intervals)), [[-361,-362],[-371,-372]])
+        self.assertEqual([r[0] for r in trip_times(times, intervals)], [[-361,-362],[-371,-372]])
         intervals[0]['exact_times'] = '1'
-        self.assertEqual(list(departures(times, intervals)), [[360,-362],[370,-372]])
+        self.assertEqual([r[0] for r in trip_times(times, intervals)], [[360,-362],[370,-372]])
+
+    def test_intermediate_only(self):
+        from transit import interpolate
+        rows = [[i, str(i), t, True, False, t, True, d]
+                for i,(t,d) in enumerate([(60,0),(None,25),(300,100),(None,105)])]
+        interpolate(rows)
+        self.assertEqual(rows[1][5], 120)
+        self.assertTrue(rows[1][4])
+        self.assertIsNone(rows[-1][5])

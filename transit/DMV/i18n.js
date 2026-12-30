@@ -71,9 +71,18 @@ const messages = {
   S: ['Silver Line','银线','실버 라인','シルバーライン','Línea plateada']
 };
 Object.assign(messages,{
+  alight:["Get off at", "下车站", "하차 정류장", "降車駅・停留所", "Bajada"],
+  anyStop:["Any destination", "所有目的地", "모든 목적지", "すべての行き先", "Cualquier destino"],
+  expandRun:["Select a trip for all stop times. ≈ Estimated", "点开班次看各站时刻。≈ 表示估算时间", "편을 선택하면 각 정류장 시각이 표시됩니다. ≈ 추정", "便を選ぶと各停留所の時刻を表示します。≈ 推定", "Abre un viaje para ver todas las paradas. ≈ Estimación"],
+  showTrip:["Show trip on map", "在地图上查看此班次", "지도에서 보기", "地図で表示", "Ver en el mapa"],
+  arrival:["Arrival", "到站", "도착", "到着", "Llegada"],
+  depart:["Departure", "发车", "출발", "出発", "Salida"],
+  chooseTrip:["Choose stops & trip", "选站和班次", "정류장과 편 선택", "乗降場所と便を選択", "Elegir paradas y viaje"],
+  onlyBoard:["Board only", "仅上车", "승차만", "乗車のみ", "Solo subida"],
+  onlyExit:["Exit only", "仅下车", "하차만", "降車のみ", "Solo bajada"],
   directory:['Route directory','线路目录','노선 목록','路線一覧','Directorio de líneas'],
-  views:['Views today / total · Hits Counter','今日 / 累计浏览量 · Hits Counter','오늘 / 총 조회수 · Hits Counter','本日 / 累計閲覧数 · Hits Counter','Visitas hoy / total · Hits Counter'],
-  bikeOnly:['Only routes that allow bikes','仅显示明确支持自行车的线路','자전거 허용 노선만','自転車持ち込み可の路線のみ','Solo líneas que admiten bicicletas'],
+
+  bikeOnly:["Bikes allowed, including conditional access", "可携带自行车，含有条件允许的线路", "조건부 포함 자전거 허용 노선", "条件付きも含む自転車持ち込み可の路線", "Bicicletas permitidas, incluso con condiciones"],
   bikeOff:['Bike filter off','已关闭自行车筛选','자전거 필터 해제','自転車フィルター解除','Filtro de bicicletas desactivado'],
   locate:['My location','定位当前位置','내 위치','現在地','Mi ubicación'],
   locating:['Finding your location…','正在定位…','위치 확인 중…','現在地を取得中…','Buscando tu ubicación…'],
@@ -86,8 +95,8 @@ Object.assign(messages,{
   timetable:['Timetable','时刻表','시간표','時刻表','Horarios'],
   boarding:['Boarding stop','上车站','탑승 정류장','乗車駅・停留所','Parada de salida'],
   day:['Date','日期','날짜','日付','Fecha'],
-  scheduled:['Scheduled departures in this direction · Eastern time · ≈ estimated','该方向计划发车时间 · 美国东部时间 · ≈ 为估算','이 방향의 출발 예정 시각 · 미국 동부 시간 · ≈ 추정','この方面の出発予定時刻 · 米国東部時間 · ≈ 推定','Salidas programadas en esta dirección · Hora del Este · ≈ estimada'],
-  noRuns:['No scheduled departures here for this date and direction.','该站当天此方向没有可用的发车时刻。','해당 날짜와 방향에 출발 정보가 없습니다.','この日、この方向の出発時刻はありません。','Sin salidas disponibles en esta fecha y dirección.'],
+  scheduled:["Scheduled · ET", "计划时间 · 美东", "예정 · 미국 동부", "予定 · 米国東部", "Horario · Este"],
+  noRuns:["No trips for these stops on this date. Try another stop or date.", "当天没有符合条件的班次，请更换车站或日期。", "이 날짜와 정류장에 해당하는 운행이 없습니다.", "該当する便がありません。日付や駅を変更してください。", "No hay viajes para estas paradas y fecha."],
   timeError:['Timetable unavailable. Please check with the operator.','时刻表暂不可用，请向运营商确认。','시간표를 불러올 수 없습니다. 운송사에 확인하세요.','時刻表を取得できません。運行会社にご確認ください。','Horario no disponible. Consulta al operador.'],
   nextRun:['Next','下一班','다음','次発','Próxima'],
   loadingTimes:['Loading timetable…','正在加载时刻表…','시간표 로딩 중…','時刻表を読み込み中…','Cargando horarios…']

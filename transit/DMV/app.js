@@ -28,7 +28,7 @@ function routeTitle(r) {
 }
 const routes = [], stations = [], byId = new Map();
 let network, map, mode='all', agency='', full=false, selected=null, place=null, variant=0;
-let boardingStop=null;
+let boardingStop=null, mappedTrip=null;
 let visible=[], query='', toastTimer, previousView;
 const view = () => [map.getCenter(),map.getZoom()];
 function notify(message) {
@@ -92,7 +92,7 @@ function badge(r) {
 }
 function routeRow(r,transfer=false) {
   const v=r.variants[0];
-  const subtitle=r.type==='bus'?r.operator+' · '+t('stopCount',v.stops.length):v.start+' ↔ '+v.end;
+  const subtitle=(r.bike==="limited"?"⚠ "+t("limited")+" · ":"")+(r.type==='bus'?r.operator+' · '+t('stopCount',v.stops.length):v.start+' ↔ '+v.end);
   return `<button class="row route ${transfer?'transfer':''}" data-route="${routes.indexOf(r)}">${badge(r)}<span><b>${escapeText(routeTitle(r))}</b><small>${escapeText(subtitle)}</small></span>${icon('next',16)}</button>`;
 }
 function heading(text,n,type) {
@@ -147,6 +147,7 @@ function details(html) {
 function openRoute(r,index=0,fit=true) {
   if(!selected&&!place) previousView=view();
   if(place||selected!==r) boardingStop=place;
+  if(mappedTrip && (mappedTrip.route!==r || mappedTrip.index!==index)) mappedTrip=null;
   place=null;
   selected=r;
   variant=r.variants[index]?index:0;
@@ -154,8 +155,8 @@ function openRoute(r,index=0,fit=true) {
   sheet();
   details(`<div class="summary">${badge(r)}<div><h2>${escapeText(routeTitle(r))}</h2><div class="muted">${r.operator} · ${t('stopCount',v.stops.length)}${v.encoded?'':' · '+t('approx')}</div></div></div>
     ${riderRow(r)}
-    <div class="direction"><select id="pattern" aria-label="${t('pattern')}"></select><button id="reverse" aria-label="${t('reverse')}" title="${t('reverse')}">${icon('reverse')}</button></div>
-    <div class="scroll" style="--color:${r.paint}">${v.stops.map((s,i)=>`<button class="stop" data-stop="${i}">${escapeText(s.name)}</button>`).join('')}</div>`);
+    <div class="direction"><button id="pattern"><span><small>${mappedTrip?escapeText(mappedTrip.date+' · '+mappedTrip.name):t('chooseTrip')}</small><b>${escapeText(stopLabel(r,v.start))} → ${escapeText(stopLabel(r,v.end))}</b></span>${icon('next',14)}</button><button id="reverse" aria-label="${t('reverse')}" title="${t('reverse')}">${icon('reverse')}</button></div>
+    <div class="scroll" style="--color:${r.paint}">${v.stops.map((s,i)=>`<button class="stop" data-stop="${i}"><span>${escapeText(s.name)}</span>${mappedTrip?'<time>'+mappedTrip.times[i]+'</time>':''}</button>`).join('')}</div>`);
   const actions=document.createElement('div');
   actions.className='routeActions';
   actions.innerHTML='<button id="times">'+icon('clock',16)+t('timetable')+'</button>';
@@ -163,9 +164,7 @@ function openRoute(r,index=0,fit=true) {
   actions.prepend($('back'));
   $('times').onclick=()=>showTimes(r,variant);
   $('rider').onclick=()=>showPolicy(r);
-  r.variants.forEach((p,i)=>$('pattern').add(new Option(t('trip',p.end,t('stopCount',p.stops.length),p.start)+' ('+(i+1)+')',i)));
-  $('pattern').value=variant;
-  $('pattern').onchange=e=>openRoute(r,Number(e.target.value));
+  $('pattern').onclick=$('times').onclick;
   const opposite=r.variants.filter(p=>p.dir!==v.dir);
   $('reverse').hidden=!opposite.length;
   $('reverse').onclick=()=>{
@@ -200,7 +199,7 @@ function openStop(s,center=true) {
 }
 function back() {
   if(place&&selected) return openRoute(selected,variant);
-  selected=place=null;
+  selected=place=mappedTrip=null;
   $('browse').hidden=false;
   $('details').hidden=true;
   $('search').value='';
