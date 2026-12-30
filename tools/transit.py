@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 TODAY = datetime.now(ZoneInfo('America/New_York')).date()
 FEEDS = json.loads(Path('tools/feeds.json').read_text())
-OUTPUT = Path('transit/network.json')
+OUTPUT = Path('transit/DMV/network.json')
 
 
 def services(calendar, exceptions, first, days=28):

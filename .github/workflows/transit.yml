@@ -18,7 +18,7 @@ jobs:
       - run: python3 tools/transit.py
       - name: Commit updated snapshot
         run: |
-          git add transit/network.json
+          git add transit/DMV/network.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
