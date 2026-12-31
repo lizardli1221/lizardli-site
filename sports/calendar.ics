@@ -5,4 +5,42 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:中国体育赛事日历
 X-WR-TIMEZONE:America/New_York
+BEGIN:VEVENT
+UID:badminton-cbsl-20270101-sf1-zhejiang-ruichang@lizardli.top
+DTSTAMP:20261231T042443Z
+DTSTART:20270101T053000Z
+DTEND:20270101T083000Z
+SUMMARY:羽毛球｜羽超半决赛：浙江竞体 vs 瑞昌李宁国际羽
+ 毛球学院
+DESCRIPTION:福州海峡奥林匹克体育中心综合体育馆。北京时
+ 间1月1日13:30，美东00:30。国手众多，包括陈雨菲、王昶
+ 、石宇奇、李诗沣、王祉怡等队伍成员；实际出场名单
+ 待官方公布。团体赛开赛时间，结束时间估计。 来源：h
+ ttps://kandian.sina.cn/article_1598078571_5f40be6b01901h2ke.html?from=spor
+ ts
+URL:https://www.youku.com/ku/tiyu?id=8193372
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-cbsl-20270101-sf2-xiamen-qingdao@lizardli.top
+DTSTAMP:20261231T042443Z
+DTSTART:20270101T103000Z
+DTEND:20270101T133000Z
+SUMMARY:羽毛球｜羽超半决赛：厦门银行 vs 青岛仁洲
+DESCRIPTION:福州海峡奥林匹克体育中心综合体育馆。北京时
+ 间1月1日18:30，美东05:30。两队有黄东萍、谭宁、冯彦哲
+ 、梁伟铿、蒋振邦等国手；实际出场名单待官方公布。
+ 团体赛开赛时间，结束时间估计。 来源：https://kandian.sin
+ a.cn/article_1598078571_5f40be6b01901h2ke.html?from=sports
+URL:https://www.youku.com/ku/tiyu?id=8193372
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
 END:VCALENDAR
