@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>寻点地图 · GCC1GYP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173530;background:#f5f6f2;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;--g:#006c59;--red:#b53a38;--border:#dbe1db}button,input,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}button,.link{cursor:pointer;text-decoration:none;background:white;color:#21493f;border:1px solid var(--border);border-radius:9px;font-weight:600;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}button:hover,.link:hover{background:#ecf4ee;border-color:#a5bdb4}button:disabled{cursor:default;opacity:.45}a{color:var(--g)}h1,h2,p{margin:0}h1{font-size:20px;letter-spacing:.04em}h2{font-size:15px}header,main,footer{max-width:1540px;margin:auto;padding:0 3vw}header,.row,.brand,.pair,.legend{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{height:84px}.logo{border-radius:14px;color:#fff;background:#095c50;display:grid;place-items:center;width:44px;height:44px}.brand small,.muted,footer{font-size:12px;color:#60746e}.tag{font-size:12px;background:#e4efea;color:var(--g);padding:4px 9px;border-radius:6px;font-weight:650}
+main{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:16px}.pane,.card{border:1px solid var(--border);border-radius:17px;overflow:hidden;background:white;box-shadow:0 2px 5px #24393205}.pane{display:flex;flex-direction:column}.map{position:relative;isolation:isolate;flex:1;min-height:clamp(510px,calc(100vh - 210px),830px);background:#efede5}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px}.top,.zooms,.scale,.credits{position:absolute}.top{left:13px;top:13px;display:flex;gap:6px}.top button,.zooms button{box-shadow:0 2px 5px #19302a13;border-color:#ccd5ce;padding:9px 11px;font-size:12px}.top [aria-pressed=true]{background:#174a41;color:white}.zooms{right:13px;top:13px;display:grid;gap:5px}.zooms button{width:39px;height:39px;font:22px system-ui}.credits{background:#ffffffd9;font-size:10px;bottom:0;right:0;padding:3px 6px;color:#4f625c}.legend{padding:14px 17px;font-size:12px;gap:15px;flex-wrap:wrap}.legend span{display:flex;gap:5px;align-items:center}.legend i{width:12px;height:12px;border-radius:50%;border:1.6px solid var(--red);background:#ffb0a2aa}.legend .gr{background:#9ce4ce;border-color:#007361}.legend .ol{border:1.5px dashed #bb614b;background:transparent}.legend .dt{background:#377565;width:5px;height:5px;border:0}.end{margin-left:auto}
+aside{display:flex;flex-direction:column;gap:13px}.card{padding:17px}.green{background:var(--g);color:#fff;border-color:var(--g)}.green:hover{background:#005949;color:white}.full{width:100%}.danger{color:#ad3d32;background:#fff8f6;border-color:#f0d6d1}.danger:hover{background:#ffe6dd;border-color:#eecac2}
+.coord{font:600 17px/1.5 ui-monospace,Consolas,monospace;letter-spacing:-.055em;white-space:nowrap}.num{font-variant-numeric:tabular-nums}.panel{margin:12px 0;background:#f3f7f4;padding:11px;border-radius:10px}.panel .row{margin-top:6px}.bar{height:6px;border-radius:10px;background:#efd3c9;margin:9px 0;overflow:hidden}.bar div{height:100%;background:#149878}#status{font-size:12px;line-height:1.6;min-height:20px;margin-bottom:10px;color:#526963}#status.warn{color:var(--red)}.pair>*{flex:1}.pair{gap:8px}.tiny{font-size:12px;padding:5px 8px}.plain{border:0;font-size:12px;padding:5px 3px;color:var(--g)}input,textarea{border:1px solid #cedbd4;background:white;border-radius:8px;padding:9px;width:100%;min-width:0;font-size:13px;outline-color:#199477}.field{display:flex;gap:6px;margin-top:12px}.field button{font-size:12px}details{margin-top:10px;font-size:12px;color:#536b63}summary{cursor:pointer}details p{margin:6px 0}.history{flex:1;display:flex;flex-direction:column}.list{max-height:clamp(104px,22vh,335px);overflow:auto;margin:8px 0}.entry{display:flex;gap:4px;align-items:center;border-top:1px solid #e9eeea;padding:7px 0}.entry .loc{padding:4px 0;border:0;flex:1;display:flex;justify-content:flex-start;text-align:left;white-space:normal}.index{min-width:25px;background:#fbe6e1;color:#a52f26;border-radius:7px;text-align:center;font-size:12px;padding:4px}.entry .coord{font-size:14px;letter-spacing:-.04em}.entry small{display:block;font:11px system-ui;color:#6a7e78}.histfoot{margin-top:auto;padding-top:8px;border-top:1px solid #e9eeea}footer{padding-top:13px;padding-bottom:16px;line-height:1.7}.notify{position:fixed;bottom:24px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;transition:.16s;background:#173832;color:white;box-shadow:0 5px 18px #14302522;border-radius:12px;padding:12px 17px;z-index:8;width:max-content;max-width:93vw}.show{opacity:1;transform:translate(-50%,0)}dialog{border:1px solid #d6e2de;border-radius:16px;padding:20px;max-width:min(94vw,450px)}dialog::backdrop{background:#112e2a60}dialog p,textarea{margin:9px 0}.space{margin-top:9px}
+@media(max-width:900px){header,main,footer{padding-left:12px;padding-right:12px}header{height:69px}main{grid-template-columns:minmax(0,1fr);gap:10px}.map{height:48svh;min-height:310px;flex:auto}.legend{gap:10px;font-size:11px;padding:9px 10px}.legend .end{display:none}.card{padding:13px}.logo{width:36px;height:36px}h1{font-size:17px}.brand small{font-size:10px}header .link{padding:7px 10px;font-size:12px}.top{left:8px;top:8px;gap:4px}.top button{padding:8px}.zooms{right:8px;top:8px}.panel{margin:8px 0}.coord{font-size:clamp(14px,4.5vw,19px)}.credits{font-size:9px}.list{max-height:220px}.map:fullscreen{height:100vh}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="11"/><path d="M16 1v8m0 14v8M1 16h8m14 0h8"/><circle cx="16" cy="16" r="3" fill="#acf1b2" stroke="none"/></svg></div><div><h1>寻点地图</h1><small>GCC1GYP　/　Where am I?</small></div></div><a class="link" href="https://www.certitudes.org/certitude?wp=GCC1GYP" target="_blank" rel="noreferrer">打开 Certitude ↗</a></header>
+<main>
+<section class="pane">
+<div class="map" id="map"><canvas tabindex="0" id="cv" aria-label="选点地图，方向键按度分末位移动"></canvas>
+<div class="top"><button id="home">回到起点</button><button id="fit">查看全部</button><button id="grid" aria-pressed="false">候选点</button></div>
+<div class="zooms"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="here" title="居中当前选点" aria-label="居中当前选点">⌖</button></div>
+<div class="credits">离线示意图 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></div>
+</div>
+<div class="legend"><span><i></i>被拒范围</span><span><i class="ol"></i>30 英尺边界</span><span><i class="gr"></i>新增覆盖</span><span><i class="dt"></i>未排除点</span><span class="end muted">点击选点 · 拖动平移 · 滚轮缩放</span></div>
+</section>
+<aside>
+<section class="card"><div class="row"><h2>当前选点</h2><span class="tag">30 ft · 9.144 m</span></div>
+<div class="panel"><div id="ddm" class="coord"></div><div class="row"><span class="muted num" id="dd"></span><a id="osm" class="muted" target="_blank" rel="noreferrer">在 OSM 查看 ↗</a></div></div>
+<div class="row"><span>新增覆盖比例</span><strong class="num" id="pct"></strong></div><div class="bar"><div id="fill"></div></div>
+<div id="status"></div>
+<div class="pair"><button class="green" id="copy">复制坐标</button><button class="danger" id="reject">记录为被拒</button></div>
+<form class="field" id="locate"><input id="input" placeholder="粘贴经纬度或度分坐标" aria-label="粘贴坐标" autocomplete="off"><button>定位</button></form>
+<details><summary>坐标格式与排除规则</summary><p>输入 WGS-84，纬度在前。支持 31.258060, 121.478820 或 N 31° 15.484′ E 121° 28.729′。点图和复制均使用 0.001′ 网格，方向键可微调。</p><p>实心红区按拒绝记录保守排除。虚线表示 30 英尺名义边界。对于十进制度输入，实心区扣除了原始点与度分显示点的距离。若仅知道显示值，导入时请选择相应选项。</p><p>绿色表示本次圆内尚未排除的区域。比例按面积估算，不代表成功率。两个相邻圆可能只覆盖部分相同区域。候选点模式隐藏实心红区内的网格点。</p></details>
+</section>
+<section class="card history"><div class="row"><h2>已拒记录 <span id="count" class="tag"></span></h2><button id="undo" class="plain">↶ 撤销上次操作</button></div>
+<div class="list" id="list"></div>
+<div class="row histfoot"><button class="tiny" id="batch">批量导入</button><button class="tiny" id="save">导出记录</button><span id="storage" class="muted">本机保存</span></div>
+</section></aside>
+</main>
+<footer>只在确认被拒后记录。地图不会向验证器提交答案。离线道路按原选点周边绘制，图外显示米制网格，坐标可在 OpenStreetMap 核对。<br>记录保存在当前浏览器中，移动文件或清理浏览器数据前请导出备份。</footer>
+<dialog id="dialog"><div class="row"><h2>导入已拒坐标</h2><button id="close" class="tiny">关闭</button></div><p>每行一个点，可以直接粘贴 Certitude 的拒绝提示，或读取本工具导出的文件。重复坐标只保留一条。</p><input type="file" id="file" accept=".txt,.csv"><textarea id="batchtext" rows="6" placeholder="N 31 15.484 E 121 28.729"></textarea><label><input type="checkbox" style="width:auto" id="approx" checked> 只有显示值，原始输入可能经过取整</label><p id="report" style="color:#a2342b"></p><button id="import" class="green full">确认导入被拒记录</button></dialog>
+<div id="toast" class="notify" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), R=9.144, LAT=31.25806,LON=121.47882,rad=Math.PI/180,e2=0.00669437999014,d=1-e2*Math.sin(LAT*rad)**2,
+my=rad*6378137*(1-e2)/d**1.5, mx=rad*6378137*Math.cos(LAT*rad)/Math.sqrt(d),stepX=mx/60000,stepY=my/60000, err=Math.hypot(stepX,stepY)/2;
+const xy=(a,b)=>({x:(b-LON)*mx,y:(LAT-a)*my}),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function point(a,b,mode='exact'){
+ let i=Math.round(a*60000),j=Math.round(b*60000),p=xy(i/60000,j/60000),delta=dist(p,xy(a,b));
+ return {...p,i,j,key:i+'-'+j,a,b,u:mode==='display'?err:mode==='decimal'?delta:0,mode};
+}
+const base=point(LAT,LON,'decimal'), at=(x,y)=>point(LAT-y/my,LON+x/mx);
+function unit(i){return Math.floor(i/60000)+'° '+((i%60000)/1000).toFixed(3).padStart(6,'0')+'′'}
+const fmt=p=>'N '+unit(p.i)+' E '+unit(p.j),dec=p=>(p.i/60000).toFixed(6)+', '+(p.j/60000).toFixed(6);
+function parseLine(str,display=false){
+ let s=str.trim().toUpperCase().replaceAll('，',',').replace(/[′’'"]/g,' ').replace(/[°º]/g,' ').replace(/\s+/g,' ');
+ if(!s)return null;
+ let m=s.match(/N?\s*(31|32)\s+(\d{1,2}(?:\.\d+)?)\s*[, ]*E?\s*121\s+(\d{1,2}(?:\.\d+)?)/),a,b,mode;
+ if(m&&+m[2]<60&&+m[3]<60){a=+m[1]+m[2]/60;b=121+m[3]/60;mode=display?'display':'decimal'}
+ else{m=s.match(/(31\.\d+)[\s,;]+(?:E\s*)?(121\.\d+)/);if(!m)return null;a=+m[1];b=+m[2];mode='decimal'}
+ if(dist(xy(a,b),base)>5000)return null;
+ if(s.includes('#DISPLAY'))mode='display';if(s.includes('#EXACT'))mode='exact';
+ return point(a,b,mode)
+}
+const key='GCC1GYP.points.v1';let attempts=[base],sel=base,stack=[],grid=false,cx=0,cy=0,scale=5,W,H;
+function failure(){$('storage').textContent='仅本次 · 请导出';$('storage').style.color='#b53a38'}
+try{let o=JSON.parse(localStorage.getItem(key));if(o&&Array.isArray(o.points)){attempts=o.points.map(p=>point(p.a,p.b,p.mode));if(o.sel)sel=point(o.sel.a,o.sel.b,o.sel.mode);cx=sel.x;cy=sel.y}}catch{failure()}
+function persist(){try{localStorage.setItem(key,JSON.stringify({points:attempts,sel}))}catch{failure()}}
+let tim;function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(tim);tim=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+const canvas=$('cv'),ctx=canvas.getContext('2d');
+const X=x=>(x-cx)*scale+W/2,Y=y=>(y-cy)*scale+H/2,world=(x,y)=>({x:(x-W/2)/scale+cx,y:(y-H/2)/scale+cy});
+function circle(p,r,fill,edge,width=1,dash=[]){ctx.beginPath();ctx.arc(X(p.x),Y(p.y),r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(edge){ctx.strokeStyle=edge;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}}
+function label(s,x,y,col='#48605b',size=12,angle=0,weight=500,halo='#ffffffed'){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.fillStyle=col;ctx.font=weight+' '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';if(halo){ctx.strokeStyle=halo;ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeText(s,0,0)}ctx.fillText(s,0,0);ctx.restore()}
+// Local schematic based on OpenStreetMap contributors (ODbL). One unit at z18.
+const zx=mx*360/2**26,zy=my*Math.cos(LAT*rad)*360/2**26;
+function ref(u,v){return {x:(u-428.27)*zx+0.095,y:(v-323.7)*zy-0.22}}
+function paper(){
+ ctx.fillStyle='#edf1eb';ctx.fillRect(0,0,W,H);
+ const k=scale*zx,zero=ref(0,0);
+ ctx.save();ctx.translate(X(zero.x),Y(zero.y));ctx.scale(k,scale*zy);
+ function path(s,fill,color,width=1,dash=[]){let p=new Path2D(s);if(fill){ctx.fillStyle=fill;ctx.fill(p)}if(color){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.stroke(p);ctx.setLineDash([])}}
+ ctx.beginPath();ctx.rect(0,0,855,645);ctx.clip();ctx.fillStyle='#f5f1e8';ctx.fillRect(0,0,855,646);
+ path('M483 640 L567 586 Q599 565 576 527L541 460 759 275Q798 252 860 376V660H490Z M670 276L718 181 746 217Z M734 150L754 111 802 176 771 200Z','#cfe6ce');
+ path('M710 -6L746 -6 855 158V202Z','#bedde4');
+ for(let s of ['M436 334L450 332 477 305 555 345 543 360 522 344 509 362 506 360 483 381 455 366 442 368Z','M388 40L402 28 546 101 517 159 406 107Z','M451 533L530 480 563 535Q571 554 552 568L490 604Z','M232 598L245 575 263 582 250 607Z'])path(s,'#e1dcd1','#cfc9bd',.9);
+ function road(s,w,f='#fffefa'){path(s,null,'#d8d5c9',w+1.6);path(s,null,f,w)}
+ road('M-6 280L48 180Q155 232 223 218L397 187',12);
+ road('M453 402L515 431M0 500L210 655M423 0Q725 142 766 219L860 339M522 452L570 540Q582 572 563 580L403 655M807 -10Q636 276 643 322',11);
+ road('M247 665Q365 586 438 515L855 162M308 663L448 535 798 236 866 209',13);
+ road('M355 -10Q393 130 428 324 C442 394 421 489 440 553 L479 661',19,'#fff5ce');
+ path('M212 661 Q355 596 433 519L867 137',null,'#879899',8);
+ path('M212 661 Q355 596 433 519L867 137',null,'#fff',4);
+ path('M212 661 Q355 596 433 519L867 137',null,'#879899',2.4,[5,3]);ctx.restore();
+ function tag(s,u,v,ang=0,color='#7e7868',sz=12){let p=ref(u,v);label(s,X(p.x),Y(p.y),color,sz,ang,550,'#ffffffce')}
+ tag('四川北路',416,253,1.39);tag('四川北路',432,407,1.58);tag('川公路',301,204,-.16);tag('东宝兴路',522,46,.47);
+ tag('群众影剧院',485,341,0,'#756b5c',13);if(k>1.65)tag('德云社',454,354,0,'#756b5c',11);
+ tag('四川北路公园',698,505,0,'#46805a',15);tag('地铁 3 / 4 号线',543,425,-.72,'#465e68');tag('邢家桥南路',637,376,-.72);tag('高宝大厦',466,90);
+ let step=scale<2?50:scale<4?20:scale<9?10:5;
+ ctx.lineWidth=1;ctx.strokeStyle='#264f4611';ctx.beginPath();let left=world(0,0),right=world(W,H);
+ for(let x=Math.ceil(left.x/step)*step;x<right.x;x+=step){ctx.moveTo(X(x),0);ctx.lineTo(X(x),H)}
+ for(let y=Math.ceil(left.y/step)*step;y<right.y;y+=step){ctx.moveTo(0,Y(y));ctx.lineTo(W,Y(y))}ctx.stroke();
+ if(Math.abs(cx)>215||Math.abs(cy)>165)label('示意图外 · 米制网格',W/2,H-44,'#637a70');
+}
+const inside=(p,arr)=>arr.some(q=>(q.x-p.x)**2+(q.y-p.y)**2<=(R-q.u)**2);
+function draw(){
+ paper();let local=attempts.filter(p=>Math.abs(p.x-cx)<W/scale/2+R&&Math.abs(p.y-cy)<H/scale/2+R);
+ const x0=X(sel.x),y0=Y(sel.y),rr=R*scale;let duplicate=attempts.some(p=>p.key===sel.key);if(!duplicate){ctx.save();
+ circle(sel,rr,'#00a58043');ctx.beginPath();ctx.arc(X(sel.x),Y(sel.y),rr,0,7);ctx.clip();
+ ctx.lineWidth=1;ctx.strokeStyle='#0f88694a';ctx.beginPath();for(let k=-2*rr;k<2*rr;k+=10){ctx.moveTo(x0+k-rr,y0+rr);ctx.lineTo(x0+k+rr,y0-rr)}ctx.stroke();ctx.restore()}
+ function redPath(){ctx.beginPath();for(let p of local){let x=X(p.x),y=Y(p.y),r=(R-p.u)*scale;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI)}}
+ redPath();ctx.fillStyle='#ebaaa1';ctx.fill();
+ for(let p of local){circle(p,(R-p.u)*scale,'#cf453216','#bd5244',1.15);circle(p,rr,null,'#b04132',1.5,[4,4])}
+ if(grid&&scale>=3){let t=world(0,0),b=world(W,H);ctx.fillStyle=scale<5?'#0d5a4e72':'#0d5a4e98';ctx.beginPath();
+ for(let x=base.x+Math.ceil((t.x-base.x)/stepX)*stepX;x<b.x;x+=stepX)for(let y=base.y+Math.ceil((t.y-base.y)/stepY)*stepY;y<b.y;y+=stepY)if(!inside({x,y},local)){ctx.moveTo(X(x)+(scale>6?1.45:.8),Y(y));ctx.arc(X(x),Y(y),scale>6?1.45:.8,0,7)}
+ ctx.fill()}
+ if(grid&&scale<3)label('放大以查看候选点',W/2,76);
+ if(!duplicate)circle(sel,rr,null,'#007760',2.2);
+ for(let p of local){let i=attempts.indexOf(p)+1;circle(p,scale>=2?10:5,'#a63528','white',1.8);if(scale>=2)label(i,X(p.x),Y(p.y),'#fff',11,0,650,null)}
+ if(!duplicate){circle(sel,7,'#006654','white',2.5);circle(sel,2,'white')}else circle(sel,14,null,'#18473d',2);
+ if(x0>-25&&x0<W+25&&y0>-25&&y0<H+25){
+ let s=duplicate?'已被拒':inside(sel,local)?'范围重叠':'当前选点';let tx=Math.max(46,Math.min(W-46,x0)),ty=y0>95?y0-34:y0+33;
+ ctx.fillStyle=duplicate?'#91312a':'#10483e';ctx.beginPath();ctx.roundRect(tx-37,ty-12,74,24,7);ctx.fill();label(s,tx,ty,'#fff',12,0,600,null)}
+ let length=[1,2,5,10,20,50,100,200,500,1000,2000].filter(n=>n*scale<95).pop()||1;
+ ctx.save();ctx.translate(20,H-23);ctx.strokeStyle='#294b45';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(0,0);ctx.lineTo(length*scale,0);ctx.lineTo(length*scale,-5);ctx.stroke();label(length+' m',length*scale/2,-14,'#214d44',11);ctx.restore();
+ label('N',W-32,H-62,'#20463e',12);ctx.fillStyle='#20463e';ctx.beginPath();ctx.moveTo(W-32,H-53);ctx.lineTo(W-25,H-33);ctx.lineTo(W-32,H-38);ctx.lineTo(W-39,H-33);ctx.fill();
+}
+function resize(){let b=canvas.getBoundingClientRect(),r=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;canvas.width=W*r;canvas.height=H*r;ctx.setTransform(r,0,0,r,0,0);draw()}
+function refresh(){
+ let near=attempts.filter(q=>dist(sel,q)<2*R),dup=near.some(q=>sel.key===q.key),newN=0,total=0;
+ for(let i=-50;i<=50;i++)for(let j=-50;j<=50;j++)if(i*i+j*j<=2500){total++;if(!inside({x:sel.x+i*R/50,y:sel.y+j*R/50},near))newN++}
+ let pc=dup?0:Math.round(100*newN/total);
+ $('ddm').textContent=fmt(sel);$('dd').textContent=dec(sel);$('pct').textContent=dup?'重复坐标':pc+'%';$('fill').style.width=pc+'%';
+ $('osm').href='https://www.openstreetmap.org/?mlat='+sel.i/60000+'&mlon='+sel.j/60000+'#map=19/'+sel.i/60000+'/'+sel.j/60000;
+ $('osm').textContent='在 OSM 查看 ↗';
+ let closest=Math.min(...attempts.map(p=>dist(sel,p))),r=inside(sel,near);
+ $('status').className=dup||r?'warn':'';
+ $('status').textContent=dup?'此坐标已被拒。点击地图其他位置选择新点。':(!attempts.length?'点选后可复制坐标。':(r?'点位在排除区内，圆仍可能有新增覆盖。':near.some(p=>dist(p,sel)<=R)?'位于取整边界附近。':'')+'距最近被拒点 '+closest.toFixed(1)+' 米。');
+ $('copy').disabled=dup;$('reject').disabled=dup;$('undo').disabled=!stack.length;$('count').textContent=attempts.length;
+ let list=$('list');list.replaceChildren();if(!attempts.length)list.textContent='还没有被拒记录。';
+ attempts.forEach((p,i)=>{let el=document.createElement('div');el.className='entry';el.innerHTML='<button class="loc"><span class="index">'+(i+1)+'</span><span><span class="coord">'+fmt(p)+'</span><small>'+ (p.u>.001?'保守排除半径 '+(R-p.u).toFixed(2)+' m':'半径 9.144 m')+'</small></span></button><button class="plain" aria-label="移除第 '+(i+1)+' 条">移除</button>';
+ el.firstChild.onclick=()=>select(p,true);el.lastChild.onclick=()=>{change(attempts.filter(q=>q!==p));toast('已移除第 '+(i+1)+' 条，可以撤销')};list.prepend(el)});
+ draw();persist()
+}
+function select(p,center=false){if(dist(p,base)>5000){toast('仅支持起点 5 公里内的选点');return}sel=p;if(center){cx=p.x;cy=p.y;scale=Math.max(scale,4)}refresh()}
+function change(next){stack.push(attempts);if(stack.length>50)stack.shift();attempts=next;refresh()}
+$('undo').onclick=()=>{if(stack.length){attempts=stack.pop();refresh();toast('已撤销')}}
+$('reject').onclick=()=>{if(attempts.some(p=>p.key===sel.key))return;change([...attempts,point(sel.i/60000,sel.j/60000)]);toast('已记录被拒点，可撤销')};
+$('copy').onclick=async()=>{let s=fmt(sel).replace(/[°′]/g,'');try{await navigator.clipboard.writeText(s)}catch{let el=document.createElement('textarea');el.value=s;document.body.append(el);el.select();let ok=document.execCommand('copy');el.remove();if(!ok){prompt('请复制坐标',s);return}}toast('已复制 '+s+'，尚未记为被拒')};
+$('locate').onsubmit=e=>{e.preventDefault();let p=parseLine($('input').value);if(!p){toast('请检查坐标格式和范围，纬度在前');return}select(p,true);$('input').value='';if(p.u>.01)toast('已对齐至 0.001′，移动 '+p.u.toFixed(2)+' 米')};
+$('home').onclick=()=>{cx=0;cy=0;scale=W<550?4:5;draw()};$('here').onclick=()=>select(sel,true);
+$('fit').onclick=()=>{let all=[...attempts,sel],x=all.map(p=>p.x),y=all.map(p=>p.y),x1=Math.min(...x),x2=Math.max(...x),y1=Math.min(...y),y2=Math.max(...y);cx=(x1+x2)/2;cy=(y1+y2)/2;scale=Math.min(9,(W-70)/(x2-x1+24),(H-112)/(y2-y1+24));draw()};
+$('grid').onclick=()=>{grid=!grid;$('grid').setAttribute('aria-pressed',grid);if(grid&&scale<3)select(sel,true);draw()};
+function zoom(z,x=W/2,y=H/2){let q=world(x,y);scale=Math.max(.03,Math.min(25,z));cx=q.x-(x-W/2)/scale;cy=q.y-(y-H/2)/scale;draw()}
+$('plus').onclick=()=>zoom(scale*1.45);$('minus').onclick=()=>zoom(scale/1.45);
+canvas.onwheel=e=>{e.preventDefault();zoom(scale*Math.exp(-Math.sign(e.deltaY)*.2),e.offsetX,e.offsetY)};
+const pts=new Map();let start=null,drag=false;function pos(e){let b=canvas.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}}
+canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,pos(e));start=pos(e);drag=pts.size>1};
+canvas.onpointermove=e=>{if(!pts.has(e.pointerId))return;let prev=pts.get(e.pointerId),p=pos(e);pts.set(e.pointerId,p);if(dist(p,start)>4)drag=true;if(!drag)return;
+ if(pts.size===2){let other=[...pts].find(([id])=>id!==e.pointerId)[1];zoom(scale*dist(p,other)/Math.max(1,dist(prev,other)),other.x,other.y)}
+ else if(pts.size===1){cx-=(p.x-prev.x)/scale;cy-=(p.y-prev.y)/scale;draw()}};
+canvas.onpointerup=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(!drag&&!pts.size){let p=pos(e),q=world(p.x,p.y);select(at(q.x,q.y))}};
+canvas.onpointercancel=e=>{pts.delete(e.pointerId);drag=true};
+canvas.onkeydown=e=>{let dir={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];if(!dir)return;e.preventDefault();let p=point((sel.i+dir[0])/60000,(sel.j+dir[1])/60000);select(p,X(p.x)<32||X(p.x)>W-32||Y(p.y)<68||Y(p.y)>H-32)};
+$('batch').onclick=()=>{$('dialog').showModal();$('report').textContent=''};$('close').onclick=()=>$('dialog').close();
+$('file').onchange=async e=>{if(e.target.files[0])$('batchtext').value=await e.target.files[0].text()};
+$('import').onclick=()=>{let lines=$('batchtext').value.split(/\r?\n/).filter(s=>s.trim()),next=attempts.slice(),bad=[],dup=0;
+ for(let s of lines){let p=parseLine(s,$('approx').checked);if(!p){bad.push(s);continue}if(next.some(q=>p.key===q.key)){dup++;continue}next.push(p)}
+ let n=next.length-attempts.length;if(n){change(next);$('fit').click()}$('batchtext').value=bad.join('\n');$('file').value='';let msg='新增 '+n+' 条，重复 '+dup+' 条，未识别 '+bad.length+' 行';if(bad.length)$('report').textContent=msg+'。上方保留未识别内容。';else{$('dialog').close();toast(msg)}};
+$('save').onclick=()=>{let f=new Blob([attempts.map(p=>p.a.toFixed(10)+', '+p.b.toFixed(10)+' #'+p.mode.toUpperCase()).join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='GCC1GYP-rejected.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+resize();if(W<550)scale=4;refresh();new ResizeObserver(resize).observe(canvas)
+</script></body></html>
