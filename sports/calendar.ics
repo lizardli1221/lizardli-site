@@ -43,4 +43,37 @@ ACTION:DISPLAY
 DESCRIPTION:比赛即将开始
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:badminton-cbsl-20270102-bronze@lizardli.top
+DTSTAMP:20270101T040000Z
+DTSTART:20270102T053000Z
+DTEND:20270102T083000Z
+SUMMARY:羽毛球｜羽超季军赛
+DESCRIPTION:北京时间1月2日13:30，美东00:30。半决赛负方争夺
+ 季军，具体队伍待定。福州海峡奥体中心。国手团体奖
+ 牌争夺。结束时间估算。来源：https://jx.ifeng.com/c/8zECkgfSr
+ m2
+URL:https://jx.ifeng.com/c/8zECkgfSrm2
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-cbsl-20270102-final@lizardli.top
+DTSTAMP:20270101T040000Z
+DTSTART:20270102T103000Z
+DTEND:20270102T133000Z
+SUMMARY:羽毛球｜羽超冠军决赛
+DESCRIPTION:北京时间1月2日18:30，美东05:30。半决赛胜方争冠
+ ，具体队伍待定。福州海峡奥体中心。国手团体奖牌争
+ 夺。结束时间估算。来源：https://jx.ifeng.com/c/8zECkgfSrm2
+URL:https://jx.ifeng.com/c/8zECkgfSrm2
+BEGIN:VALARM
+TRIGGER:-PT5M
+ACTION:DISPLAY
+DESCRIPTION:比赛即将开始
+END:VALARM
+END:VEVENT
 END:VCALENDAR
